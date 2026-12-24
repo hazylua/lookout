@@ -10,6 +10,7 @@ const LONGEST_WAIT_FOR_KEYFRAME = 250;
 const FROM_KEYFRAME = `select='if(key+gt(n,${LONGEST_WAIT_FOR_KEYFRAME}),st(0,1),ld(0))'`;
 const STAMP_BY_ARRIVAL = "-use_wallclock_as_timestamps 1";
 const END_WITHOUT_LOOKOUT_AFTER_US = 30_000_000;
+const GIVE_UP_PROBING_AFTER_US = 7_000_000;
 const QUIET = words("-nostdin -hide_banner -nostats -loglevel error");
 
 export function probeCommand(ffprobe: Tool, { address, transport }: Source): string[] {
@@ -17,6 +18,7 @@ export function probeCommand(ffprobe: Tool, { address, transport }: Source): str
   return [
     ffprobe.path,
     ...words(`-v error -rtsp_transport ${transport} -select_streams v:0 -of json`),
+    ...words(`${timeoutOption(ffprobe.version)} ${GIVE_UP_PROBING_AFTER_US}`),
     ...words(`-show_entries stream=${fields}`),
     address,
   ];
