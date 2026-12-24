@@ -2,7 +2,7 @@
 
 Watches your cameras for movement in the zones you draw over the picture, and plays a sound when something is there. It runs on a computer at home and opens in any browser on the same network, phones included.
 
-It's in development. So far it has the server, the app's frame and the style sheet. Streams come next, then zones, motion detection, and sounds with an event log. The architecture is in [docs/PLAN.md](docs/PLAN.md).
+It's in development. So far you can add cameras, watch them live and see when one stops answering. Zones come next, then motion detection, and sounds with an event log. The architecture is in [docs/PLAN.md](docs/PLAN.md).
 
 ## Run it
 
@@ -10,10 +10,13 @@ You need [Bun](https://bun.sh) 1.4.5 or later and [ffmpeg](#install-ffmpeg).
 
 ```sh
 bun install
+bun run password
 bun run start
 ```
 
-It prints the addresses it answers on: `http://localhost:7878` on this computer, and one like `http://192.168.0.12:7878` for each network it's on.
+`bun run password` asks for the password you'll sign in with, 15 characters or more. Without one, lookout answers only on this computer. Running it again changes the password and signs every browser out.
+
+`bun run start` prints the addresses lookout answers on: `http://localhost:7878` on this computer, and one like `http://192.168.0.12:7878` for each network it's on.
 
 `bun run dev` does the same for development: it restarts when the server's code changes and updates the open page when the app's does.
 
@@ -21,7 +24,31 @@ It prints the addresses it answers on: `http://localhost:7878` on this computer,
 
 Connect the phone to the same Wi-Fi and open the second address. If it doesn't load, the computer's firewall is probably blocking it. Windows asks the first time; choose private networks.
 
-There is no sign-in, so anyone on the network can open lookout. Don't forward its port on your router. To keep it to this computer, set `HOST=127.0.0.1`.
+lookout speaks plain HTTP, so the password can be read by someone listening on the same network. To use it away from home, connect through a VPN such as [Tailscale](https://tailscale.com). Don't forward its port on your router. To keep it to this computer, set `HOST=127.0.0.1`.
+
+## Add a camera
+
+Choose "Add stream" and paste the camera's RTSP address, with its user name and password:
+
+```
+rtsp://user:password@192.168.1.20:554/stream1
+```
+
+The camera's manual or app has the address. These are common ones:
+
+| Camera or recorder  | Address after the host                                                    |
+| ------------------- | ------------------------------------------------------------------------- |
+| Dahua and Intelbras | `:554/cam/realmonitor?channel=1&subtype=0`, one `channel` for each camera |
+| Hikvision           | `:554/Streaming/Channels/101`, `201` for the second camera                |
+| TP-Link Tapo        | `:554/stream1`                                                            |
+
+lookout tries TCP, then UDP, and says why when neither works. These three also have a small copy of the picture, which lookout uses to look for movement because it takes less work.
+
+H.264 is shown as the camera sends it. lookout converts anything else to H.264 while someone watches, which keeps this computer busier. If your camera sends H.265, choosing H.264 in its settings avoids that, and lookout notices when the camera reconnects.
+
+A browser that can't play the video gets still pictures instead, 10 a second.
+
+Addresses are kept in `data/lookout.sqlite` with their passwords. The app and the log show them as `rtsp://•••:•••@192.168.1.20:554/stream1`. While ffmpeg runs, other programs on this computer can see the full address in its command line.
 
 ## Install ffmpeg
 
@@ -43,7 +70,7 @@ Set these in the environment, or in a `.env` file copied from [.env.example](.en
 | -------------- | --------- | ------------------------------------------------------------------------ |
 | `HOST`         | `0.0.0.0` | The address to answer on. `0.0.0.0` is every network this computer is on |
 | `PORT`         | `7878`    |                                                                          |
-| `DATA_DIR`     | `data`    | Where the database is kept                                               |
+| `DATA_DIR`     | `data`    | Where the database and the pictures are kept                             |
 | `FFMPEG_PATH`  |           | The ffmpeg program, when it isn't on the `PATH`                          |
 | `FFPROBE_PATH` |           | The same for ffprobe                                                     |
 
@@ -53,15 +80,25 @@ The terminal shows the addresses, then the log, one JSON object per line. The lo
 
 ## Code
 
-| Folder   | Holds                                                                       |
-| -------- | --------------------------------------------------------------------------- |
-| `server` | The Bun server: startup, the database, finding ffmpeg                       |
-| `web`    | The React app: its frame, pages, SELF's components and the interface's text |
-| `shared` | What both sides use: the zone colors and the types they exchange            |
+| Folder   | Holds                                                                                                       |
+| -------- | ----------------------------------------------------------------------------------------------------------- |
+| `server` | The Bun server: startup, the database, the password, and the ffmpeg processes that read and convert streams |
+| `web`    | The React app: its frame, pages, the player, SELF's components and the interface's text                     |
+| `shared` | What both sides use: the zone colors and the types they exchange                                            |
 
 `bun run verify` runs every check: types, lint, bucket boundaries, format and tests.
 
 A database change is a new entry at the end of `server/app/migrations.ts`. Applied ones are never edited.
+
+### Try it without a camera
+
+[MediaMTX](https://github.com/bluenviron/mediamtx/releases) is an RTSP server in one file. Start it, then have ffmpeg play a video to it in a loop:
+
+```sh
+ffmpeg -re -stream_loop -1 -i video.mp4 -c copy -f rtsp rtsp://localhost:8554/test
+```
+
+Add `rtsp://localhost:8554/test` in lookout. To see it reconnect, stop ffmpeg and start it again. If the video isn't H.264, replace `-c copy` with `-c:v libx264 -preset veryfast -an`.
 
 ### Update SELF
 
