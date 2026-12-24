@@ -2,7 +2,7 @@
 
 Watches your cameras for movement in the zones you draw over the picture, and plays a sound when something is there. It runs on a computer at home and opens in any browser on the same network, phones included.
 
-It's in development. So far you can add cameras, or import all of a recorder's, watch them live and draw zones over the picture. When something moves in a zone, it lights up, plays its sound on every open page and saves a picture of the moment. The architecture is in [docs/PLAN.md](docs/PLAN.md).
+Add your cameras, or import all of a recorder's, watch them live and draw zones over the picture. When something moves in a zone, it lights up, plays its sound on every open page and saves a picture of the moment. How it's built is in [docs/PLAN.md](docs/PLAN.md).
 
 ## Run it
 
@@ -60,13 +60,7 @@ Open a stream and choose "Draw zone". With "Polygon", select points around the a
 
 In a drawn zone, drag a point to move it, a dot between two points to add one, or the zone itself to move it whole. Press a point twice to remove it. Everything is saved as you change it, and other open pages follow.
 
-| Key       | While editing zones                                                              |
-| --------- | -------------------------------------------------------------------------------- |
-| Enter     | Finish the drawing                                                               |
-| Backspace | Remove the drawing's last point                                                  |
-| Esc       | Cancel the drawing, or clear the selection                                       |
-| Delete    | Delete the focused point, or else the selected zone                              |
-| Arrows    | Move the focused point, or else the selected zone, a little; with Shift, further |
+E starts and stops editing, P draws a polygon and R a rectangle. Press ? for all the keyboard shortcuts.
 
 ## How a zone reacts
 

@@ -1,6 +1,6 @@
-# Architecture plan
+# Architecture
 
-How lookout is put together. M0 to M4 are built; M5 is what's left.
+How lookout is put together, and why.
 
 ## Folders
 
@@ -8,19 +8,19 @@ How lookout is put together. M0 to M4 are built; M5 is what's left.
 server/            Bun process
   app/             startup, config, HTTP and WebSocket routes, migrations
   media-tools/     finding and running ffmpeg and ffprobe
-  auth/            M1  password, sessions, sign-in limits
-  streams/         M1  checking and storing streams, their processes, video for viewers
-  zones/           M2  zones and tags
-  detection/       M3  background, masks, motion, charge level
-  live/            M1  the /ws connections and who gets what
-  sounds/          M4  sound library
-  events/          M4  event log, snapshots, retention
+  auth/            password, sessions, sign-in limits
+  streams/         checking and storing streams, their processes, video for viewers
+  zones/           zones and tags
+  detection/       background, masks, motion, charge level
+  live/            the /ws connections and who gets what
+  sounds/          sound library
+  events/          event log, snapshots, retention
   shared/          database, logs
 web/               React app, bundled by Bun
   app/             frame, pages, routing by path
   self/            SELF's components in React
   text/            the interface's text, one file per language
-  streams/ zones/ activity/ sounds/ events/ media-tools/
+  streams/ zones/ activity/ sounds/ events/ shortcuts/ media-tools/
 shared/            used by both sides: protocol, palette, REST types
 vendor/self-web/   SELF's stylesheets and fonts
 data/              created when lookout runs, ignored by git
@@ -126,7 +126,7 @@ The Y plane of a frame is its gray picture; halved, it's the 320 pixels wide one
 
 Sensitivity sets the pixel threshold (40 to 6 of 255), the share of the zone that has to move (20% to 0.2%) and the time to fill (2.5 to 0.5 seconds), each step the same factor. Above that share the charge level rises, up to three times faster with more motion; below it, the level falls smoothly. At 1 the zone triggers, waits out its cooldown, at least a second, and starts again.
 
-A frame takes 1 to 2 ms with four zones.
+A frame takes 1 to 2 ms with four zones. A stream without zones that are on isn't compared at all.
 
 These parts are plain functions of a frame, a state and the time passed, so tests run them on made-up frames.
 

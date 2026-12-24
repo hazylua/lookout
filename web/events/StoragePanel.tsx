@@ -72,12 +72,7 @@ export function StoragePanel() {
                 </option>
               ))}
             </Select>
-            <span className="event-about">
-              {t(storage.events === 1 ? "events.storedOne" : "events.stored", {
-                count: storage.events.toLocaleString("en"),
-                size: formatBytes(storage.bytes),
-              })}
-            </span>
+            <span className="event-about">{describeStored(storage)}</span>
           </div>
         </Field>
       )}
@@ -107,4 +102,10 @@ function describeDays(days: KeptDays): string {
 function describeDeleted(key: "events.delete" | "events.deleteBody", { days, events }: Asked) {
   const values = { count: events.toLocaleString("en"), age: describeDays(days) };
   return t(events === 1 ? `${key}One` : key, values);
+}
+
+function describeStored({ events, bytes }: EventStorage): string {
+  if (events === 0) return t("events.empty");
+  const values = { count: events.toLocaleString("en"), size: formatBytes(bytes) };
+  return t(events === 1 ? "events.storedOne" : "events.stored", values);
 }

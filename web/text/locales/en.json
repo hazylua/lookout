@@ -150,6 +150,26 @@
     "deleteOne": "Delete 1 alert",
     "loadOlderFailed": "Couldn't load older alerts"
   },
+  "shortcuts": {
+    "title": "Keyboard shortcuts",
+    "everywhere": "On any page",
+    "mute": "Mute or unmute this device",
+    "show": "Show this list",
+    "stream": "On a stream's page",
+    "edit": "Start or stop editing zones",
+    "polygon": "Draw a polygon",
+    "rectangle": "Draw a rectangle",
+    "drawing": "While drawing a polygon",
+    "finish": "Finish the zone",
+    "removeLast": "Remove the last point",
+    "cancel": "Cancel the drawing",
+    "selected": "With a zone or point selected",
+    "move": "Move it a little",
+    "moveFar": "Move it further",
+    "delete": "Delete it",
+    "deselect": "Clear the selection",
+    "alert": "In an open alert"
+  },
   "settings": {
     "title": "Settings",
     "session": "This device",

@@ -43,6 +43,7 @@ export class Detector {
   read(luma: Uint8Array, time: number): Reading[] {
     const seconds = Math.min(LONGEST_STEP_SECONDS, (time - (this.#lastTime ?? time)) / 1000);
     this.#lastTime = time;
+    if (this.#zones.length === 0) return [];
     const differences = this.#background.compare(luma, time);
     return this.#zones.map((watched) => {
       const { zone, pixels, sensitivity } = watched;
