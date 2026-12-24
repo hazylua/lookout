@@ -1,6 +1,6 @@
 # Architecture plan
 
-How lookout is put together. M0 is built; the rest is what M1 to M5 build.
+How lookout is put together. M0 and M1 are built; the rest is what M2 to M5 build.
 
 ## Folders
 
@@ -12,7 +12,7 @@ server/            Bun process
   streams/         M1  checking and storing streams, their processes, video for viewers
   zones/           M2  zones and tags
   detection/       M3  background, masks, motion, charge level
-  live/            M3  the /ws connections and who gets what
+  live/            M1  the /ws connections and who gets what
   sounds/          M4  sound library
   events/          M4  event log, snapshots, retention
   shared/          database, logs
@@ -64,7 +64,7 @@ lookout speaks plain HTTP, so on a network someone else can listen to, the passw
 
 `/ws/video/:streamId`, one per viewer:
 
-1. A JSON message: `{"type":"video","mime":"video/mp4; codecs=\"avc1.640028\"","transcoded":false}`.
+1. A JSON message: `{"type":"video","mime":"video/mp4; codecs=\"avc1.640028\""}`, or `{"type":"waiting","failure":…}` while the camera doesn't answer.
 2. The MP4 init segment.
 3. Fragments, starting at the last keyframe.
 
@@ -72,7 +72,7 @@ ffmpeg cuts a fragment about every 200 ms, not one per keyframe, because cameras
 
 The player removes what is more than 10 seconds old and jumps to the newest picture when it falls more than 1.5 seconds behind. A viewer whose connection can't keep up skips to the next keyframe.
 
-H.265 and other codecs are transcoded to H.264 (`ultrafast`, `zerolatency`), and the stream says so. A browser without Media Source Extensions gets `/api/streams/:id/mjpeg`. iPhones have `ManagedMediaSource` instead since iOS 17.1; the player uses it where it exists.
+H.265 and other codecs are transcoded to H.264 (`ultrafast`, `zerolatency`), and the stream says so. A browser without Media Source Extensions gets `/api/streams/:id/mjpeg`. iPhones have `ManagedMediaSource` instead since iOS 17.1, and the player uses that there.
 
 **WebRTC** would bring the delay from about 1 second to about 0.3 and recover better on poor Wi-Fi. It needs a WebRTC server beside lookout, such as MediaMTX, because Bun has none, so that's another program to install and supervise. Fragmented MP4 is within the 2-second goal, so it stays.
 
@@ -101,18 +101,18 @@ A stream's address leaves the server with its user name and password masked, in 
 
 ## Data
 
-| Table              | Columns                                                                                         |
-| ------------------ | ----------------------------------------------------------------------------------------------- |
-| `streams`          | id, name, url, detection_url, transport, codec, width, height, fps, muted, position, created_at |
-| `zones`            | id, stream_id, label, points (JSON, 0 to 1), color, sensitivity, cooldown_s, enabled, sound_id  |
-| `tags`             | id, name                                                                                        |
-| `zone_tags`        | zone_id, tag_id                                                                                 |
-| `sounds`           | id, file, name, created_at                                                                      |
-| `events`           | id, stream_id, zone_id, stream_name, zone_label, tags (JSON), triggered_at, snapshot            |
-| `settings`         | key, value                                                                                      |
-| `sessions`         | token_hash, created_at, expires_at                                                              |
-| `sign_in_attempts` | id, address, succeeded, attempted_at                                                            |
-| `migrations`       | id, applied_at                                                                                  |
+| Table              | Columns                                                                                                  |
+| ------------------ | -------------------------------------------------------------------------------------------------------- |
+| `streams`          | id, name, address, detection_address, transport, codec, width, height, fps, converted, muted, created_at |
+| `zones`            | id, stream_id, label, points (JSON, 0 to 1), color, sensitivity, cooldown_s, enabled, sound_id           |
+| `tags`             | id, name                                                                                                 |
+| `zone_tags`        | zone_id, tag_id                                                                                          |
+| `sounds`           | id, file, name, created_at                                                                               |
+| `events`           | id, stream_id, zone_id, stream_name, zone_label, tags (JSON), triggered_at, snapshot                     |
+| `settings`         | key, value                                                                                               |
+| `sessions`         | token_hash, created_at, expires_at                                                                       |
+| `sign_in_attempts` | id, address, succeeded, attempted_at                                                                     |
+| `migrations`       | id, applied_at                                                                                           |
 
 Stream and zone ids are never used again after a delete and fit in 16 bits. An event keeps the names and tags it was triggered with, so the log still reads right after a zone is renamed or deleted. Passwords in stream addresses are stored as they are, in `data/` only.
 

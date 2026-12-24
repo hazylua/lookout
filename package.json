@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "bun --watch server/app/main.ts",
     "start": "NODE_ENV=production bun server/app/main.ts",
+    "password": "bun server/app/set-password.ts",
     "check": "tsc",
     "lint": "oxlint && depcruise server web shared",
     "format": "oxfmt",

@@ -8,19 +8,13 @@ export type Place = { href: string; label: string; icon: Glyph };
 type FrameProps = {
   places: readonly Place[];
   current: string;
-  title: string;
   children: ReactNode;
 };
 
-export function Frame({ places, current, title, children }: FrameProps) {
+export function Frame({ places, current, children }: FrameProps) {
   return (
     <div {...part("workbench-frame", "frame")}>
-      <aside
-        {...part("sidebar", "container")}
-        data-look="list"
-        data-held="workbench-frame.sidebar"
-        aria-label={t("app.sidebar")}
-      >
+      <aside {...part("sidebar", "container")} data-look="list" data-held="workbench-frame.sidebar">
         <div {...part("sidebar", "panel")}>
           <div {...part("sidebar", "head")}>
             <div {...part("sidebar", "head-content")}>
@@ -46,14 +40,7 @@ export function Frame({ places, current, title, children }: FrameProps) {
       <header {...part("workbench-frame", "phone-bar")}>
         <Wordmark held="workbench-frame.phone-wordmark" label={t("app.home")} />
       </header>
-      <main {...part("workbench-frame", "main")}>
-        <div {...part("workbench-frame", "page-head")}>
-          <div {...part("workbench-frame", "heading")}>
-            <h1 {...part("workbench-frame", "title")}>{title}</h1>
-          </div>
-        </div>
-        {children}
-      </main>
+      <main {...part("workbench-frame", "main")}>{children}</main>
       <nav
         {...part("tab-bar", "container")}
         data-held="workbench-frame.tab-bar"

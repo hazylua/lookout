@@ -1,4 +1,5 @@
-:is(input, select)[data-scope="text-control"][data-part="value"] {
+:is(input, select)[data-scope="text-control"][data-part="value"],
+input[data-scope="prompt"][data-part="value"] {
   flex: 1 1 auto;
   inline-size: 100%;
   min-inline-size: 0;
@@ -33,6 +34,11 @@ dialog[data-scope="dialog"] {
 }
 dialog[data-scope="dialog"]::backdrop {
   background: none;
+}
+/* The body clips what's in it, and a field's focus ring lies outside the field. */
+[data-scope="dialog"][data-part="body"] {
+  margin: calc(var(--size-space) * -1);
+  padding: var(--size-space);
 }
 h2[data-scope="dialog"] {
   margin: 0;
