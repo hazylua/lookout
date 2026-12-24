@@ -6,28 +6,35 @@ import { navigate } from "../navigation";
 import { Button, EmptyState, Icon, Notice, PageHead, part } from "../self";
 import { t } from "../text";
 import { thumbnailAddress } from "./Player";
+import { ImportDialog } from "./ImportDialog";
 import { StreamChip } from "./StreamChip";
 import { StreamForm } from "./StreamForm";
 import type { StreamList } from "./use-streams";
 
 export function StreamsPage({ list: { loaded } }: { list: StreamList }) {
-  const [adding, setAdding] = useState(false);
-  const addButton = (
-    <Button icon="plus" onClick={() => setAdding(true)}>
-      {t("streams.add")}
-    </Button>
+  const [dialog, setDialog] = useState<"add" | "import">();
+  const closeDialog = () => setDialog(undefined);
+  const actions = (
+    <div className="row wrap gap-2">
+      <Button variant="secondary" onClick={() => setDialog("import")}>
+        {t("streams.import")}
+      </Button>
+      <Button icon="plus" onClick={() => setDialog("add")}>
+        {t("streams.add")}
+      </Button>
+    </div>
   );
   const streams = loaded.state === "loaded" ? loaded.streams : [];
   return (
     <>
-      <PageHead title={t("streams.title")} actions={streams.length > 0 ? addButton : undefined} />
+      <PageHead title={t("streams.title")} actions={streams.length > 0 ? actions : undefined} />
       {loaded.state === "failed" ? (
         <Notice kind="failure" title={t("streams.loadFailed")}>
           {describeError(loaded.error)}
         </Notice>
       ) : null}
       {loaded.state === "loaded" && streams.length === 0 ? (
-        <EmptyState icon="cctv" title={t("streams.empty")} action={addButton} />
+        <EmptyState icon="cctv" title={t("streams.empty")} action={actions} />
       ) : null}
       {streams.length > 0 ? (
         <ul className="stream-tiles">
@@ -36,12 +43,10 @@ export function StreamsPage({ list: { loaded } }: { list: StreamList }) {
           ))}
         </ul>
       ) : null}
-      {adding ? (
-        <StreamForm
-          onClose={() => setAdding(false)}
-          onSaved={(stream) => navigate(`/streams/${stream.id}`)}
-        />
+      {dialog === "add" ? (
+        <StreamForm onClose={closeDialog} onSaved={(stream) => navigate(`/streams/${stream.id}`)} />
       ) : null}
+      {dialog === "import" ? <ImportDialog onClose={closeDialog} /> : null}
     </>
   );
 }

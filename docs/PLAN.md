@@ -47,7 +47,7 @@ Each process has a supervisor: `connecting`, `live`, `reconnecting`, `error`. It
 
 Shutting down asks every process to stop, and kills the ones still there after 3 seconds. If lookout itself crashes, ffmpeg's output pipe closes and it exits on its next write.
 
-The detector can read a second, smaller stream of the same camera. Recorders and most cameras offer one, and decoding it costs far less than decoding the full picture only to shrink it. Adding a stream looks for it when the address has a known form (`subtype=0` becomes `subtype=1` on Dahua and Intelbras recorders, `Channels/101` becomes `Channels/102` on Hikvision) and saves it if it answers. Otherwise the detector reads the main one.
+The detector can read a second, smaller stream of the same camera. Recorders and most cameras offer one, and decoding it costs far less than decoding the full picture only to shrink it. Adding a stream looks for it when the address has a known form (`subtype=0` becomes `subtype=1` on Dahua and Intelbras recorders, `Channels/101` becomes `Channels/102` on Hikvision) and saves it if it answers with at least 8 pictures a second. Otherwise the detector reads the main one. Some recorders send only 3, too few to see someone walk past.
 
 ## Sign-in
 
@@ -95,7 +95,7 @@ A level byte is the charge level × 255. A stream has at most 255 zones. Decoder
 
 ## REST
 
-JSON under `/api`: `streams`, `streams/:id/zones`, `zones/:id`, `tags`, `sounds`, `events`, `settings`. A sound is uploaded as the raw body, with its name in the query. Errors are `{"error":{"code":"streams.unauthorized"}}`; the app has the words.
+JSON under `/api`: `streams`, `recorder`, `streams/:id/zones`, `zones/:id`, `tags`, `sounds`, `events`, `settings`. A sound is uploaded as the raw body, with its name in the query. Errors are `{"error":{"code":"streams.unauthorized"}}`; the app has the words.
 
 A stream's address leaves the server with its user name and password masked, in responses and logs. Requests that change something, and WebSockets, are refused when they come from another site's page.
 

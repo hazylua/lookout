@@ -499,6 +499,34 @@ export function Switch({
   );
 }
 
+export function Checkbox({
+  isChecked,
+  onChange,
+  disabled,
+  children,
+}: {
+  isChecked: boolean;
+  onChange: (isChecked: boolean) => void;
+  disabled?: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <label {...part("checkbox", "container")} data-checked={isChecked ? "on" : undefined}>
+      <input
+        {...part("checkbox", "input")}
+        type="checkbox"
+        checked={isChecked}
+        disabled={disabled}
+        onChange={(event) => onChange(event.currentTarget.checked)}
+      />
+      <span {...part("checkbox", "box")}>
+        <Icon scope="checkbox" name="mark" glyph="check" />
+      </span>
+      <span {...part("checkbox", "label")}>{children}</span>
+    </label>
+  );
+}
+
 export function RemovableChip({
   removeLabel,
   onRemove,

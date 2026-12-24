@@ -63,3 +63,19 @@ h2[data-scope="dialog"] {
   margin-block: calc(var(--size-space) * -2);
   margin-inline-end: calc(var(--size-space) * -2);
 }
+
+[data-scope="checkbox"][data-part="input"] {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+[data-scope="field"][data-part="errorline"] {
+  block-size: auto;
+  min-block-size: calc(var(--size-type-small) * var(--line-height-type-small));
+}
