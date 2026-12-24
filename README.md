@@ -94,6 +94,12 @@ Every alert is saved with the picture that caused it, whether a page is open or 
 
 lookout deletes alerts after 30 days. To change that, go to Settings, Alerts. It never keeps more than the newest 20,000, which take around 1 GB.
 
+## What it uses
+
+Six cameras in H.264, 1080p at 15 pictures a second, with a zone on each and no page open, take one core of a 2.1 GHz Xeon and 400 MB of memory. Each camera is one ffmpeg process, and a second one while someone watches it. Watching H.264 adds little, because the video is passed on as it is. Converting H.265 takes more.
+
+The picture is about a second behind the camera.
+
 ## Install ffmpeg
 
 lookout uses `ffmpeg` and `ffprobe`, which come together.
