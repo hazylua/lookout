@@ -3,7 +3,7 @@
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
   gap: var(--size-space-block);
   margin: 0;
-  padding: 0;
+  padding: 0 calc(var(--size-space) * 4);
   list-style: none;
 }
 .stream-tile {
@@ -118,6 +118,12 @@
   font-size: var(--size-type-small);
   line-height: var(--line-height-type-small);
   background: rgb(0 0 0 / 70%);
+}
+.stream-about {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--size-space) * 3);
+  padding: calc(var(--size-space) * 3) calc(var(--size-space) * 4) calc(var(--size-space) * 4);
 }
 .stream-facts {
   display: flex;

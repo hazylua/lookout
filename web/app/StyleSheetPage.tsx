@@ -8,8 +8,8 @@ import {
   Dialog,
   Field,
   Notice,
-  PageHead,
-  Panel,
+  Page,
+  Section,
   Select,
   Slider,
   Statusarea,
@@ -19,12 +19,8 @@ import {
 
 export function StyleSheetPage() {
   return (
-    <>
-      <PageHead
-        title={t("styles.title")}
-        back={{ href: "/settings", label: t("settings.title") }}
-      />
-      <Panel title={t("styles.zoneColors")} titleId="zone-colors" body="flush">
+    <Page title={t("styles.title")} back={{ href: "/settings", label: t("settings.title") }}>
+      <Section title={t("styles.zoneColors")} titleId="zone-colors" body="flush">
         <ul className="zone-colors" data-mode="dark">
           {ZONE_COLOR_NAMES.map((name) => (
             <li
@@ -36,14 +32,14 @@ export function StyleSheetPage() {
             </li>
           ))}
         </ul>
-      </Panel>
-      <Panel title={t("styles.components")} titleId="components" body="flush">
+      </Section>
+      <Section title={t("styles.components")} titleId="components" body="flush">
         <div className="modes">
           <Specimens mode="light" />
           <Specimens mode="dark" />
         </div>
-      </Panel>
-    </>
+      </Section>
+    </Page>
   );
 }
 
@@ -124,15 +120,15 @@ function Specimens({ mode }: { mode: "light" | "dark" }) {
           <Chip content="technical">1920×1080</Chip>
         </div>
       </Specimen>
-      <Specimen name={t("styles.parts.panel")}>
-        <Panel
+      <Specimen name={t("styles.parts.section")}>
+        <Section
           level={3}
-          title={t("styles.samples.panelTitle")}
-          titleId={`${id}panel`}
+          title={t("styles.samples.sectionTitle")}
+          titleId={`${id}section`}
           actions={<Chip tone="success">{t("styles.samples.live")}</Chip>}
         >
-          {t("styles.samples.panelBody")}
-        </Panel>
+          {t("styles.samples.sectionBody")}
+        </Section>
       </Specimen>
       <Specimen name={t("styles.parts.dialog")}>
         <div>

@@ -1,4 +1,4 @@
-/* SELF 32.0.0: its tokens as custom properties
+/* SELF 34.0.1: its tokens as custom properties
    Written by tools/generate.mjs from SELF's definition. Do not edit: change the definition and write it again. */
 /* Set a context on any element, and everything inside follows it:
    data-mode="light" | "dark" | "system" (default light)
@@ -25,11 +25,6 @@
   initial-value: transparent;
 }
 @property --color-palette-neutral-20 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-neutral-30 {
   syntax: "<color>";
   inherits: true;
   initial-value: transparent;
@@ -85,6 +80,11 @@
   initial-value: transparent;
 }
 @property --color-palette-neutral-variant-40 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-neutral-variant-43 {
   syntax: "<color>";
   inherits: true;
   initial-value: transparent;
@@ -204,7 +204,7 @@
   inherits: true;
   initial-value: transparent;
 }
-@property --color-palette-lua-37 {
+@property --color-palette-brand-40 {
   syntax: "<color>";
   inherits: true;
   initial-value: transparent;
@@ -219,7 +219,22 @@
   inherits: true;
   initial-value: transparent;
 }
+@property --color-palette-brand-72 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
 @property --color-palette-brand-93 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-moon-90 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-night-30 {
   syntax: "<color>";
   inherits: true;
   initial-value: transparent;
@@ -229,7 +244,12 @@
   inherits: true;
   initial-value: transparent;
 }
-@property --color-brand-lua-fallback {
+@property --color-brand-night {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-brand-moon {
   syntax: "<color>";
   inherits: true;
   initial-value: transparent;
@@ -519,7 +539,7 @@
   inherits: true;
   initial-value: transparent;
 }
-@property --color-brand-name {
+@property --color-brand-scheme-end {
   syntax: "<color>";
   inherits: true;
   initial-value: transparent;
@@ -613,7 +633,6 @@
     --color-palette-neutral-12: #211f1b;
     --color-palette-neutral-13: #23211d;
     --color-palette-neutral-20: #32302c;
-    --color-palette-neutral-30: #494642;
     --color-palette-neutral-88: #e1dcd5;
     --color-palette-neutral-93: #f0eae3;
     --color-palette-neutral-95: #f5f0e9;
@@ -625,6 +644,7 @@
     --color-palette-success-40: #2c6a3d;
     --color-palette-success-82: #99dba4;
     --color-palette-neutral-variant-40: #625e53;
+    --color-palette-neutral-variant-43: #6a655a;
     --color-palette-neutral-variant-49: #797469;
     --color-palette-neutral-variant-56: #8b867a;
     --color-palette-neutral-variant-67: #a8a396;
@@ -648,15 +668,18 @@
     --color-palette-series-5-62: #e171a2;
     --color-palette-series-6-57: #5e8db7;
     --color-palette-series-6-66: #76a5d0;
-    --color-palette-lua-37: #6c26d8;
+    --color-palette-brand-40: #a23f00;
     --color-palette-brand-53: #d35911;
     --color-palette-brand-55: #da5e17;
+    --color-palette-brand-72: #ff9563;
     --color-palette-brand-93: #ffe6dc;
+    --color-palette-moon-90: #fedf9b;
+    --color-palette-night-30: #3b456d;
     --color-scrim: rgb(0 0 0 / 0.45);
-    --color-brand-lua-fallback: var(--color-palette-lua-37);
+    --color-brand-night: var(--color-palette-night-30);
+    --color-brand-moon: var(--color-palette-moon-90);
     --font-sans: "IBM Plex Sans", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
     --font-mono: "Lilex", "IBM Plex Mono", "Cascadia Mono", "Consolas", ui-monospace, monospace;
-    --font-brand: "Ubuntu", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
     --font-display: "IBM Plex Serif", "Georgia", serif;
     --size-type-overline: 0.6875rem;
     --line-height-type-overline: 1.4;
@@ -716,8 +739,8 @@
     --color-success: var(--color-palette-success-40);
     --color-warning: var(--color-palette-warning-40);
     --color-danger: var(--color-palette-danger-38);
-    --color-brand-haze: var(--color-palette-neutral-30);
-    --color-brand-name: var(--color-palette-neutral-variant-40);
+    --color-brand-haze: var(--color-palette-neutral-variant-43);
+    --color-brand-scheme-end: var(--color-palette-brand-72);
     --color-brand: var(--color-palette-brand-53);
     --color-brand-tint: var(--color-palette-brand-93);
     --color-series-1: var(--color-palette-series-1-55);
@@ -753,8 +776,8 @@
     --color-success: var(--color-palette-success-40);
     --color-warning: var(--color-palette-warning-40);
     --color-danger: var(--color-palette-danger-38);
-    --color-brand-haze: var(--color-palette-neutral-30);
-    --color-brand-name: var(--color-palette-neutral-variant-40);
+    --color-brand-haze: var(--color-palette-neutral-variant-43);
+    --color-brand-scheme-end: var(--color-palette-brand-72);
     --color-brand: var(--color-palette-brand-53);
     --color-brand-tint: var(--color-palette-brand-93);
     --color-series-1: var(--color-palette-series-1-55);
@@ -787,7 +810,7 @@
     --color-warning: var(--color-palette-warning-84);
     --color-danger: var(--color-palette-danger-72);
     --color-brand-haze: var(--color-palette-neutral-variant-67);
-    --color-brand-name: var(--color-palette-neutral-variant-56);
+    --color-brand-scheme-end: var(--color-palette-brand-40);
     --color-brand: var(--color-palette-brand-55);
     --color-brand-tint: var(--color-palette-neutral-13);
     --color-series-1: var(--color-palette-series-1-67);
@@ -839,8 +862,8 @@
     --color-success: var(--color-palette-success-40);
     --color-warning: var(--color-palette-warning-40);
     --color-danger: var(--color-palette-danger-38);
-    --color-brand-haze: var(--color-palette-neutral-30);
-    --color-brand-name: var(--color-palette-neutral-variant-40);
+    --color-brand-haze: var(--color-palette-neutral-variant-43);
+    --color-brand-scheme-end: var(--color-palette-brand-72);
     --color-brand: var(--color-palette-brand-53);
     --color-brand-tint: var(--color-palette-brand-93);
     --color-series-1: var(--color-palette-series-1-55);
@@ -874,7 +897,7 @@
       --color-warning: var(--color-palette-warning-84);
       --color-danger: var(--color-palette-danger-72);
       --color-brand-haze: var(--color-palette-neutral-variant-67);
-      --color-brand-name: var(--color-palette-neutral-variant-56);
+      --color-brand-scheme-end: var(--color-palette-brand-40);
       --color-brand: var(--color-palette-brand-55);
       --color-brand-tint: var(--color-palette-neutral-13);
       --color-series-1: var(--color-palette-series-1-67);

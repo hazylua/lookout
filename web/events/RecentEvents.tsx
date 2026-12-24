@@ -1,4 +1,4 @@
-import { ButtonLink, Panel } from "../self";
+import { ButtonLink, Section } from "../self";
 import { t } from "../text";
 import { EventTiles } from "./EventTiles";
 import { useEvents } from "./use-events";
@@ -11,7 +11,7 @@ export function RecentEvents({ stream }: { stream: number }) {
   const { list } = useEvents(query);
   if (list === undefined || list.events.length === 0) return null;
   return (
-    <Panel
+    <Section
       title={t("events.title")}
       titleId="recent"
       className="recent-events"
@@ -22,6 +22,6 @@ export function RecentEvents({ stream }: { stream: number }) {
       }
     >
       <EventTiles events={list.events.slice(0, SHOWN)} place="stream" />
-    </Panel>
+    </Section>
   );
 }

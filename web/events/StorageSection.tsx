@@ -8,7 +8,7 @@ import {
   MOST_EVENTS,
 } from "../../shared/events";
 import { type Answer, describeError, type RequestError, send } from "../api";
-import { Button, Dialog, Field, Notice, Panel, Select } from "../self";
+import { Button, Dialog, Field, Notice, Section, Select } from "../self";
 import { t } from "../text";
 import { formatBytes } from "./rules";
 
@@ -16,7 +16,7 @@ const PATH = "/api/events/storage";
 
 type Asked = { days: KeptDays; events: number };
 
-export function StoragePanel() {
+export function StorageSection() {
   const id = useId();
   const [storage, setStorage] = useState<EventStorage>();
   const [error, setError] = useState<RequestError>();
@@ -46,7 +46,7 @@ export function StoragePanel() {
   }
 
   return (
-    <Panel title={t("events.title")} titleId="alerts">
+    <Section title={t("events.title")} titleId="alerts">
       {error === undefined ? null : <Notice kind="failure">{describeError(error)}</Notice>}
       {storage === undefined ? null : (
         <Field
@@ -89,7 +89,7 @@ export function StoragePanel() {
           {describeDeleted("events.deleteBody", asked)}
         </Dialog>
       )}
-    </Panel>
+    </Section>
   );
 }
 

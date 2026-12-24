@@ -7,17 +7,6 @@
   min-inline-size: 0;
 }
 
-.event-day {
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--size-space) * 3);
-}
-.event-day h2 {
-  margin: 0;
-  font-weight: 600;
-  font-size: var(--size-type-body);
-}
-
 .event-tiles {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
