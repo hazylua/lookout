@@ -10,7 +10,8 @@ import {
 } from "./rules/recorder";
 import type { Source } from "./rules/video";
 
-const ASKED_AT_ONCE = 4;
+const ASKED_AT_ONCE = 2;
+const GIVES_UP_AFTER_SILENT = 4;
 const MOST_CHANNELS = 64;
 const ANSWER_WITHIN_MS = 5000;
 const ACCEPT_SELF_SIGNED = { rejectUnauthorized: false };
@@ -35,6 +36,7 @@ export async function searchRecorder(
   const channels = Array.from({ length: Math.min(last, MOST_CHANNELS) }, (_, index) => index + 1);
 
   const cameras: FoundCamera[] = [];
+  let silentInARow = 0;
   while (channels.length > 0) {
     const batch = channels.splice(0, ASKED_AT_ONCE);
     // oxlint-disable-next-line no-await-in-loop -- a recorder takes few connections at once
@@ -47,13 +49,14 @@ export async function searchRecorder(
     );
     for (const [index, channel] of batch.entries()) {
       const result = results[index];
+      silentInARow = result?.ok === true ? 0 : silentInARow + 1;
       if (result?.ok !== true) continue;
       const { codec, width, height, fps } = result.video;
       const name = names.get(channel) ?? "";
       const hasPicture = !withoutPicture.has(channel);
       cameras.push({ channel, name, codec, width, height, fps, hasPicture });
     }
-    if (names.size === 0 && results.every((result) => !result.ok)) break;
+    if (names.size === 0 && silentInARow >= GIVES_UP_AFTER_SILENT) break;
   }
   return cameras;
 }

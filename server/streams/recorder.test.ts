@@ -93,5 +93,5 @@ test("without names, looks until four channels in a row don't answer", async () 
     [2, ""],
     [6, ""],
   ]);
-  expect(Math.max(...asked)).toBe(12);
+  expect(Math.max(...asked)).toBe(10);
 });
