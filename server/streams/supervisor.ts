@@ -1,4 +1,5 @@
 import type { StreamFailure, StreamState } from "../../shared/streams";
+import { endWithDescendants } from "../shared/processes";
 import { classifyFailure, isPermanent } from "./rules/failures";
 import { retryDelay, FORGET_FAILURES_AFTER_MS } from "./rules/retry";
 
@@ -65,7 +66,7 @@ export class Supervisor {
     if (job !== undefined) {
       job.wanted = false;
       job.wake?.();
-      if (job.child !== undefined) void this.#end(job.child);
+      if (job.child !== undefined) void endWithDescendants(job.child, this.#timing.stopMs);
     }
     await ended;
   }
@@ -105,7 +106,7 @@ export class Supervisor {
     const giveUp = (reason: StreamFailure) => {
       if (ourReason !== undefined) return;
       ourReason = reason;
-      void this.#end(child);
+      void endWithDescendants(child, this.#timing.stopMs);
     };
     const watch = setInterval(
       () => {
@@ -132,13 +133,6 @@ export class Supervisor {
     clearInterval(watch);
     job.child = undefined;
     return ourReason ?? classifyFailure(await messages);
-  }
-
-  async #end(child: Child) {
-    child.kill("SIGTERM");
-    const force = setTimeout(() => child.kill("SIGKILL"), this.#timing.stopMs);
-    await child.exited;
-    clearTimeout(force);
   }
 }
 

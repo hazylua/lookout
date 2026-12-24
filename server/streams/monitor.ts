@@ -2,6 +2,7 @@ import { join } from "node:path";
 
 import type { Stream, StreamFailure, StreamState } from "../../shared/streams";
 import { log } from "../shared/log";
+import { endWithDescendants } from "../shared/processes";
 import type { Socket } from "../shared/sockets";
 import { encodeJpeg } from "./jpeg";
 import { maskAddress, maskSecrets } from "./rules/address";
@@ -102,7 +103,7 @@ export class Monitor {
       stderr: "ignore",
       windowsHide: true,
     });
-    const end = () => child.kill("SIGKILL");
+    const end = () => void endWithDescendants(child, 0);
     this.#mjpegEnds.add(end);
     void child.exited.then(() => this.#mjpegEnds.delete(end));
     signal.addEventListener("abort", end, { once: true });
