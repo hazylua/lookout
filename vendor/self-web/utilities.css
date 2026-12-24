@@ -1,0 +1,73 @@
+/* SELF 32.0.0: spacing and layout classes
+   Written by tools/generate.mjs from SELF's definition. Do not edit: change the definition and write it again. */
+/* Spacing comes only in the multiples of size-space the space rule in tokens.json lists between components
+   (2, 4, 6, 10): .gap-4 is 4 × size-space. The multiples only a component uses inside itself
+   (0.5, 1, 1.5, 3) have no class. Padding and gaps follow the writing direction; there are no margins,
+   because a parent spaces its children. */
+
+@layer self.utilities {
+  /* gap */
+  .gap-0 { gap: 0; }
+  .gap-2 { gap: calc(var(--size-space) * 2); }
+  .gap-4 { gap: calc(var(--size-space) * 4); }
+  .gap-6 { gap: calc(var(--size-space) * 6); }
+  .gap-10 { gap: calc(var(--size-space) * 10); }
+  /* column-gap */
+  .gap-x-0 { column-gap: 0; }
+  .gap-x-2 { column-gap: calc(var(--size-space) * 2); }
+  .gap-x-4 { column-gap: calc(var(--size-space) * 4); }
+  .gap-x-6 { column-gap: calc(var(--size-space) * 6); }
+  .gap-x-10 { column-gap: calc(var(--size-space) * 10); }
+  /* row-gap */
+  .gap-y-0 { row-gap: 0; }
+  .gap-y-2 { row-gap: calc(var(--size-space) * 2); }
+  .gap-y-4 { row-gap: calc(var(--size-space) * 4); }
+  .gap-y-6 { row-gap: calc(var(--size-space) * 6); }
+  .gap-y-10 { row-gap: calc(var(--size-space) * 10); }
+  /* padding */
+  .p-0 { padding: 0; }
+  .p-2 { padding: calc(var(--size-space) * 2); }
+  .p-4 { padding: calc(var(--size-space) * 4); }
+  .p-6 { padding: calc(var(--size-space) * 6); }
+  .p-10 { padding: calc(var(--size-space) * 10); }
+  /* padding-inline */
+  .px-0 { padding-inline: 0; }
+  .px-2 { padding-inline: calc(var(--size-space) * 2); }
+  .px-4 { padding-inline: calc(var(--size-space) * 4); }
+  .px-6 { padding-inline: calc(var(--size-space) * 6); }
+  .px-10 { padding-inline: calc(var(--size-space) * 10); }
+  /* padding-block */
+  .py-0 { padding-block: 0; }
+  .py-2 { padding-block: calc(var(--size-space) * 2); }
+  .py-4 { padding-block: calc(var(--size-space) * 4); }
+  .py-6 { padding-block: calc(var(--size-space) * 6); }
+  .py-10 { padding-block: calc(var(--size-space) * 10); }
+  /* padding-inline-start */
+  .ps-0 { padding-inline-start: 0; }
+  .ps-2 { padding-inline-start: calc(var(--size-space) * 2); }
+  .ps-4 { padding-inline-start: calc(var(--size-space) * 4); }
+  .ps-6 { padding-inline-start: calc(var(--size-space) * 6); }
+  .ps-10 { padding-inline-start: calc(var(--size-space) * 10); }
+  /* padding-inline-end */
+  .pe-0 { padding-inline-end: 0; }
+  .pe-2 { padding-inline-end: calc(var(--size-space) * 2); }
+  .pe-4 { padding-inline-end: calc(var(--size-space) * 4); }
+  .pe-6 { padding-inline-end: calc(var(--size-space) * 6); }
+  .pe-10 { padding-inline-end: calc(var(--size-space) * 10); }
+  /* gap by role */
+  .gap-block { gap: var(--size-space-block); }
+  .gap-section { gap: var(--size-space-section); }
+  .gap-group { gap: var(--size-space-group); }
+  /* layout: a column, a row whose items share a center, wrapping, a grid of equal columns, an item that grows */
+  .stack { display: flex; flex-direction: column; }
+  .row { display: flex; flex-direction: row; align-items: center; }
+  .wrap { flex-wrap: wrap; }
+  .grid { display: grid; }
+  .cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+  .cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .grow { flex: 1 1 0; min-inline-size: 0; }
+}

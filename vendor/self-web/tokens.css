@@ -1,0 +1,892 @@
+/* SELF 32.0.0: its tokens as custom properties
+   Written by tools/generate.mjs from SELF's definition. Do not edit: change the definition and write it again. */
+/* Set a context on any element, and everything inside follows it:
+   data-mode="light" | "dark" | "system" (default light)
+   data-density="compact" | "roomy" (default compact) */
+
+@property --color-palette-neutral-3 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-neutral-8 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-neutral-12 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-neutral-13 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-neutral-20 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-neutral-30 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-neutral-88 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-neutral-93 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-neutral-95 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-neutral-100 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-danger-38 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-danger-72 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-warning-40 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-warning-84 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-success-40 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-success-82 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-neutral-variant-40 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-neutral-variant-49 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-neutral-variant-56 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-neutral-variant-67 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-neutral-variant-70 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-accent-3 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-accent-8 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-accent-12 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-accent-20 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-accent-84 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-accent-93 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-accent-100 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-series-1-55 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-series-1-67 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-series-2-55 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-series-2-70 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-series-3-52 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-series-3-59 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-series-4-55 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-series-4-67 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-series-5-50 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-series-5-62 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-series-6-57 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-series-6-66 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-lua-37 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-brand-53 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-brand-55 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-brand-93 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-scrim {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-brand-lua-fallback {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --size-type-overline {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --line-height-type-overline {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --tracking-type-overline {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --size-type-meta {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --line-height-type-meta {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --tracking-type-meta {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --size-type-small {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --line-height-type-small {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --tracking-type-small {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --size-type-body {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --line-height-type-body {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --tracking-type-body {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --size-type-prose {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --line-height-type-prose {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --tracking-type-prose {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --size-type-title {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --line-height-type-title {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --tracking-type-title {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --size-type-headline {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --line-height-type-headline {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --tracking-type-headline {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --size-type-display {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --line-height-type-display {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --tracking-type-display {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --size-space {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --size-space-block {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --size-space-section {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --size-space-group {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --size-radius-ctl {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --size-radius-bubble {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --size-control-h {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --size-control-h-sm {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --size-target-min {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --size-icon-stroke {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --size-rail {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --color-room {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --opacity-disabled {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --opacity-faded {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --size-room-blur {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --duration-fast {
+  syntax: "<time>";
+  inherits: true;
+  initial-value: 0s;
+}
+@property --duration-enter {
+  syntax: "<time>";
+  inherits: true;
+  initial-value: 0s;
+}
+@property --color-bg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-surface {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-surface-2 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-border {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-border-strong {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-text {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-text-muted {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-accent-hover {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-accent-fill {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-accent-fill-hover {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-accent-contrast {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-success {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-warning {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-danger {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-brand-haze {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-brand-name {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-brand {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-brand-tint {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-series-1 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-series-2 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-series-3 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-series-4 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-series-5 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-series-6 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-shadow-pop {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --opacity-room {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --size-type-base {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --line-height-type-base {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --size-radius-card {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --size-rail-edge {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --size-rail-bar {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --size-notice-start {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@layer self.tokens {
+  :root {
+    color-scheme: light;
+    --color-palette-neutral-3: #0c0b08;
+    --color-palette-neutral-8: #191714;
+    --color-palette-neutral-12: #211f1b;
+    --color-palette-neutral-13: #23211d;
+    --color-palette-neutral-20: #32302c;
+    --color-palette-neutral-30: #494642;
+    --color-palette-neutral-88: #e1dcd5;
+    --color-palette-neutral-93: #f0eae3;
+    --color-palette-neutral-95: #f5f0e9;
+    --color-palette-neutral-100: #ffffff;
+    --color-palette-danger-38: #ad1f38;
+    --color-palette-danger-72: #ff9197;
+    --color-palette-warning-40: #805600;
+    --color-palette-warning-84: #ffc876;
+    --color-palette-success-40: #2c6a3d;
+    --color-palette-success-82: #99dba4;
+    --color-palette-neutral-variant-40: #625e53;
+    --color-palette-neutral-variant-49: #797469;
+    --color-palette-neutral-variant-56: #8b867a;
+    --color-palette-neutral-variant-67: #a8a396;
+    --color-palette-neutral-variant-70: #b1ab9e;
+    --color-palette-accent-3: #0d0b07;
+    --color-palette-accent-8: #1a1713;
+    --color-palette-accent-12: #221f1b;
+    --color-palette-accent-20: #33302b;
+    --color-palette-accent-84: #d8d0ca;
+    --color-palette-accent-93: #f2eae3;
+    --color-palette-accent-100: #ffffff;
+    --color-palette-series-1-55: #418f96;
+    --color-palette-series-1-67: #63afb6;
+    --color-palette-series-2-55: #a47e21;
+    --color-palette-series-2-70: #cfa545;
+    --color-palette-series-3-52: #8d6dba;
+    --color-palette-series-3-59: #a07fce;
+    --color-palette-series-4-55: #64903f;
+    --color-palette-series-4-67: #83b05b;
+    --color-palette-series-5-50: #bb5383;
+    --color-palette-series-5-62: #e171a2;
+    --color-palette-series-6-57: #5e8db7;
+    --color-palette-series-6-66: #76a5d0;
+    --color-palette-lua-37: #6c26d8;
+    --color-palette-brand-53: #d35911;
+    --color-palette-brand-55: #da5e17;
+    --color-palette-brand-93: #ffe6dc;
+    --color-scrim: rgb(0 0 0 / 0.45);
+    --color-brand-lua-fallback: var(--color-palette-lua-37);
+    --font-sans: "IBM Plex Sans", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    --font-mono: "Lilex", "IBM Plex Mono", "Cascadia Mono", "Consolas", ui-monospace, monospace;
+    --font-brand: "Ubuntu", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    --font-display: "IBM Plex Serif", "Georgia", serif;
+    --size-type-overline: 0.6875rem;
+    --line-height-type-overline: 1.4;
+    --tracking-type-overline: 0;
+    --size-type-meta: 0.75rem;
+    --line-height-type-meta: 1.4;
+    --tracking-type-meta: 0;
+    --size-type-small: 0.8125rem;
+    --line-height-type-small: 1.45;
+    --tracking-type-small: 0;
+    --size-type-body: 0.875rem;
+    --line-height-type-body: 1.45;
+    --tracking-type-body: 0;
+    --size-type-prose: 1rem;
+    --line-height-type-prose: 1.55;
+    --tracking-type-prose: 0;
+    --size-type-title: 1.25rem;
+    --line-height-type-title: 1.3;
+    --tracking-type-title: -0.013;
+    --size-type-headline: 1.75rem;
+    --line-height-type-headline: 1.25;
+    --tracking-type-headline: -0.022;
+    --size-type-display: 2.5rem;
+    --line-height-type-display: 1.2;
+    --tracking-type-display: -0.025;
+    --size-space: 0.25rem;
+    --size-space-block: 1rem;
+    --size-space-section: 1.5rem;
+    --size-space-group: 2.5rem;
+    --size-radius-ctl: 4px;
+    --size-radius-bubble: 8px;
+    --size-control-h: 32px;
+    --size-control-h-sm: 24px;
+    --size-target-min: 40px;
+    --size-icon-stroke: 1.25px;
+    --size-rail: 3px;
+    --color-room: var(--color-bg);
+    --opacity-disabled: 0.55;
+    --opacity-faded: 0.7;
+    --size-room-blur: 16px;
+    --duration-fast: 120ms;
+    --duration-enter: 200ms;
+    --ease-enter: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --shadow-pop: 0px 3px 0px 0px var(--color-shadow-pop);
+    --color-bg: var(--color-palette-neutral-95);
+    --color-surface: var(--color-palette-neutral-100);
+    --color-surface-2: var(--color-palette-neutral-93);
+    --color-border: var(--color-palette-neutral-88);
+    --color-border-strong: var(--color-palette-neutral-variant-56);
+    --color-text: var(--color-palette-neutral-12);
+    --color-text-muted: var(--color-palette-neutral-variant-40);
+    --color-accent: var(--color-palette-accent-12);
+    --color-accent-hover: var(--color-palette-accent-3);
+    --color-accent-fill: var(--color-palette-accent-12);
+    --color-accent-fill-hover: var(--color-palette-accent-20);
+    --color-accent-contrast: var(--color-palette-accent-100);
+    --color-success: var(--color-palette-success-40);
+    --color-warning: var(--color-palette-warning-40);
+    --color-danger: var(--color-palette-danger-38);
+    --color-brand-haze: var(--color-palette-neutral-30);
+    --color-brand-name: var(--color-palette-neutral-variant-40);
+    --color-brand: var(--color-palette-brand-53);
+    --color-brand-tint: var(--color-palette-brand-93);
+    --color-series-1: var(--color-palette-series-1-55);
+    --color-series-2: var(--color-palette-series-2-55);
+    --color-series-3: var(--color-palette-series-3-52);
+    --color-series-4: var(--color-palette-series-4-55);
+    --color-series-5: var(--color-palette-series-5-50);
+    --color-series-6: var(--color-palette-series-6-57);
+    --color-shadow-pop: rgb(0 0 0 / 0.16);
+    --opacity-room: 0.92;
+    --size-type-base: var(--size-type-body);
+    --line-height-type-base: var(--line-height-type-body);
+    --size-radius-card: 6px;
+    --size-rail-edge: var(--size-rail);
+    --size-rail-bar: 0px;
+    --size-notice-start: 16px;
+  }
+
+  [data-mode="light"] {
+    color-scheme: light;
+    --color-bg: var(--color-palette-neutral-95);
+    --color-surface: var(--color-palette-neutral-100);
+    --color-surface-2: var(--color-palette-neutral-93);
+    --color-border: var(--color-palette-neutral-88);
+    --color-border-strong: var(--color-palette-neutral-variant-56);
+    --color-text: var(--color-palette-neutral-12);
+    --color-text-muted: var(--color-palette-neutral-variant-40);
+    --color-accent: var(--color-palette-accent-12);
+    --color-accent-hover: var(--color-palette-accent-3);
+    --color-accent-fill: var(--color-palette-accent-12);
+    --color-accent-fill-hover: var(--color-palette-accent-20);
+    --color-accent-contrast: var(--color-palette-accent-100);
+    --color-success: var(--color-palette-success-40);
+    --color-warning: var(--color-palette-warning-40);
+    --color-danger: var(--color-palette-danger-38);
+    --color-brand-haze: var(--color-palette-neutral-30);
+    --color-brand-name: var(--color-palette-neutral-variant-40);
+    --color-brand: var(--color-palette-brand-53);
+    --color-brand-tint: var(--color-palette-brand-93);
+    --color-series-1: var(--color-palette-series-1-55);
+    --color-series-2: var(--color-palette-series-2-55);
+    --color-series-3: var(--color-palette-series-3-52);
+    --color-series-4: var(--color-palette-series-4-55);
+    --color-series-5: var(--color-palette-series-5-50);
+    --color-series-6: var(--color-palette-series-6-57);
+    --color-shadow-pop: rgb(0 0 0 / 0.16);
+    --opacity-room: 0.92;
+    --color-room: var(--color-bg);
+    --shadow-pop: 0px 3px 0px 0px var(--color-shadow-pop);
+  }
+
+  [data-mode="dark"] {
+    color-scheme: dark;
+    --color-bg: var(--color-palette-neutral-3);
+    --color-surface: var(--color-palette-neutral-8);
+    --color-surface-2: var(--color-palette-neutral-13);
+    --color-border: var(--color-palette-neutral-20);
+    --color-border-strong: var(--color-palette-neutral-variant-49);
+    --color-text: var(--color-palette-neutral-93);
+    --color-text-muted: var(--color-palette-neutral-variant-70);
+    --color-accent: var(--color-palette-accent-93);
+    --color-accent-hover: var(--color-palette-accent-100);
+    --color-accent-fill: var(--color-palette-accent-93);
+    --color-accent-fill-hover: var(--color-palette-accent-84);
+    --color-accent-contrast: var(--color-palette-accent-8);
+    --color-success: var(--color-palette-success-82);
+    --color-warning: var(--color-palette-warning-84);
+    --color-danger: var(--color-palette-danger-72);
+    --color-brand-haze: var(--color-palette-neutral-variant-67);
+    --color-brand-name: var(--color-palette-neutral-variant-56);
+    --color-brand: var(--color-palette-brand-55);
+    --color-brand-tint: var(--color-palette-neutral-13);
+    --color-series-1: var(--color-palette-series-1-67);
+    --color-series-2: var(--color-palette-series-2-70);
+    --color-series-3: var(--color-palette-series-3-59);
+    --color-series-4: var(--color-palette-series-4-67);
+    --color-series-5: var(--color-palette-series-5-62);
+    --color-series-6: var(--color-palette-series-6-66);
+    --color-shadow-pop: rgb(0 0 0 / 0.6);
+    --opacity-room: 0.85;
+    --color-room: var(--color-bg);
+    --shadow-pop: 0px 3px 0px 0px var(--color-shadow-pop);
+  }
+
+  [data-density="compact"] {
+    --size-type-base: var(--size-type-body);
+    --line-height-type-base: var(--line-height-type-body);
+    --size-radius-card: 6px;
+    --size-rail-edge: var(--size-rail);
+    --size-rail-bar: 0px;
+    --size-notice-start: 16px;
+
+  }
+
+  [data-density="roomy"] {
+    --size-type-base: var(--size-type-prose);
+    --line-height-type-base: var(--line-height-type-prose);
+    --size-radius-card: 8px;
+    --size-rail-edge: 0px;
+    --size-rail-bar: var(--size-rail);
+    --size-notice-start: 32px;
+
+  }
+
+  [data-mode="system"] {
+    color-scheme: light;
+    --color-bg: var(--color-palette-neutral-95);
+    --color-surface: var(--color-palette-neutral-100);
+    --color-surface-2: var(--color-palette-neutral-93);
+    --color-border: var(--color-palette-neutral-88);
+    --color-border-strong: var(--color-palette-neutral-variant-56);
+    --color-text: var(--color-palette-neutral-12);
+    --color-text-muted: var(--color-palette-neutral-variant-40);
+    --color-accent: var(--color-palette-accent-12);
+    --color-accent-hover: var(--color-palette-accent-3);
+    --color-accent-fill: var(--color-palette-accent-12);
+    --color-accent-fill-hover: var(--color-palette-accent-20);
+    --color-accent-contrast: var(--color-palette-accent-100);
+    --color-success: var(--color-palette-success-40);
+    --color-warning: var(--color-palette-warning-40);
+    --color-danger: var(--color-palette-danger-38);
+    --color-brand-haze: var(--color-palette-neutral-30);
+    --color-brand-name: var(--color-palette-neutral-variant-40);
+    --color-brand: var(--color-palette-brand-53);
+    --color-brand-tint: var(--color-palette-brand-93);
+    --color-series-1: var(--color-palette-series-1-55);
+    --color-series-2: var(--color-palette-series-2-55);
+    --color-series-3: var(--color-palette-series-3-52);
+    --color-series-4: var(--color-palette-series-4-55);
+    --color-series-5: var(--color-palette-series-5-50);
+    --color-series-6: var(--color-palette-series-6-57);
+    --color-shadow-pop: rgb(0 0 0 / 0.16);
+    --opacity-room: 0.92;
+    --color-room: var(--color-bg);
+    --shadow-pop: 0px 3px 0px 0px var(--color-shadow-pop);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    [data-mode="system"] {
+      color-scheme: dark;
+      --color-bg: var(--color-palette-neutral-3);
+      --color-surface: var(--color-palette-neutral-8);
+      --color-surface-2: var(--color-palette-neutral-13);
+      --color-border: var(--color-palette-neutral-20);
+      --color-border-strong: var(--color-palette-neutral-variant-49);
+      --color-text: var(--color-palette-neutral-93);
+      --color-text-muted: var(--color-palette-neutral-variant-70);
+      --color-accent: var(--color-palette-accent-93);
+      --color-accent-hover: var(--color-palette-accent-100);
+      --color-accent-fill: var(--color-palette-accent-93);
+      --color-accent-fill-hover: var(--color-palette-accent-84);
+      --color-accent-contrast: var(--color-palette-accent-8);
+      --color-success: var(--color-palette-success-82);
+      --color-warning: var(--color-palette-warning-84);
+      --color-danger: var(--color-palette-danger-72);
+      --color-brand-haze: var(--color-palette-neutral-variant-67);
+      --color-brand-name: var(--color-palette-neutral-variant-56);
+      --color-brand: var(--color-palette-brand-55);
+      --color-brand-tint: var(--color-palette-neutral-13);
+      --color-series-1: var(--color-palette-series-1-67);
+      --color-series-2: var(--color-palette-series-2-70);
+      --color-series-3: var(--color-palette-series-3-59);
+      --color-series-4: var(--color-palette-series-4-67);
+      --color-series-5: var(--color-palette-series-5-62);
+      --color-series-6: var(--color-palette-series-6-66);
+      --color-shadow-pop: rgb(0 0 0 / 0.6);
+      --opacity-room: 0.85;
+      --color-room: var(--color-bg);
+      --shadow-pop: 0px 3px 0px 0px var(--color-shadow-pop);
+    }
+  }
+}
