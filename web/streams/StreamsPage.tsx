@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import type { Stream } from "../../shared/streams";
+import { useGlows } from "../activity";
 import { describeError } from "../api";
 import { navigate } from "../navigation";
 import { Button, EmptyState, Icon, Notice, PageHead, part } from "../self";
@@ -52,9 +53,16 @@ export function StreamsPage({ list: { loaded } }: { list: StreamList }) {
 }
 
 function StreamTile({ stream }: { stream: Stream }) {
+  const tile = useRef<HTMLLIElement>(null);
+  useGlows(stream.id, (glows) => {
+    const strongest = (kind: "level" | "flash") =>
+      Math.max(0, ...[...glows.values()].map((glow) => glow[kind])).toFixed(3);
+    tile.current?.style.setProperty("--level", strongest("level"));
+    tile.current?.style.setProperty("--flash", strongest("flash"));
+  });
   const thumbnail = thumbnailAddress(stream);
   return (
-    <li {...part("work-grid-tile", "container")} className="stream-tile">
+    <li ref={tile} {...part("work-grid-tile", "container")} className="stream-tile">
       <div className="stream-thumbnail" data-mode="dark" data-dimmed={stream.state !== "live"}>
         {thumbnail === undefined ? (
           <Icon scope="empty-state" name="icon" glyph="cctv" />
@@ -65,6 +73,7 @@ function StreamTile({ stream }: { stream: Stream }) {
             style={{ aspectRatio: `${stream.width} / ${stream.height}` }}
           />
         )}
+        <div className="stream-activity" />
       </div>
       <div className="stream-line">
         <a className="stream-link" href={`/streams/${stream.id}`}>

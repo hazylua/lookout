@@ -59,11 +59,25 @@
   vector-effect: non-scaling-stroke;
 }
 .zone-shape {
-  fill: var(--zone-color);
-  fill-opacity: 0.14;
-  stroke: var(--zone-color);
-  stroke-width: 2;
+  --resting-opacity: 0.14;
+  fill: color-mix(in srgb, #fff calc(var(--flash, 0) * 45%), var(--zone-color));
+  fill-opacity: calc(var(--resting-opacity) + var(--level, 0) * 0.4 + var(--flash, 0) * 0.3);
+  stroke: color-mix(in srgb, #fff calc(var(--flash, 0) * 70%), var(--zone-color));
+  stroke-width: calc(2px + var(--level, 0) * 2px);
   outline: none;
+}
+.zone-halo {
+  fill: none;
+  stroke: var(--zone-color);
+  stroke-width: 9px;
+  stroke-linejoin: round;
+  stroke-opacity: calc(var(--level, 0) * 0.35 + var(--flash, 0) * 0.3);
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+.zone-halo-wide {
+  stroke-width: 20px;
+  stroke-opacity: calc(var(--level, 0) * 0.18 + var(--flash, 0) * 0.3);
 }
 .zone-shape[data-disabled="true"] {
   fill-opacity: 0;
@@ -74,7 +88,7 @@
   cursor: pointer;
 }
 .zone-layer[data-tool="select"] .zone-shape[data-selected="true"] {
-  fill-opacity: 0.24;
+  --resting-opacity: 0.24;
   stroke-width: 3;
   touch-action: none;
   cursor: move;
@@ -212,6 +226,10 @@
 .zone-open:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: -2px;
+}
+.zone-measuring {
+  min-block-size: 44px;
+  padding: calc(var(--size-space) * 2) calc(var(--size-space) * 4);
 }
 .zone-swatch {
   flex: none;

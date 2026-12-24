@@ -21,6 +21,7 @@ export type MonitorParts = {
   ffmpeg: Tool;
   thumbnailDir: string;
   onChange: () => void;
+  onState: (streamId: number, state: StreamState) => void;
   onFrame: (frame: Frame) => void;
   onReconnected: (stream: StoredStream) => void;
 };
@@ -131,6 +132,7 @@ export class Monitor {
       this.#hasFailed = false;
     } else if (failure !== undefined) this.#hasFailed = true;
     log.info("stream.state", { stream: this.#stream.id, state, ...failure });
+    this.#parts.onState(this.#stream.id, state);
     this.#parts.onChange();
   }
 
