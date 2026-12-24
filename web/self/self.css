@@ -1,0 +1,60 @@
+:is(input, select)[data-scope="text-control"][data-part="value"] {
+  flex: 1 1 auto;
+  inline-size: 100%;
+  min-inline-size: 0;
+  block-size: 100%;
+  outline: none;
+  cursor: inherit;
+}
+[data-scope="text-control"][data-part="container"]:has(> select),
+select[data-scope="text-control"][data-part="value"] {
+  cursor: pointer;
+}
+
+[data-scope="slider"][data-part="control"] {
+  touch-action: pan-y;
+}
+[data-scope="slider"] > input[data-native] {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+dialog[data-scope="dialog"] {
+  max-inline-size: none;
+  max-block-size: none;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+}
+dialog[data-scope="dialog"]::backdrop {
+  background: none;
+}
+h2[data-scope="dialog"] {
+  margin: 0;
+}
+
+[data-scope="panel"] :is(h2, h3)[data-part="title"] {
+  margin: 0;
+}
+
+[data-held="notice.action"] {
+  flex: none;
+}
+.notice-line {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+[data-scope="statusarea"][data-part="text"] {
+  flex: 1 1 auto;
+}
+[data-held="statusarea.close"] {
+  align-self: center;
+  margin-block: calc(var(--size-space) * -2);
+  margin-inline-end: calc(var(--size-space) * -2);
+}
