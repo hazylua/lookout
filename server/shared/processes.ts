@@ -17,11 +17,9 @@ export async function runBriefly(
     new Response(child.stderr).text(),
     child.exited,
   ]).then(([output, messages, exitCode]): Finished => ({ output, messages, exitCode }));
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  const limit = new Promise<undefined>((resolve) => {
-    timer = setTimeout(resolve, withinMs);
-  });
-  const result = await Promise.race([finished, limit]);
+  const limit = Promise.withResolvers<undefined>();
+  const timer = setTimeout(() => limit.resolve(undefined), withinMs);
+  const result = await Promise.race([finished, limit.promise]);
   clearTimeout(timer);
   if (result === undefined) void endWithDescendants(child, 0);
   return result;
