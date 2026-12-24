@@ -25,11 +25,10 @@ function toZone(row: Row): Zone {
 }
 
 export function listZones(database: Database, streamId?: number): Zone[] {
-  const rows =
-    streamId === undefined
-      ? database.query<Row, []>(`${SELECT} ORDER BY id`).all()
-      : database.query<Row, [number]>(`${SELECT} WHERE stream_id = ? ORDER BY id`).all(streamId);
-  return rows.map(toZone);
+  return database
+    .query<Row, [number | null]>(`${SELECT} WHERE ?1 IS NULL OR stream_id = ?1 ORDER BY id`)
+    .all(streamId ?? null)
+    .map(toZone);
 }
 
 export function findZone(database: Database, id: number): Zone | undefined {
