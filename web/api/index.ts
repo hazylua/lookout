@@ -11,19 +11,27 @@ export function onSignedOut(listener: () => void): () => void {
   return () => void signedOutListeners.delete(listener);
 }
 
-export async function send<T = undefined>(
+export function send<T = undefined>(
   method: "GET" | "POST" | "PATCH" | "DELETE",
   path: string,
   body?: unknown,
 ): Promise<Answer<T>> {
+  return request<T>(path, {
+    method,
+    ...(body === undefined
+      ? {}
+      : { body: JSON.stringify(body), headers: { "Content-Type": "application/json" } }),
+  });
+}
+
+export function upload<T>(path: string, file: File): Promise<Answer<T>> {
+  return request<T>(path, { method: "POST", body: file });
+}
+
+async function request<T>(path: string, init: RequestInit): Promise<Answer<T>> {
   let response: Response;
   try {
-    response = await fetch(path, {
-      method,
-      ...(body === undefined
-        ? {}
-        : { body: JSON.stringify(body), headers: { "Content-Type": "application/json" } }),
-    });
+    response = await fetch(path, init);
   } catch {
     return { ok: false, error: { code: "offline" } };
   }

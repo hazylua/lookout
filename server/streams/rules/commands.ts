@@ -66,15 +66,6 @@ export function mjpegCommand(ffmpeg: Tool, source: Source): string[] {
   ];
 }
 
-export function encodeJpegCommand(ffmpeg: Tool, { width, height }: Size): string[] {
-  return [
-    ffmpeg.path,
-    ...words("-hide_banner -nostats -loglevel error"),
-    ...words(`-f rawvideo -pix_fmt yuv420p -s ${width}x${height} -i pipe:0`),
-    ...words("-frames:v 1 -pix_fmt yuvj420p -c:v mjpeg -q:v 4 -f image2pipe pipe:1"),
-  ];
-}
-
 function input(ffmpeg: Tool, { address, transport }: Source): string[] {
   const timeout = `${timeoutOption(ffmpeg.version)} ${END_WITHOUT_LOOKOUT_AFTER_US}`;
   return [

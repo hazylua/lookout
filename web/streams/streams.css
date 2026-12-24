@@ -60,6 +60,11 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.stream-muted {
+  flex: none;
+  margin-inline-start: auto;
+  color: var(--color-text-muted);
+}
 .stream-link::after {
   position: absolute;
   inset: 0;

@@ -2,7 +2,7 @@ import { useCallback, useState } from "react";
 
 import type { Stream, StreamState } from "../../shared/streams";
 import { type RequestError, send } from "../api";
-import { type LiveEvent, useLive } from "../live";
+import { useLive } from "../live";
 
 export type LoadedStreams =
   | { state: "loading" }
@@ -22,19 +22,15 @@ export function useStreams(): StreamList {
       );
     }
   }, []);
-  const onLive = useCallback(
-    (event: LiveEvent) => {
-      if (event.type === "status") {
-        const { stream: id, state } = event;
-        setLoaded((before) => (before.state === "loaded" ? withState(before, id, state) : before));
-      }
-      if (event.type === "connected" || (event.type === "changed" && event.what === "streams")) {
-        void reload();
-      }
-    },
-    [reload],
-  );
-  useLive(onLive);
+  useLive((event) => {
+    if (event.type === "status") {
+      const { stream: id, state } = event;
+      setLoaded((before) => (before.state === "loaded" ? withState(before, id, state) : before));
+    }
+    if (event.type === "connected" || (event.type === "changed" && event.what === "streams")) {
+      void reload();
+    }
+  });
   return { loaded, reload };
 }
 

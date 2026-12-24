@@ -14,7 +14,13 @@ export type ApiErrorCode =
   | "zoneMissing"
   | "zoneShape"
   | "zoneCount"
-  | "zoneSettings";
+  | "zoneSettings"
+  | "soundMissing"
+  | "soundInUse"
+  | "soundFormat"
+  | "soundSize"
+  | "eventMissing"
+  | "keptDays";
 
 export type ApiError = { code: ApiErrorCode; detail?: string; retryAt?: number };
 export type ApiFailure = { error: ApiError };

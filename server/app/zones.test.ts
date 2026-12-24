@@ -23,6 +23,7 @@ function open() {
   const zones = createZones({
     database,
     hasStream: (id) => id === 1,
+    hasSound: (id) => id === 1,
     onChange: (stream) => void changed.push(stream),
   });
   return { database, zones, changed };
@@ -33,7 +34,15 @@ test("adds a zone with defaults and says its stream changed", () => {
   const added = zones.add(1, DOOR);
   expect(added).toMatchObject({
     ok: true,
-    zone: { ...DOOR, streamId: 1, sensitivity: 50, cooldown: 10, enabled: true, tags: [] },
+    zone: {
+      ...DOOR,
+      streamId: 1,
+      sensitivity: 50,
+      cooldown: 10,
+      enabled: true,
+      tags: [],
+      soundId: null,
+    },
   });
   expect(zones.list(1)).toHaveLength(1);
   expect(zones.list(2)).toEqual([]);
@@ -85,6 +94,8 @@ test.each([
   [{ cooldown: -1 }, "zoneSettings"],
   [{ cooldown: 1.5 }, "zoneSettings"],
   [{ enabled: 1 }, "zoneSettings"],
+  [{ soundId: "1" }, "zoneSettings"],
+  [{ soundId: 2 }, "soundMissing"],
   [{ tags: [""] }, "zoneSettings"],
   [{ tags: Array.from({ length: 11 }, String) }, "zoneSettings"],
 ])("refuses %j", (change, code) => {
@@ -92,6 +103,21 @@ test.each([
   expect(zones.add(1, { ...DOOR, ...change })).toEqual({ ok: false, code } as never);
   zones.add(1, DOOR);
   expect(zones.edit(1, change)).toEqual({ ok: false, code } as never);
+});
+
+test("gives a zone a sound, replaces it and says which streams changed", () => {
+  const { zones, database, changed } = open();
+  database.run(
+    "INSERT INTO sounds (id, name, file, format, created_at) VALUES (1, 'Bell', 'a.mp3', 'mp3', 0)",
+  );
+  zones.add(1, { ...DOOR, soundId: 1 });
+  zones.add(1, DOOR);
+  changed.length = 0;
+  zones.replaceSound(1, null);
+  expect(zones.list(1).map((zone) => zone.soundId)).toEqual([null, null]);
+  expect(changed).toEqual([1]);
+  zones.replaceSound(1, null);
+  expect(changed).toEqual([1]);
 });
 
 test("knows a zone or stream that isn't there", () => {

@@ -1,5 +1,7 @@
+import { StoragePanel } from "../events";
 import { SignOutButton } from "../session";
 import { ButtonLink, PageHead, Panel } from "../self";
+import { SoundLibrary } from "../sounds";
 import { t } from "../text";
 
 export function SettingsPage({
@@ -12,6 +14,8 @@ export function SettingsPage({
   return (
     <>
       <PageHead title={t("settings.title")} />
+      <SoundLibrary />
+      <StoragePanel />
       {canSignOut ? (
         <Panel title={t("settings.session")} titleId="session">
           <SignOutButton onSignedOut={onSignedOut} />

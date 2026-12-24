@@ -12,6 +12,7 @@ export function zoneRoutes(zones: Zones, { protect }: Gate) {
         answer(zones.add(readId(request.params.id) ?? 0, await readFields(request)), 201),
       ),
     },
+    "/api/zones": { GET: protect<"/api/zones">(() => reply(zones.list())) },
     "/api/zones/:id": {
       PATCH: protect<"/api/zones/:id">(async (request) =>
         answer(zones.edit(readId(request.params.id) ?? 0, await readFields(request)), 200),

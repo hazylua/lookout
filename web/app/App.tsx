@@ -1,10 +1,12 @@
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 
+import { EventsPage } from "../events";
 import { useIsConnectionLost } from "../live";
 import { MediaToolsNotice } from "../media-tools";
 import { usePath } from "../navigation";
 import { Notice } from "../self";
 import { OnlyHereNotice, SignInPage, useSession } from "../session";
+import { BlockedNotice, MuteButton, useZoneSounds } from "../sounds";
 import { readStreamId, StreamPage, StreamsPage, useStreams } from "../streams";
 import { t } from "../text";
 import { Frame, type Place } from "./Frame";
@@ -14,6 +16,7 @@ import { useHealth } from "./use-health";
 
 const PLACES: readonly Place[] = [
   { href: "/", label: t("streams.title"), icon: "cctv" },
+  { href: "/alerts", label: t("events.title"), icon: "bell" },
   { href: "/settings", label: t("settings.title"), icon: "settings" },
 ];
 
@@ -34,25 +37,31 @@ function SignedIn({ session }: { session: ReturnType<typeof useSession> }) {
     if (isConnectionLost) void refresh();
   }, [isConnectionLost, refresh]);
 
+  const streams = list.loaded.state === "loaded" ? list.loaded.streams : undefined;
+  const mutedStreams = useMemo(
+    () => new Set(streams?.filter((stream) => stream.muted).map((stream) => stream.id)),
+    [streams],
+  );
+  const { areSoundsUsed } = useZoneSounds(mutedStreams);
+
   const streamId = readStreamId(path);
-  const stream =
-    list.loaded.state === "loaded"
-      ? list.loaded.streams.find((other) => other.id === streamId)
-      : undefined;
-  const place = path === "/styles" || path === "/settings" ? "/settings" : "/";
+  const stream = streams?.find((other) => other.id === streamId);
+  const place = path === "/styles" ? "/settings" : streamId === undefined ? path : "/";
   const title =
     stream?.name ??
     (path === "/styles"
       ? t("styles.title")
-      : path === "/settings"
-        ? t("settings.title")
-        : t("streams.title"));
+      : (PLACES.find((other) => other.href === place)?.label ?? t("streams.title")));
   useEffect(() => {
     document.title = t("app.pageTitle", { page: title });
   }, [title]);
 
   return (
-    <Frame places={PLACES} current={place}>
+    <Frame
+      places={PLACES}
+      current={place}
+      tools={{ labeled: <MuteButton look="labeled" />, icon: <MuteButton look="icon" /> }}
+    >
       {isConnectionLost ? <Notice tone="warning">{t("app.connectionLost")}</Notice> : null}
       {health.state === "failed" && !isConnectionLost ? (
         <Notice kind="failure" title={t("app.serverFailed")}>
@@ -60,11 +69,14 @@ function SignedIn({ session }: { session: ReturnType<typeof useSession> }) {
         </Notice>
       ) : null}
       {health.state === "loaded" ? <MediaToolsNotice tools={health.mediaTools} /> : null}
+      {areSoundsUsed ? <BlockedNotice /> : null}
       {session.state === "noPassword" && streamId === undefined ? <OnlyHereNotice /> : null}
       {path === "/styles" ? (
         <StyleSheetPage />
       ) : path === "/settings" ? (
         <SettingsPage canSignOut={session.state === "signedIn"} onSignedOut={refresh} />
+      ) : path === "/alerts" ? (
+        <EventsPage />
       ) : streamId === undefined ? (
         <StreamsPage list={list} />
       ) : (
