@@ -17,7 +17,9 @@
     "missingAt": "{{name}}: not found at {{path}}",
     "failed": "{{name}}: {{cause}}",
     "restart": "After installing ffmpeg, restart lookout from a new terminal.",
-    "guide": "How to install ffmpeg"
+    "guide": "How to install ffmpeg",
+    "exited": "{{name}}: exit code {{code}}",
+    "unrecognized": "{{name}}: {{path}} is another program"
   },
   "styles": {
     "title": "Style sheet",

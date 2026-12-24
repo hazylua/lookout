@@ -30,10 +30,10 @@ async function detect(name: MediaToolName, configuredPath?: string): Promise<Med
     });
     const [output, exitCode] = await Promise.all([new Response(child.stdout).text(), child.exited]);
     if (child.signalCode !== null) return { state: "failed", cause: String(child.signalCode) };
-    if (exitCode !== 0) return { state: "failed", cause: `exit code ${exitCode}` };
+    if (exitCode !== 0) return { state: "exited", code: exitCode };
     const version = readVersion(name, output);
     return version === undefined
-      ? { state: "failed", cause: `${program} isn't ${name}` }
+      ? { state: "unrecognized", path: program }
       : { state: "found", version };
   } catch (error) {
     return { state: "failed", cause: error instanceof Error ? error.message : String(error) };

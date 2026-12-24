@@ -16,9 +16,7 @@ const database = openDatabase(join(config.dataDir, "lookout.db"));
 migrate(database, MIGRATIONS);
 
 const mediaTools = await detectMediaTools(config.toolPaths);
-for (const tool of listUnusable(mediaTools)) {
-  console.warn(`${tool.name} can't run: ${tool.state === "failed" ? tool.cause : "not found"}`);
-}
+for (const tool of listUnusable(mediaTools)) console.warn(JSON.stringify(tool));
 
 const server = startServer({
   host: config.host,

@@ -10,7 +10,7 @@ test("a program that isn't there is missing", async () => {
   });
 });
 
-test("another program under ffmpeg's name fails", async () => {
+test("another program in ffmpeg's place isn't taken for it", async () => {
   const { ffmpeg } = await detectMediaTools({ ffmpeg: process.execPath });
-  expect(ffmpeg.state).toBe("failed");
+  expect(["exited", "unrecognized"]).toContain(ffmpeg.state);
 });

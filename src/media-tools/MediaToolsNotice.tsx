@@ -32,10 +32,17 @@ export function MediaToolsNotice({ tools }: { tools: MediaTools }) {
 }
 
 function describe(tool: UnusableTool): string {
-  if (tool.state === "failed") {
-    return t("mediaTools.failed", { name: tool.name, cause: tool.cause });
+  const { name } = tool;
+  switch (tool.state) {
+    case "missing":
+      return tool.configuredPath === undefined
+        ? t("mediaTools.missing", { name })
+        : t("mediaTools.missingAt", { name, path: tool.configuredPath });
+    case "exited":
+      return t("mediaTools.exited", { name, code: tool.code });
+    case "unrecognized":
+      return t("mediaTools.unrecognized", { name, path: tool.path });
+    case "failed":
+      return t("mediaTools.failed", { name, cause: tool.cause });
   }
-  return tool.configuredPath === undefined
-    ? t("mediaTools.missing", { name: tool.name })
-    : t("mediaTools.missingAt", { name: tool.name, path: tool.configuredPath });
 }

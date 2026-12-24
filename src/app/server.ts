@@ -31,6 +31,6 @@ export function startServer({ host, port, development, database, mediaTools }: S
         },
       },
     },
-    fetch: () => new Response("Not found", { status: 404 }),
+    fetch: () => new Response(null, { status: 404 }),
   });
 }
