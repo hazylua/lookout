@@ -1,7 +1,13 @@
 import { describe, expect, test } from "bun:test";
 
 import { FrameReader } from "./frames";
-import { detectionFps, detectionSize, readProbe, timeoutOption } from "./video";
+import {
+  detectionFps,
+  detectionSize,
+  isFastEnoughToDetect,
+  readProbe,
+  timeoutOption,
+} from "./video";
 
 const H264 = {
   codec_name: "h264",
@@ -62,6 +68,13 @@ test.each([
   [2560, 1920, 640, 480],
 ])("detection reads %dx%d at %dx%d", (width, height, smallWidth, smallHeight) => {
   expect(detectionSize({ width, height })).toEqual({ width: smallWidth, height: smallHeight });
+});
+
+test("detection reads the small stream only when it's fast enough", () => {
+  expect(isFastEnoughToDetect(15, 15)).toBe(true);
+  expect(isFastEnoughToDetect(3, 10)).toBe(false);
+  expect(isFastEnoughToDetect(5, 5)).toBe(true);
+  expect(isFastEnoughToDetect(null, 15)).toBe(false);
 });
 
 test("detection never asks for more frames than the camera sends", () => {

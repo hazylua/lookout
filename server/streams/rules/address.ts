@@ -54,6 +54,16 @@ export function guessSmallerStream(address: string): string | undefined {
   return form === undefined ? undefined : address.replace(form[0], form[1]);
 }
 
+export function readLogin(address: string) {
+  const { userInfo = "", host = "" } = split(address) ?? {};
+  const [user = "", ...password] = userInfo.split(":");
+  return {
+    host: host.replace(/:\d+$/, ""),
+    user: decode(user),
+    password: decode(password.join(":")),
+  };
+}
+
 function split(text: string): AddressParts | undefined {
   const scheme = SCHEME.exec(text)?.[0];
   if (scheme === undefined || /\s/.test(text)) return undefined;

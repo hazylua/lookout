@@ -110,6 +110,7 @@ export const GLYPHS = {
     ],
   ],
   square: [["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2" }]],
+  check: [["path", { d: "M20 6 9 17l-5-5" }]],
 } as const satisfies Record<string, readonly (readonly [GlyphElement, Record<string, string>])[]>;
 
 type GlyphElement = "circle" | "line" | "path" | "rect";

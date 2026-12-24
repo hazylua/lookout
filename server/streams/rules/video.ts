@@ -13,6 +13,7 @@ export type Size = { width: number; height: number };
 
 const DETECTION_SIDE = 640;
 const DETECTION_FPS = 15;
+const SLOWEST_DETECTION_FPS = 8;
 const COPIED_FORMATS = new Set(["yuv420p", "yuvj420p"]);
 
 type ProbedStream = {
@@ -75,6 +76,10 @@ export function detectionSize({ width, height }: Size): Size {
   const scale = Math.min(1, DETECTION_SIDE / Math.max(width, height));
   const even = (side: number) => Math.max(2, Math.round((side * scale) / 2) * 2);
   return { width: even(width), height: even(height) };
+}
+
+export function isFastEnoughToDetect(fps: number | null, full: number | null): boolean {
+  return fps !== null && fps >= Math.min(SLOWEST_DETECTION_FPS, full ?? SLOWEST_DETECTION_FPS);
 }
 
 export function detectionFps(fps: number | null): number {

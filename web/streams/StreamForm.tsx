@@ -4,6 +4,8 @@ import { MAX_STREAM_NAME_LENGTH, type Stream } from "../../shared/streams";
 import { type RequestError, describeError, send } from "../api";
 import { Button, Dialog, Field, Notice, TextInput } from "../self";
 import { t } from "../text";
+import { AddressField } from "./AddressField";
+import { placeError } from "./rules";
 
 type StreamFormProps = {
   stream?: Stream;
@@ -68,42 +70,16 @@ export function StreamForm({ stream, onClose, onSaved }: StreamFormProps) {
             onChange={(event) => setName(event.currentTarget.value)}
           />
         </Field>
-        <Field
-          htmlFor={`${id}address`}
+        <AddressField
+          id={`${id}address`}
           label={t("streams.address")}
+          example="rtsp://user:password@192.168.1.20:554/stream1"
+          address={address}
           error={addressError}
-          errorId={`${id}address-error`}
-        >
-          <TextInput
-            id={`${id}address`}
-            content="technical"
-            value={address}
-            inputMode="url"
-            autoComplete="off"
-            autoCapitalize="none"
-            spellCheck={false}
-            placeholder="rtsp://user:password@192.168.1.20:554/stream1"
-            aria-invalid={addressError !== undefined || undefined}
-            aria-describedby={addressError && `${id}address-error`}
-            onChange={(event) => setAddress(event.currentTarget.value)}
-          />
-        </Field>
+          onAddress={setAddress}
+        />
         {place === "form" ? <Notice kind="failure">{message}</Notice> : null}
       </form>
     </Dialog>
   );
-}
-
-const FORM_ERRORS: ReadonlySet<RequestError["code"]> = new Set([
-  "offline",
-  "http",
-  "signedOut",
-  "refused",
-  "missing",
-  "toolMissing",
-]);
-
-function placeError({ code }: RequestError): "name" | "address" | "form" {
-  if (code === "nameLength") return "name";
-  return FORM_ERRORS.has(code) ? "form" : "address";
 }

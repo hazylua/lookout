@@ -33,7 +33,18 @@ export type Stream = {
   thumbnailAt?: number;
 };
 
-export type StreamInput = { name: string; address: string };
+export type StreamInput = { name: string; address: string; channel?: number };
+
+export type RecorderCamera = {
+  channel: number;
+  name: string;
+  codec: string;
+  width: number;
+  height: number;
+  fps: number | null;
+  hasPicture: boolean;
+  isAdded: boolean;
+};
 
 export const MAX_STREAM_NAME_LENGTH = 80;
 

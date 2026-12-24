@@ -2,7 +2,7 @@
 
 Watches your cameras for movement in the zones you draw over the picture, and plays a sound when something is there. It runs on a computer at home and opens in any browser on the same network, phones included.
 
-It's in development. So far you can add cameras, watch them live and draw zones over the picture. Nothing happens in a zone yet: motion detection comes next, then sounds with an event log. The architecture is in [docs/PLAN.md](docs/PLAN.md).
+It's in development. So far you can add cameras, or import all of a recorder's, watch them live and draw zones over the picture. Nothing happens in a zone yet: motion detection comes next, then sounds with an event log. The architecture is in [docs/PLAN.md](docs/PLAN.md).
 
 ## Run it
 
@@ -42,7 +42,11 @@ The camera's manual or app has the address. These are common ones:
 | Hikvision           | `:554/Streaming/Channels/101`, `201` for the second camera                |
 | TP-Link Tapo        | `:554/stream1`                                                            |
 
-lookout tries TCP, then UDP, and says why when neither works. These three also have a small copy of the picture, which lookout uses to look for movement because it takes less work.
+lookout tries TCP, then UDP, and says why when neither works. These three also have a small copy of the picture. lookout looks for movement in that one, which takes less work, if it has at least 8 pictures a second.
+
+### Import a recorder's cameras
+
+Choose "Import cameras" and paste the address of any one of them. lookout looks at the recorder's other channels and lists the ones that answer, so you can pick which to add. It works with addresses that have a channel number, such as the first two in the table. Dahua and Intelbras recorders also give the cameras' names and say which channels have no picture.
 
 H.264 is shown as the camera sends it. lookout converts anything else to H.264 while someone watches, which keeps this computer busier. If your camera sends H.265, choosing H.264 in its settings avoids that, and lookout notices when the camera reconnects.
 
