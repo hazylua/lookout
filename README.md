@@ -156,4 +156,4 @@ and apply what changed to `web/self/index.tsx`.
 
 ## License
 
-The code is [MIT](LICENSE). `vendor/self-web/` keeps its own licenses, PolyForm Noncommercial 1.0.0 for code and CC BY-NC 4.0 for content, in that folder. Its fonts keep theirs.
+The code is [MIT](LICENSE). `vendor/self-web/` keeps its own licenses, PolyForm Noncommercial 1.0.0 for code and CC BY-NC 4.0 for content, in that folder. Its fonts and the letters of the wordmark keep theirs.
