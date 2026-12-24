@@ -40,7 +40,40 @@
       "live": "Live",
       "reconnecting": "Reconnecting",
       "error": "Not connected"
-    }
+    },
+    "deleteBodyWithZone": "This will permanently delete the stream and its zone from lookout.",
+    "deleteBodyWithZones": "This will permanently delete the stream and its {{count}} zones from lookout."
+  },
+  "zones": {
+    "title": "Zones",
+    "empty": "No zones",
+    "draw": "Draw zone",
+    "edit": "Edit zones",
+    "done": "Stop editing",
+    "polygon": "Polygon",
+    "rectangle": "Rectangle",
+    "polygonHint": "Add points around the area",
+    "rectangleHint": "Drag across the area",
+    "removeLastPoint": "Remove last point",
+    "finish": "Finish zone",
+    "addPoint": "Add point",
+    "point": "Point {{number}}",
+    "newName": "Zone {{number}}",
+    "settings": "Zone settings",
+    "name": "Name",
+    "enabled": "Look for movement",
+    "off": "Off",
+    "sensitivity": "Sensitivity",
+    "cooldown": "Seconds between alerts",
+    "cooldownError": "Enter a whole number from 0 to {{most}}.",
+    "tags": "Tags",
+    "tagsFull": "Up to {{most}} tags",
+    "removeTag": "Remove tag {{tag}}",
+    "color": "Color",
+    "sound": "Sound",
+    "noSound": "None",
+    "delete": "Delete zone",
+    "removed": "“{{label}}” deleted"
   },
   "settings": {
     "title": "Settings",
@@ -79,7 +112,11 @@
     "toolMissing": "ffmpeg or ffprobe couldn't be started.",
     "failed": "ffmpeg: {{detail}}",
     "connectionRefused": "The camera refused the connection.",
-    "unknownHost": "The host name wasn't found."
+    "unknownHost": "The host name wasn't found.",
+    "zoneShape": "The zone wasn't saved: its area is too small.",
+    "zoneCount": "The zone wasn't added: this stream already has 255 zones.",
+    "zoneMissing": "The zone was deleted.",
+    "zoneSettings": "lookout refused these zone settings."
   },
   "styles": {
     "title": "Style sheet",
@@ -146,6 +183,7 @@
     "close": "Close",
     "save": "Save",
     "edit": "Edit",
-    "delete": "Delete"
+    "delete": "Delete",
+    "undo": "Undo"
   }
 }

@@ -5,6 +5,7 @@ import { describeError, type RequestError, send } from "../api";
 import { navigate } from "../navigation";
 import { Button, Dialog, EmptyState, Notice, PageHead } from "../self";
 import { t } from "../text";
+import { useZoneEditor, ZoneLayer, ZonePanel, ZoneTools } from "../zones";
 import { Player } from "./Player";
 import { nameCodec } from "./rules";
 import { StreamChip } from "./StreamChip";
@@ -26,6 +27,7 @@ export function StreamPage({ id, list: { loaded, reload } }: { id: number; list:
 }
 
 function LoadedStream({ stream, reload }: { stream: Stream; reload: () => Promise<void> }) {
+  const zones = useZoneEditor(stream.id);
   const [dialog, setDialog] = useState<"edit" | "delete">();
   const closeDialog = () => setDialog(undefined);
   return (
@@ -36,31 +38,39 @@ function LoadedStream({ stream, reload }: { stream: Stream; reload: () => Promis
         actions={
           <>
             <Button variant="secondary" icon="pencil" onClick={() => setDialog("edit")}>
-              {t("shared.edit")}
+              {t("streams.edit")}
             </Button>
             <Button variant="ghost" onClick={() => setDialog("delete")}>
-              {t("shared.delete")}
+              {t("streams.delete")}
             </Button>
           </>
         }
       />
       {stream.failure === undefined ? null : <FailureNotice stream={stream} />}
-      <Player stream={stream} />
-      <div className="stream-facts">
-        <StreamChip state={stream.state} />
-        <span className="stream-format">
-          {[
-            nameCodec(stream.codec),
-            `${stream.width}×${stream.height}`,
-            ...(stream.fps === null ? [] : [t("streams.fps", { fps: stream.fps })]),
-            stream.transport.toUpperCase(),
-          ].join(" · ")}
-        </span>
-        <span className="stream-address">{stream.address}</span>
+      <div className="stream-view" data-editing={zones.isEditing}>
+        <div className="stream-main">
+          <Player stream={stream}>
+            <ZoneLayer editor={zones} />
+          </Player>
+          {zones.isEditing ? <ZoneTools editor={zones} /> : null}
+          <div className="stream-facts">
+            <StreamChip state={stream.state} />
+            <span className="stream-format">
+              {[
+                nameCodec(stream.codec),
+                `${stream.width}×${stream.height}`,
+                ...(stream.fps === null ? [] : [t("streams.fps", { fps: stream.fps })]),
+                stream.transport.toUpperCase(),
+              ].join(" · ")}
+            </span>
+            <span className="stream-address">{stream.address}</span>
+          </div>
+          {stream.converted && stream.codec !== "h264" ? (
+            <Notice tone="warning">{t("streams.converted")}</Notice>
+          ) : null}
+        </div>
+        <ZonePanel editor={zones} />
       </div>
-      {stream.converted && stream.codec !== "h264" ? (
-        <Notice tone="warning">{t("streams.converted")}</Notice>
-      ) : null}
       {dialog === "edit" ? (
         <StreamForm
           stream={stream}
@@ -68,7 +78,9 @@ function LoadedStream({ stream, reload }: { stream: Stream; reload: () => Promis
           onSaved={() => void reload().then(closeDialog)}
         />
       ) : null}
-      {dialog === "delete" ? <DeleteDialog stream={stream} onClose={closeDialog} /> : null}
+      {dialog === "delete" ? (
+        <DeleteDialog stream={stream} zoneCount={zones.zones.length} onClose={closeDialog} />
+      ) : null}
     </>
   );
 }
@@ -95,7 +107,9 @@ function FailureNotice({ stream }: { stream: Stream }) {
   );
 }
 
-function DeleteDialog({ stream, onClose }: { stream: Stream; onClose: () => void }) {
+type DeleteDialogProps = { stream: Stream; zoneCount: number; onClose: () => void };
+
+function DeleteDialog({ stream, zoneCount, onClose }: DeleteDialogProps) {
   const [error, setError] = useState<RequestError>();
   async function remove() {
     const answer = await send("DELETE", `/api/streams/${stream.id}`);
@@ -112,7 +126,11 @@ function DeleteDialog({ stream, onClose }: { stream: Stream; onClose: () => void
         </Button>
       }
     >
-      {t("streams.deleteBody")}
+      {zoneCount === 0
+        ? t("streams.deleteBody")
+        : zoneCount === 1
+          ? t("streams.deleteBodyWithZone")
+          : t("streams.deleteBodyWithZones", { count: zoneCount })}
       {error === undefined ? null : <Notice kind="failure">{describeError(error)}</Notice>}
     </Dialog>
   );
