@@ -8,6 +8,7 @@ How lookout is put together. M0 is built; the rest is what M1 to M5 build.
 server/            Bun process
   app/             startup, config, HTTP and WebSocket routes, migrations
   media-tools/     finding and running ffmpeg and ffprobe
+  auth/            M1  password, sessions, sign-in limits
   streams/         M1  checking and storing streams, their processes, video for viewers
   zones/           M2  zones and tags
   detection/       M3  background, masks, motion, charge level
@@ -37,7 +38,7 @@ One Bun process runs everything, with up to two ffmpeg processes per stream:
 
 | Process  | Runs                                              | Output                                                                        |
 | -------- | ------------------------------------------------- | ----------------------------------------------------------------------------- |
-| Detector | Always, also with no browser open                 | Gray frames, 320 pixels wide, 10 a second, on stdout                          |
+| Detector | Always, also with no browser open                 | Raw YUV frames, 640 pixels wide, 15 a second, on stdout                       |
 | Viewer   | While someone watches the stream, plus 10 seconds | Fragmented MP4 on stdout, copied without re-encoding when the source is H.264 |
 
 Two processes instead of one with two outputs: opening or closing a viewer, or a transcode that falls behind, never restarts detection, and nothing is remuxed while nobody watches. The cost is a second RTSP connection to the camera while it's being watched. A camera that allows only one connection would need the single process; that isn't planned until one turns up.
@@ -45,6 +46,19 @@ Two processes instead of one with two outputs: opening or closing a viewer, or a
 Each process has a supervisor: `connecting`, `live`, `reconnecting`, `error`. It restarts after 1, 2, 4, 8, 16 and then every 30 seconds, and starts over at 1 after a minute without trouble. No output for 10 seconds counts as a failure. A wrong password or an unsupported codec goes to `error` and retries every 5 minutes, so a camera doesn't lock the account.
 
 Shutting down asks every process to stop, and kills the ones still there after 3 seconds. If lookout itself crashes, ffmpeg's output pipe closes and it exits on its next write.
+
+The detector can read a second, smaller stream of the same camera. Recorders and most cameras offer one, and decoding it costs far less than decoding the full picture only to shrink it. Adding a stream looks for it when the address has a known form (`subtype=0` becomes `subtype=1` on Dahua and Intelbras recorders, `Channels/101` becomes `Channels/102` on Hikvision) and saves it if it answers. Otherwise the detector reads the main one.
+
+## Sign-in
+
+One password, as in the finances app:
+
+- `bun run password` asks for one of at least 15 characters and stores its argon2id hash, which Bun has built in, in the database. Until there is one, lookout answers only on this computer and says so.
+- A session is 256 random bits in a cookie; the database has only their SHA-256. It lasts 14 days and is extended while it's used. A new password ends every session.
+- Sign-in stops for a while after 5 wrong passwords from one address in 15 minutes, or 30 in an hour from all.
+- Everything needs a session, the video and `/ws` included, except the sign-in screen and `/health`.
+
+lookout speaks plain HTTP, so on a network someone else can listen to, the password can be read on its way. For use away from home, put it behind a VPN such as Tailscale, never a forwarded port.
 
 ## Video
 
@@ -87,25 +101,27 @@ A stream's address leaves the server with its user name and password masked, in 
 
 ## Data
 
-| Table        | Columns                                                                                        |
-| ------------ | ---------------------------------------------------------------------------------------------- |
-| `streams`    | id, name, url, transport, codec, width, height, fps, muted, position, created_at               |
-| `zones`      | id, stream_id, label, points (JSON, 0 to 1), color, sensitivity, cooldown_s, enabled, sound_id |
-| `tags`       | id, name                                                                                       |
-| `zone_tags`  | zone_id, tag_id                                                                                |
-| `sounds`     | id, file, name, created_at                                                                     |
-| `events`     | id, stream_id, zone_id, stream_name, zone_label, tags (JSON), triggered_at, snapshot           |
-| `settings`   | key, value                                                                                     |
-| `migrations` | id, applied_at                                                                                 |
+| Table              | Columns                                                                                         |
+| ------------------ | ----------------------------------------------------------------------------------------------- |
+| `streams`          | id, name, url, detection_url, transport, codec, width, height, fps, muted, position, created_at |
+| `zones`            | id, stream_id, label, points (JSON, 0 to 1), color, sensitivity, cooldown_s, enabled, sound_id  |
+| `tags`             | id, name                                                                                        |
+| `zone_tags`        | zone_id, tag_id                                                                                 |
+| `sounds`           | id, file, name, created_at                                                                      |
+| `events`           | id, stream_id, zone_id, stream_name, zone_label, tags (JSON), triggered_at, snapshot            |
+| `settings`         | key, value                                                                                      |
+| `sessions`         | token_hash, created_at, expires_at                                                              |
+| `sign_in_attempts` | id, address, succeeded, attempted_at                                                            |
+| `migrations`       | id, applied_at                                                                                  |
 
 Stream and zone ids are never used again after a delete and fit in 16 bits. An event keeps the names and tags it was triggered with, so the log still reads right after a zone is renamed or deleted. Passwords in stream addresses are stored as they are, in `data/` only.
 
 ## Detection
 
-For each gray frame of a stream:
+The Y plane of a frame is its gray picture; halved, it's the 320 pixels wide one that detection reads. For each frame of a stream:
 
 1. Blur it lightly, less at high sensitivity.
-2. Take the difference from the background, a running average that follows slow changes in light within about 10 seconds. A change over most of the picture at once, such as a lamp or the camera's night mode, resets the background instead of counting as motion.
+2. Take the difference from the background, a running average that follows slow changes in light within about 10 seconds, less the change most of the picture shares, such as the camera's exposure. A change over most of the picture at once, such as the camera's night mode, resets the background instead of counting as motion.
 3. For each zone, count the pixels of its mask that differ by more than the threshold. The mask is made once and again when the zone or the resolution changes.
 
 Sensitivity sets both the pixel threshold and the share of the zone that has to move. Above that share, the charge level rises, faster with more motion; below it, the level falls smoothly. At 1 the zone triggers, waits out its cooldown and starts again from 0.
@@ -115,5 +131,6 @@ These parts are plain functions of a frame, a state and the time passed, so test
 ## Where this departs from the specification
 
 - **Look.** SELF replaces Fluffy Companion's tokens. It lives in `vendor/self-web/`, not `web/src/styles/tokens.css`.
-- **Network.** lookout answers on the local network by default, not only on `localhost`, so a phone can open it.
+- **Network.** lookout answers on the local network by default, not only on `localhost`, so a phone can open it, and asks for a password.
+- **Frames.** The detector's output is YUV at 640 pixels instead of gray at 320, so the snapshot saved with an alert is in color and is the very frame that triggered it.
 - **Toast.** SELF has none. Its status message shows short results.
