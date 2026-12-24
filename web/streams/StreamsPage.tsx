@@ -4,7 +4,7 @@ import type { Stream } from "../../shared/streams";
 import { useGlows } from "../activity";
 import { describeError } from "../api";
 import { navigate } from "../navigation";
-import { Button, EmptyState, Icon, Notice, PageHead, part } from "../self";
+import { Button, EmptyState, Icon, Notice, Page, part } from "../self";
 import { t } from "../text";
 import { thumbnailAddress } from "./Player";
 import { ImportDialog } from "./ImportDialog";
@@ -27,13 +27,17 @@ export function StreamsPage({ list: { loaded } }: { list: StreamList }) {
   );
   const streams = loaded.state === "loaded" ? loaded.streams : [];
   return (
-    <>
-      <PageHead title={t("streams.title")} actions={streams.length > 0 ? actions : undefined} />
-      {loaded.state === "failed" ? (
-        <Notice kind="failure" title={t("streams.loadFailed")}>
-          {describeError(loaded.error)}
-        </Notice>
-      ) : null}
+    <Page
+      title={t("streams.title")}
+      actions={streams.length > 0 ? actions : undefined}
+      lead={
+        loaded.state === "failed" ? (
+          <Notice kind="failure" title={t("streams.loadFailed")}>
+            {describeError(loaded.error)}
+          </Notice>
+        ) : null
+      }
+    >
       {loaded.state === "loaded" && streams.length === 0 ? (
         <EmptyState icon="cctv" title={t("streams.empty")} action={actions} />
       ) : null}
@@ -48,7 +52,7 @@ export function StreamsPage({ list: { loaded } }: { list: StreamList }) {
         <StreamForm onClose={closeDialog} onSaved={(stream) => navigate(`/streams/${stream.id}`)} />
       ) : null}
       {dialog === "import" ? <ImportDialog onClose={closeDialog} /> : null}
-    </>
+    </Page>
   );
 }
 

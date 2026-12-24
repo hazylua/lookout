@@ -2,7 +2,7 @@ import { type FormEvent, useId, useState } from "react";
 
 import { NO_SOUND, type Sound, SOUND_LIMITS } from "../../shared/sounds";
 import { describeError, type RequestError, send } from "../api";
-import { Button, Dialog, EmptyState, Field, Notice, Panel, Select, TextInput } from "../self";
+import { Button, Dialog, EmptyState, Field, Notice, Section, Select, TextInput } from "../self";
 import { t } from "../text";
 import { useSoundImport } from "./ImportSound";
 import { PreviewButton } from "./PreviewButton";
@@ -18,7 +18,7 @@ export function SoundLibrary() {
   const sounds = loaded.state === "loaded" ? loaded.sounds : [];
   const close = () => setOpened(undefined);
   return (
-    <Panel
+    <Section
       title={t("sounds.title")}
       titleId="sounds"
       body="flush"
@@ -76,7 +76,7 @@ export function SoundLibrary() {
           onClose={close}
         />
       ) : null}
-    </Panel>
+    </Section>
   );
 }
 

@@ -1,4 +1,4 @@
-/* SELF 33.0.0: the page's text and ground, its scrollbar, and the same native parts in every browser
+/* SELF 34.0.0: the page's text and ground, its scrollbar, and the same native parts in every browser
    Written by tools/generate.mjs from SELF's definition. Do not edit: change the definition and write it again. */
 
 @layer self.base {

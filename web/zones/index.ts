@@ -1,4 +1,4 @@
 export { useZoneEditor } from "./use-zone-editor";
 export { ZoneLayer } from "./ZoneLayer";
-export { ZonePanel } from "./ZonePanel";
+export { ZoneSections } from "./ZoneSections";
 export { ZoneTools } from "./ZoneTools";

@@ -1,4 +1,4 @@
-/* SELF 33.0.0: its tokens as custom properties
+/* SELF 34.0.0: its tokens as custom properties
    Written by tools/generate.mjs from SELF's definition. Do not edit: change the definition and write it again. */
 /* Set a context on any element, and everything inside follows it:
    data-mode="light" | "dark" | "system" (default light)

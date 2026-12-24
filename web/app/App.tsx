@@ -4,7 +4,7 @@ import { EventsPage } from "../events";
 import { useIsConnectionLost } from "../live";
 import { MediaToolsNotice } from "../media-tools";
 import { usePath } from "../navigation";
-import { Button, Notice } from "../self";
+import { Button, Notice, PageNotices } from "../self";
 import { OnlyHereNotice, SignInPage, useSession } from "../session";
 import { ShortcutsDialog, useShortcuts } from "../shortcuts";
 import { BlockedNotice, MuteButton, toggleMute, useZoneSounds } from "../sounds";
@@ -64,6 +64,19 @@ function SignedIn({ session }: { session: ReturnType<typeof useSession> }) {
     document.title = t("app.pageTitle", { page: title });
   }, [title]);
 
+  const notices = (
+    <>
+      {isConnectionLost ? <Notice tone="warning">{t("app.connectionLost")}</Notice> : null}
+      {health.state === "failed" && !isConnectionLost ? (
+        <Notice kind="failure" title={t("app.serverFailed")}>
+          {health.cause}
+        </Notice>
+      ) : null}
+      {health.state === "loaded" ? <MediaToolsNotice tools={health.mediaTools} /> : null}
+      {areSoundsUsed ? <BlockedNotice /> : null}
+      {session.state === "noPassword" && streamId === undefined ? <OnlyHereNotice /> : null}
+    </>
+  );
   return (
     <Frame
       places={PLACES}
@@ -85,26 +98,19 @@ function SignedIn({ session }: { session: ReturnType<typeof useSession> }) {
         icon: <MuteButton look="icon" />,
       }}
     >
-      {isConnectionLost ? <Notice tone="warning">{t("app.connectionLost")}</Notice> : null}
-      {health.state === "failed" && !isConnectionLost ? (
-        <Notice kind="failure" title={t("app.serverFailed")}>
-          {health.cause}
-        </Notice>
-      ) : null}
-      {health.state === "loaded" ? <MediaToolsNotice tools={health.mediaTools} /> : null}
-      {areSoundsUsed ? <BlockedNotice /> : null}
-      {session.state === "noPassword" && streamId === undefined ? <OnlyHereNotice /> : null}
-      {path === "/styles" ? (
-        <StyleSheetPage />
-      ) : path === "/settings" ? (
-        <SettingsPage canSignOut={session.state === "signedIn"} onSignedOut={refresh} />
-      ) : path === "/alerts" ? (
-        <EventsPage />
-      ) : streamId === undefined ? (
-        <StreamsPage list={list} />
-      ) : (
-        <StreamPage id={streamId} list={list} />
-      )}
+      <PageNotices value={notices}>
+        {path === "/styles" ? (
+          <StyleSheetPage />
+        ) : path === "/settings" ? (
+          <SettingsPage canSignOut={session.state === "signedIn"} onSignedOut={refresh} />
+        ) : path === "/alerts" ? (
+          <EventsPage />
+        ) : streamId === undefined ? (
+          <StreamsPage list={list} />
+        ) : (
+          <StreamPage id={streamId} list={list} />
+        )}
+      </PageNotices>
       {showsShortcuts ? <ShortcutsDialog onClose={() => setShowsShortcuts(false)} /> : null}
     </Frame>
   );

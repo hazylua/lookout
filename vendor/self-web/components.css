@@ -1,4 +1,4 @@
-/* SELF 33.0.0: its components and patterns
+/* SELF 34.0.0: its components and patterns
    Written by tools/generate.mjs from SELF's definition. Do not edit: change the definition and write it again. */
 @keyframes self-pulse {
   from { box-shadow: 0 0 0 0 var(--fx-color); }
@@ -5289,6 +5289,320 @@
     --output-container-outline-width: 2px;
   }
 
+  /* page */
+  :where([data-scope="page"][data-part="container"]) {
+    --page-container-background-color: transparent;
+    --page-head-padding-inline: 24px;
+    --page-head-padding-block-end: 24px;
+    --page-head-padding-block-start: 24px;
+    --page-lead-padding-inline: 24px;
+    --page-lead-padding-block-end: 24px;
+    --page-stack-padding-inline: 24px;
+    --page-stack-gap: 24px;
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    flex: 1 1 0;
+    min-inline-size: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    border-radius: 0;
+    background-color: var(--page-container-background-color);
+    --self-ground: inherit;
+    --self-ground-fill: inherit;
+    color: var(--color-text);
+    border-block-start-width: 0;
+    border-block-start-style: none;
+    border-block-start-color: transparent;
+    border-block-end-width: 0;
+    border-block-end-style: none;
+    border-block-end-color: transparent;
+    border-inline-start-width: 0;
+    border-inline-start-style: none;
+    border-inline-start-color: transparent;
+    border-inline-end-width: 0;
+    border-inline-end-style: none;
+    border-inline-end-color: transparent;
+    text-transform: none;
+  }
+  :where([data-scope="page"][data-part="head"]) {
+    display: flex;
+    position: relative;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    flex: none;
+    gap: 16px;
+    padding-block-start: var(--page-head-padding-block-start);
+    padding-block-end: var(--page-head-padding-block-end);
+    padding-inline-start: var(--page-head-padding-inline);
+    padding-inline-end: var(--page-head-padding-inline);
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: 0;
+    background-color: transparent;
+    --self-ground: inherit;
+    --self-ground-fill: inherit;
+    color: inherit;
+    border-block-start-width: 0;
+    border-block-start-style: none;
+    border-block-start-color: transparent;
+    border-block-end-width: 0;
+    border-block-end-style: none;
+    border-block-end-color: transparent;
+    border-inline-start-width: 0;
+    border-inline-start-style: none;
+    border-inline-start-color: transparent;
+    border-inline-end-width: 0;
+    border-inline-end-style: none;
+    border-inline-end-color: transparent;
+  }
+  :where([data-scope="page"][data-part="heading"]) {
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    flex: 1 1 0;
+    min-inline-size: 0;
+    gap: 8px;
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: 0;
+    background-color: transparent;
+    color: inherit;
+    border-block-start-width: 0;
+    border-block-start-style: none;
+    border-block-start-color: transparent;
+    border-block-end-width: 0;
+    border-block-end-style: none;
+    border-block-end-color: transparent;
+    border-inline-start-width: 0;
+    border-inline-start-style: none;
+    border-inline-start-color: transparent;
+    border-inline-end-width: 0;
+    border-inline-end-style: none;
+    border-inline-end-color: transparent;
+  }
+  :where([data-scope="page"][data-part="title"]) {
+    font-family: var(--font-display);
+    font-size: var(--size-type-headline);
+    font-weight: 400;
+    color: inherit;
+    line-height: 1;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    letter-spacing: calc(var(--tracking-type-headline) * 1em);
+    font-variant-ligatures: normal;
+  }
+  :where([data-scope="page"][data-part="description"]) {
+    font-family: var(--font-sans);
+    font-size: var(--size-type-small);
+    font-weight: 400;
+    color: var(--color-text-muted);
+    line-height: 1;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    letter-spacing: calc(var(--tracking-type-small) * 1em);
+    font-variant-ligatures: normal;
+  }
+  :where([data-scope="page"][data-part="actions"]) {
+    display: flex;
+    position: relative;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    flex: none;
+    gap: 8px;
+    inline-size: fit-content;
+    block-size: auto;
+    border-radius: 0;
+    background-color: transparent;
+    --self-ground: inherit;
+    --self-ground-fill: inherit;
+    color: inherit;
+    border-block-start-width: 0;
+    border-block-start-style: none;
+    border-block-start-color: transparent;
+    border-block-end-width: 0;
+    border-block-end-style: none;
+    border-block-end-color: transparent;
+    border-inline-start-width: 0;
+    border-inline-start-style: none;
+    border-inline-start-color: transparent;
+    border-inline-end-width: 0;
+    border-inline-end-style: none;
+    border-inline-end-color: transparent;
+  }
+  :where([data-scope="page"][data-part="action"]) {
+    display: contents;
+    font-family: var(--font-sans);
+    font-size: var(--size-type-body);
+    font-weight: 400;
+    color: inherit;
+    line-height: 1;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    letter-spacing: calc(var(--tracking-type-body) * 1em);
+    font-variant-ligatures: normal;
+  }
+  :where([data-scope="page"][data-part="lead"]) {
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    flex: none;
+    gap: 16px;
+    padding-block-end: var(--page-lead-padding-block-end);
+    padding-inline-start: var(--page-lead-padding-inline);
+    padding-inline-end: var(--page-lead-padding-inline);
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: 0;
+    background-color: transparent;
+    --self-ground: inherit;
+    --self-ground-fill: inherit;
+    color: inherit;
+    border-block-start-width: 0;
+    border-block-start-style: none;
+    border-block-start-color: transparent;
+    border-block-end-width: 0;
+    border-block-end-style: none;
+    border-block-end-color: transparent;
+    border-inline-start-width: 0;
+    border-inline-start-style: none;
+    border-inline-start-color: transparent;
+    border-inline-end-width: 0;
+    border-inline-end-style: none;
+    border-inline-end-color: transparent;
+  }
+  :where([data-scope="page"][data-part="lead-content"]) {
+    display: contents;
+    font-family: var(--font-sans);
+    font-size: var(--size-type-body);
+    font-weight: 400;
+    color: inherit;
+    line-height: var(--line-height-type-body);
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    letter-spacing: calc(var(--tracking-type-body) * 1em);
+    font-variant-ligatures: normal;
+  }
+  :where([data-scope="page"][data-part="stack"]) {
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    flex: none;
+    gap: var(--page-stack-gap);
+    padding-block-end: 40px;
+    padding-inline-start: var(--page-stack-padding-inline);
+    padding-inline-end: var(--page-stack-padding-inline);
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: 0;
+    background-color: transparent;
+    --self-ground: inherit;
+    --self-ground-fill: inherit;
+    color: inherit;
+    border-block-start-width: 0;
+    border-block-start-style: none;
+    border-block-start-color: transparent;
+    border-block-end-width: 0;
+    border-block-end-style: none;
+    border-block-end-color: transparent;
+    border-inline-start-width: 0;
+    border-inline-start-style: none;
+    border-inline-start-color: transparent;
+    border-inline-end-width: 0;
+    border-inline-end-style: none;
+    border-inline-end-color: transparent;
+  }
+  :where([data-scope="page"][data-part="panels"]) {
+    display: contents;
+    font-family: var(--font-sans);
+    font-size: var(--size-type-body);
+    font-weight: 400;
+    color: inherit;
+    line-height: var(--line-height-type-body);
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    letter-spacing: calc(var(--tracking-type-body) * 1em);
+    font-variant-ligatures: normal;
+  }
+  :where([data-scope="page"][data-part="sheet"]) {
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    flex: none;
+    padding-block-end: 40px;
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: 0;
+    background-color: transparent;
+    --self-ground: inherit;
+    --self-ground-fill: inherit;
+    color: inherit;
+    border-block-start-width: 0;
+    border-block-start-style: none;
+    border-block-start-color: transparent;
+    border-block-end-width: 0;
+    border-block-end-style: none;
+    border-block-end-color: transparent;
+    border-inline-start-width: 0;
+    border-inline-start-style: none;
+    border-inline-start-color: transparent;
+    border-inline-end-width: 0;
+    border-inline-end-style: none;
+    border-inline-end-color: transparent;
+  }
+  :where([data-scope="page"][data-part="sections"]) {
+    display: contents;
+    font-family: var(--font-sans);
+    font-size: var(--size-type-body);
+    font-weight: 400;
+    color: inherit;
+    line-height: var(--line-height-type-body);
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    letter-spacing: calc(var(--tracking-type-body) * 1em);
+    font-variant-ligatures: normal;
+  }
+  :where([data-scope="page"][data-part="container"]:is([data-look="sheet"], :not([data-look]))) {
+    --page-container-background-color: var(--color-surface);
+    --self-ground: color-surface;
+    --self-ground-fill: var(--color-surface);
+    --page-head-padding-block-end: 16px;
+    --page-head-padding-inline: 16px;
+    --page-lead-padding-block-end: 16px;
+    --page-lead-padding-inline: 16px;
+  }
+  @media (width < 1024px) {
+    :where([data-scope="page"][data-part="container"]) {
+      --page-head-padding-block-start: 16px;
+      --page-head-padding-block-end: 16px;
+      --page-head-padding-inline: 16px;
+      --page-lead-padding-block-end: 16px;
+      --page-lead-padding-inline: 16px;
+      --page-stack-gap: 16px;
+      --page-stack-padding-inline: 16px;
+    }
+  }
+
   /* pagination */
   :where([data-scope="pagination"][data-part="container"]) {
     --pagination-next-background-color: transparent;
@@ -6300,6 +6614,402 @@
   :where([data-scope="radio"][data-part="container"]:is([data-disabled], [aria-disabled="true"], :disabled, :has(:is([data-scope="radio"], [data-held^="radio."]):is([aria-disabled="true"], :disabled)))) {
     --radio-container-opacity: var(--opacity-disabled);
     --radio-container-cursor: not-allowed;
+  }
+
+  /* section-pair */
+  :where([data-scope="section-pair"][data-part="container"]) {
+    --section-pair-row-grid-template-columns: minmax(min-content, 1fr) minmax(min-content, 1fr);
+    --section-pair-side-border-inline-start-width: 1px;
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    flex: none;
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: 0;
+    background-color: transparent;
+    --self-ground: inherit;
+    --self-ground-fill: inherit;
+    color: var(--color-text);
+    border-block-start-width: 0;
+    border-block-start-style: none;
+    border-block-start-color: transparent;
+    border-block-end-width: 0;
+    border-block-end-style: none;
+    border-block-end-color: transparent;
+    border-inline-start-width: 0;
+    border-inline-start-style: none;
+    border-inline-start-color: transparent;
+    border-inline-end-width: 0;
+    border-inline-end-style: none;
+    border-inline-end-color: transparent;
+    text-transform: none;
+    container: self-section-pair / inline-size;
+  }
+  :where([data-scope="section-pair"][data-part="row"]) {
+    display: grid;
+    position: relative;
+    grid-template-columns: var(--section-pair-row-grid-template-columns);
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: flex-start;
+    flex: none;
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: 0;
+    background-color: transparent;
+    --self-ground: inherit;
+    --self-ground-fill: inherit;
+    color: inherit;
+    border-block-start-width: 0;
+    border-block-start-style: none;
+    border-block-start-color: transparent;
+    border-block-end-width: 0;
+    border-block-end-style: none;
+    border-block-end-color: transparent;
+    border-inline-start-width: 0;
+    border-inline-start-style: none;
+    border-inline-start-color: transparent;
+    border-inline-end-width: 0;
+    border-inline-end-style: none;
+    border-inline-end-color: transparent;
+  }
+  :where([data-scope="section-pair"][data-part="main"]) {
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    flex: none;
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: 0;
+    background-color: transparent;
+    --self-ground: inherit;
+    --self-ground-fill: inherit;
+    color: inherit;
+    border-block-start-width: 0;
+    border-block-start-style: none;
+    border-block-start-color: transparent;
+    border-block-end-width: 0;
+    border-block-end-style: none;
+    border-block-end-color: transparent;
+    border-inline-start-width: 0;
+    border-inline-start-style: none;
+    border-inline-start-color: transparent;
+    border-inline-end-width: 0;
+    border-inline-end-style: none;
+    border-inline-end-color: transparent;
+  }
+  :where([data-scope="section-pair"][data-part="main-section"]) {
+    display: contents;
+    font-family: var(--font-sans);
+    font-size: var(--size-type-body);
+    font-weight: 400;
+    color: inherit;
+    line-height: var(--line-height-type-body);
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    letter-spacing: calc(var(--tracking-type-body) * 1em);
+    font-variant-ligatures: normal;
+  }
+  :where([data-scope="section-pair"][data-part="side"]) {
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    flex: none;
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: 0;
+    background-color: transparent;
+    --self-ground: inherit;
+    --self-ground-fill: inherit;
+    color: inherit;
+    border-block-start-width: 0;
+    border-block-start-style: solid;
+    border-block-start-color: var(--color-border);
+    border-block-end-width: 0;
+    border-block-end-style: solid;
+    border-block-end-color: var(--color-border);
+    border-inline-start-width: var(--section-pair-side-border-inline-start-width);
+    border-inline-start-style: solid;
+    border-inline-start-color: var(--color-border);
+    border-inline-end-width: 0;
+    border-inline-end-style: solid;
+    border-inline-end-color: var(--color-border);
+  }
+  :where([data-scope="section-pair"][data-part="side-section"]) {
+    display: contents;
+    font-family: var(--font-sans);
+    font-size: var(--size-type-body);
+    font-weight: 400;
+    color: inherit;
+    line-height: var(--line-height-type-body);
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    letter-spacing: calc(var(--tracking-type-body) * 1em);
+    font-variant-ligatures: normal;
+  }
+  :where([data-scope="section-pair"][data-part="container"][data-share="wide"]) {
+    --section-pair-row-grid-template-columns: minmax(min-content, 2fr) minmax(min-content, 1fr);
+  }
+  @container self-section-pair (inline-size < 768px) {
+    :where([data-scope="section-pair"][data-part="row"]) {
+      --section-pair-row-grid-template-columns: minmax(min-content, 1fr);
+    }
+  }
+  @container self-section-pair (inline-size < 768px) {
+    :where([data-scope="section-pair"][data-part="side"]) {
+      --section-pair-side-border-inline-start-width: 0;
+    }
+  }
+
+  /* section */
+  :where([data-scope="section"][data-part="container"]) {
+    --section-body-padding-inline: 16px;
+    --section-body-padding-block-end: 24px;
+    --section-head-block-size: auto;
+    --section-head-min-block-size: 24px;
+    --section-head-overflow: visible;
+    --section-head-overflow-clip-margin: 0px;
+    --section-head-padding-block-end: 12px;
+    --section-head-padding-block-start: 24px;
+    --section-head-visibility: initial;
+    --section-title-block-size: auto;
+    --section-title-clip-path: none;
+    --section-title-inline-size: auto;
+    --section-title-overflow: clip visible;
+    --section-title-position: relative;
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    flex: none;
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: 0;
+    background-color: transparent;
+    --self-ground: inherit;
+    --self-ground-fill: inherit;
+    color: var(--color-text);
+    border-block-start-width: 1px;
+    border-block-start-style: solid;
+    border-block-start-color: var(--color-border);
+    border-block-end-width: 0;
+    border-block-end-style: solid;
+    border-block-end-color: var(--color-border);
+    border-inline-start-width: 0;
+    border-inline-start-style: solid;
+    border-inline-start-color: var(--color-border);
+    border-inline-end-width: 0;
+    border-inline-end-style: solid;
+    border-inline-end-color: var(--color-border);
+    text-transform: none;
+  }
+  :where([data-scope="section"][data-part="head"]) {
+    display: flex;
+    position: relative;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    flex: none;
+    gap: 12px;
+    padding-block-start: var(--section-head-padding-block-start);
+    padding-block-end: var(--section-head-padding-block-end);
+    padding-inline-start: 16px;
+    padding-inline-end: 16px;
+    min-block-size: var(--section-head-min-block-size);
+    inline-size: 100%;
+    block-size: var(--section-head-block-size);
+    border-radius: 0;
+    background-color: transparent;
+    --self-ground: inherit;
+    --self-ground-fill: inherit;
+    color: inherit;
+    border-block-start-width: 0;
+    border-block-start-style: none;
+    border-block-start-color: transparent;
+    border-block-end-width: 0;
+    border-block-end-style: none;
+    border-block-end-color: transparent;
+    border-inline-start-width: 0;
+    border-inline-start-style: none;
+    border-inline-start-color: transparent;
+    border-inline-end-width: 0;
+    border-inline-end-style: none;
+    border-inline-end-color: transparent;
+    visibility: var(--section-head-visibility);
+    overflow: var(--section-head-overflow);
+    overflow-clip-margin: var(--section-head-overflow-clip-margin);
+  }
+  :where([data-scope="section"][data-part="heading"]) {
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    flex: 1 1 0;
+    min-inline-size: 0;
+    gap: 4px;
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: 0;
+    background-color: transparent;
+    color: inherit;
+    border-block-start-width: 0;
+    border-block-start-style: none;
+    border-block-start-color: transparent;
+    border-block-end-width: 0;
+    border-block-end-style: none;
+    border-block-end-color: transparent;
+    border-inline-start-width: 0;
+    border-inline-start-style: none;
+    border-inline-start-color: transparent;
+    border-inline-end-width: 0;
+    border-inline-end-style: none;
+    border-inline-end-color: transparent;
+  }
+  :where([data-scope="section"][data-part="title"]) {
+    font-family: var(--font-sans);
+    font-size: var(--size-type-prose);
+    font-weight: 600;
+    color: inherit;
+    line-height: 1;
+    white-space: nowrap;
+    overflow: var(--section-title-overflow);
+    text-overflow: ellipsis;
+    min-inline-size: 0;
+    letter-spacing: calc(var(--tracking-type-prose) * 1em);
+    font-variant-ligatures: normal;
+    position: var(--section-title-position);
+    inline-size: var(--section-title-inline-size);
+    block-size: var(--section-title-block-size);
+    clip-path: var(--section-title-clip-path);
+  }
+  :where([data-scope="section"][data-part="description"]) {
+    font-family: var(--font-sans);
+    font-size: var(--size-type-small);
+    font-weight: 400;
+    color: var(--color-text-muted);
+    line-height: var(--line-height-type-small);
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    letter-spacing: calc(var(--tracking-type-small) * 1em);
+    font-variant-ligatures: normal;
+  }
+  :where([data-scope="section"][data-part="actions"]) {
+    display: flex;
+    position: relative;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    flex: none;
+    gap: 8px;
+    inline-size: fit-content;
+    block-size: auto;
+    border-radius: 0;
+    background-color: transparent;
+    --self-ground: inherit;
+    --self-ground-fill: inherit;
+    color: inherit;
+    border-block-start-width: 0;
+    border-block-start-style: none;
+    border-block-start-color: transparent;
+    border-block-end-width: 0;
+    border-block-end-style: none;
+    border-block-end-color: transparent;
+    border-inline-start-width: 0;
+    border-inline-start-style: none;
+    border-inline-start-color: transparent;
+    border-inline-end-width: 0;
+    border-inline-end-style: none;
+    border-inline-end-color: transparent;
+  }
+  :where([data-scope="section"][data-part="action"]) {
+    display: contents;
+    font-family: var(--font-sans);
+    font-size: var(--size-type-body);
+    font-weight: 400;
+    color: inherit;
+    line-height: 1;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    letter-spacing: calc(var(--tracking-type-body) * 1em);
+    font-variant-ligatures: normal;
+  }
+  :where([data-scope="section"][data-part="body"]) {
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    flex: none;
+    gap: 16px;
+    padding-block-start: 0;
+    padding-block-end: var(--section-body-padding-block-end);
+    padding-inline-start: var(--section-body-padding-inline);
+    padding-inline-end: var(--section-body-padding-inline);
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: 0;
+    background-color: transparent;
+    --self-ground: inherit;
+    --self-ground-fill: inherit;
+    color: inherit;
+    border-block-start-width: 0;
+    border-block-start-style: none;
+    border-block-start-color: transparent;
+    border-block-end-width: 0;
+    border-block-end-style: none;
+    border-block-end-color: transparent;
+    border-inline-start-width: 0;
+    border-inline-start-style: none;
+    border-inline-start-color: transparent;
+    border-inline-end-width: 0;
+    border-inline-end-style: none;
+    border-inline-end-color: transparent;
+  }
+  :where([data-scope="section"][data-part="content"]) {
+    display: contents;
+    font-family: var(--font-sans);
+    font-size: var(--size-type-body);
+    font-weight: 400;
+    color: inherit;
+    line-height: var(--line-height-type-body);
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    letter-spacing: calc(var(--tracking-type-body) * 1em);
+    font-variant-ligatures: normal;
+  }
+  :where([data-scope="section"][data-part="container"][data-body="flush"]) {
+    --section-body-padding-block-end: 0;
+    --section-body-padding-inline: 0;
+  }
+  :where([data-scope="section"][data-part="container"][data-head="hidden"]) {
+    --section-title-overflow: hidden;
+    --section-title-position: absolute;
+    --section-title-inline-size: 1px;
+    --section-title-block-size: 1px;
+    --section-title-clip-path: inset(50%);
+    --section-head-visibility: hidden;
+    --section-head-overflow: clip;
+    --section-head-overflow-clip-margin: 0.25em;
+    --section-head-padding-block-start: 0;
+    --section-head-padding-block-end: 0;
+    --section-head-min-block-size: 0;
+    --section-head-block-size: 0;
   }
 
   /* segmented */
@@ -14586,11 +15296,7 @@
   :where([data-scope="workbench-frame"][data-part="frame"]) {
     --workbench-frame-frame-block-size: 100%;
     --workbench-frame-frame-flex-direction: row;
-    --workbench-frame-main-padding-inline: 24px;
     --workbench-frame-main-block-size: auto;
-    --workbench-frame-main-gap: 24px;
-    --workbench-frame-page-head-min-block-size: 80px;
-    --workbench-frame-page-head-padding-block-start: 24px;
     display: flex;
     position: relative;
     flex-direction: var(--workbench-frame-frame-flex-direction);
@@ -14634,9 +15340,9 @@
     inline-size: 100%;
     block-size: auto;
     border-radius: 0;
-    background-color: var(--color-surface);
-    --self-ground: color-surface;
-    --self-ground-fill: var(--color-surface);
+    background-color: var(--color-bg);
+    --self-ground: color-bg;
+    --self-ground-fill: var(--color-bg);
     color: inherit;
     border-block-start-width: 0;
     border-block-start-style: solid;
@@ -14700,10 +15406,6 @@
     justify-content: flex-start;
     flex: 1 1 0;
     min-inline-size: 0;
-    gap: var(--workbench-frame-main-gap);
-    padding-block-end: 40px;
-    padding-inline-start: var(--workbench-frame-main-padding-inline);
-    padding-inline-end: var(--workbench-frame-main-padding-inline);
     inline-size: 100%;
     align-self: stretch;
     border-radius: 0;
@@ -14726,131 +15428,7 @@
     overflow-y: auto;
     block-size: var(--workbench-frame-main-block-size);
   }
-  :where([data-scope="workbench-frame"][data-part="page-head"]) {
-    display: flex;
-    position: relative;
-    flex-direction: row;
-    align-items: flex-end;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    flex: none;
-    gap: 16px;
-    padding-block-start: var(--workbench-frame-page-head-padding-block-start);
-    min-block-size: var(--workbench-frame-page-head-min-block-size);
-    inline-size: 100%;
-    block-size: auto;
-    border-radius: 0;
-    background-color: transparent;
-    --self-ground: inherit;
-    --self-ground-fill: inherit;
-    color: inherit;
-    border-block-start-width: 0;
-    border-block-start-style: none;
-    border-block-start-color: transparent;
-    border-block-end-width: 0;
-    border-block-end-style: none;
-    border-block-end-color: transparent;
-    border-inline-start-width: 0;
-    border-inline-start-style: none;
-    border-inline-start-color: transparent;
-    border-inline-end-width: 0;
-    border-inline-end-style: none;
-    border-inline-end-color: transparent;
-  }
-  :where([data-scope="workbench-frame"][data-part="heading"]) {
-    display: flex;
-    position: relative;
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: flex-start;
-    flex: 1 1 0;
-    min-inline-size: 0;
-    gap: 8px;
-    inline-size: 100%;
-    block-size: auto;
-    border-radius: 0;
-    background-color: transparent;
-    color: inherit;
-    border-block-start-width: 0;
-    border-block-start-style: none;
-    border-block-start-color: transparent;
-    border-block-end-width: 0;
-    border-block-end-style: none;
-    border-block-end-color: transparent;
-    border-inline-start-width: 0;
-    border-inline-start-style: none;
-    border-inline-start-color: transparent;
-    border-inline-end-width: 0;
-    border-inline-end-style: none;
-    border-inline-end-color: transparent;
-  }
-  :where([data-scope="workbench-frame"][data-part="title"]) {
-    font-family: var(--font-display);
-    font-size: var(--size-type-headline);
-    font-weight: 400;
-    color: inherit;
-    line-height: 1;
-    white-space: normal;
-    overflow: visible;
-    text-overflow: clip;
-    letter-spacing: calc(var(--tracking-type-headline) * 1em);
-    font-variant-ligatures: normal;
-  }
-  :where([data-scope="workbench-frame"][data-part="description"]) {
-    font-family: var(--font-sans);
-    font-size: var(--size-type-small);
-    font-weight: 400;
-    color: var(--color-text-muted);
-    line-height: 1;
-    white-space: normal;
-    overflow: visible;
-    text-overflow: clip;
-    letter-spacing: calc(var(--tracking-type-small) * 1em);
-    font-variant-ligatures: normal;
-  }
-  :where([data-scope="workbench-frame"][data-part="page-actions"]) {
-    display: flex;
-    position: relative;
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-start;
-    flex-wrap: wrap;
-    flex: none;
-    gap: 8px;
-    inline-size: fit-content;
-    block-size: auto;
-    border-radius: 0;
-    background-color: transparent;
-    --self-ground: inherit;
-    --self-ground-fill: inherit;
-    color: inherit;
-    border-block-start-width: 0;
-    border-block-start-style: none;
-    border-block-start-color: transparent;
-    border-block-end-width: 0;
-    border-block-end-style: none;
-    border-block-end-color: transparent;
-    border-inline-start-width: 0;
-    border-inline-start-style: none;
-    border-inline-start-color: transparent;
-    border-inline-end-width: 0;
-    border-inline-end-style: none;
-    border-inline-end-color: transparent;
-  }
-  :where([data-scope="workbench-frame"][data-part="actions"]) {
-    display: contents;
-    font-family: var(--font-sans);
-    font-size: var(--size-type-body);
-    font-weight: 400;
-    color: inherit;
-    line-height: 1;
-    white-space: normal;
-    overflow: visible;
-    text-overflow: clip;
-    letter-spacing: calc(var(--tracking-type-body) * 1em);
-    font-variant-ligatures: normal;
-  }
-  :where([data-scope="workbench-frame"][data-part="content"]) {
+  :where([data-scope="workbench-frame"][data-part="page"]) {
     display: contents;
     font-family: var(--font-sans);
     font-size: var(--size-type-body);
@@ -14867,11 +15445,7 @@
     :where([data-scope="workbench-frame"][data-part="frame"]) {
       --workbench-frame-frame-flex-direction: column;
       --workbench-frame-frame-block-size: auto;
-      --workbench-frame-main-gap: 16px;
-      --workbench-frame-main-padding-inline: 16px;
       --workbench-frame-main-block-size: auto;
-      --workbench-frame-page-head-padding-block-start: 16px;
-      --workbench-frame-page-head-min-block-size: 0;
     }
   }
 
@@ -15110,6 +15684,9 @@
   :where([data-scope="workbench-frame"][data-part="main"]) {
     scrollbar-gutter: stable;
   }
+  :where([data-scope="workbench-frame"][data-part="main"]:has([data-scope="page"][data-part="container"]:not([data-look="panels"]))) {
+    background-color: var(--color-surface);
+  }
   /* The Sidebar is a popover, so the Tab bar's More opens it as a Drawer with no script: Escape and a press outside
      close it. Above the cut it sits in the frame. */
   :where([data-held="workbench-frame.sidebar"]) {
@@ -15167,7 +15744,7 @@
     }
     /* Room under the last view for the Tab bar, and the phone's home indicator under it. */
     :where([data-scope="workbench-frame"][data-part="main"]) {
-      padding-block-end: calc(var(--size-space) * 20 + env(safe-area-inset-bottom));
+      padding-block-end: calc(var(--size-space) * 14 + env(safe-area-inset-bottom));
     }
     :where([data-held="workbench-frame.tab-bar"]) {
       display: flex;

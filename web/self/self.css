@@ -43,7 +43,7 @@ h2[data-scope="dialog"] {
   margin: 0;
 }
 
-[data-scope="panel"] :is(h2, h3)[data-part="title"] {
+[data-scope="section"] :is(h2, h3)[data-part="title"] {
   margin: 0;
 }
 
@@ -93,6 +93,24 @@ h2[data-scope="dialog"] {
   white-space: nowrap;
 }
 
-[data-scope="workbench-frame"][data-part="heading"] {
+[data-scope="page"][data-part="title"] {
+  margin: 0;
+  line-height: var(--line-height-type-headline);
+}
+[data-scope="page"][data-part="heading"] {
   flex-basis: min-content;
+}
+.page-row {
+  align-self: flex-start;
+  margin: calc(var(--size-space) * 4);
+}
+[data-scope="page"][data-part="lead"]:empty {
+  display: none;
+}
+[data-scope="page"][data-part="sheet"] {
+  flex: 1 0 auto;
+}
+[data-scope="page"][data-part="sheet"] > [data-scope="empty-state"] {
+  flex: 1 1 auto;
+  block-size: auto;
 }

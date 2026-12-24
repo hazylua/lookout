@@ -1,4 +1,4 @@
-/* SELF 33.0.0: tokens, fonts, base, components and utilities in their layers
+/* SELF 34.0.0: tokens, fonts, base, components and utilities in their layers
    Written by tools/generate.mjs from SELF's definition. Do not edit: change the definition and write it again. */
 /* Link this file. An app's own styles, outside any layer, come after SELF's. */
 @layer self.tokens, self.base, self.components, self.utilities;

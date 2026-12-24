@@ -3,7 +3,7 @@ import { type ReactNode, useId, useState } from "react";
 import type { EventFilter, EventFilterOptions } from "../../shared/events";
 import { describeError } from "../api";
 import { replaceQuery, useQuery } from "../navigation";
-import { Button, EmptyState, Field, Notice, PageHead, Select } from "../self";
+import { Button, EmptyState, Field, Notice, Page, Section, Select } from "../self";
 import { t } from "../text";
 import { EventTiles } from "./EventTiles";
 import { formatDay } from "./format";
@@ -16,17 +16,20 @@ export function EventsPage() {
   const options = useFilterOptions();
   const hasFilters = query !== "" || (options !== undefined && options.zones.length > 0);
   return (
-    <>
-      <PageHead title={t("events.title")} />
-      {hasFilters && options !== undefined ? (
-        <EventFilters
-          filter={filter}
-          options={options}
-          onChange={(next) => replaceQuery(writeFilter(next))}
-        />
-      ) : null}
+    <Page
+      title={t("events.title")}
+      lead={
+        hasFilters && options !== undefined ? (
+          <EventFilters
+            filter={filter}
+            options={options}
+            onChange={(next) => replaceQuery(writeFilter(next))}
+          />
+        ) : null
+      }
+    >
       <FoundEvents key={query} query={query} />
-    </>
+    </Page>
   );
 }
 
@@ -41,24 +44,23 @@ function FoundEvents({ query }: { query: string }) {
   return (
     <>
       {error === undefined ? null : (
-        <Notice kind="failure" title={t("events.loadFailed")}>
+        <Notice className="page-row" kind="failure" title={t("events.loadFailed")}>
           {describeError(error)}
         </Notice>
       )}
       {list?.events.length === 0 ? <NoEvents isFiltered={query !== ""} /> : null}
       {groupByDay(list?.events ?? []).map((day) => (
-        <section key={day.key} className="event-day" aria-labelledby={day.key}>
-          <h2 id={day.key}>{formatDay(day.start)}</h2>
+        <Section key={day.key} title={formatDay(day.start)} titleId={day.key}>
           <EventTiles events={day.events} place="log" />
-        </section>
+        </Section>
       ))}
       {olderError === undefined ? null : (
-        <Notice kind="failure" title={t("events.loadOlderFailed")}>
+        <Notice className="page-row" kind="failure" title={t("events.loadOlderFailed")}>
           {describeError(olderError)}
         </Notice>
       )}
       {list?.hasMore === true ? (
-        <div>
+        <div className="page-row">
           <Button variant="secondary" aria-disabled={isLoading} onClick={() => void load()}>
             {t("events.showOlder")}
           </Button>

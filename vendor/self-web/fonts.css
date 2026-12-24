@@ -1,4 +1,4 @@
-/* SELF 33.0.0: the faces its font tokens name
+/* SELF 34.0.0: the faces its font tokens name
    Written by tools/generate.mjs from SELF's definition. Do not edit: change the definition and write it again. */
 /* font-display: optional skips a face that is not ready by first paint for that visit, so text is never drawn twice. */
 
