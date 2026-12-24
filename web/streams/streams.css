@@ -8,6 +8,7 @@
 }
 .stream-tile {
   position: relative;
+  box-shadow: 0 0 0 calc(var(--flash, 0) * 4px) var(--color-brand);
   overflow: hidden;
   border: 1px solid var(--color-border);
   border-radius: var(--size-radius-card);
@@ -16,6 +17,7 @@
   border-color: var(--color-border-strong);
 }
 .stream-thumbnail {
+  position: relative;
   display: grid;
   place-items: center;
   align-self: stretch;
@@ -32,6 +34,16 @@
 }
 .stream-thumbnail[data-dimmed="true"] img {
   opacity: 0.4;
+}
+.stream-activity {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: 4px;
+  background: var(--color-brand);
+  opacity: min(1, var(--level, 0) * 3);
+  transform: scaleX(var(--level, 0));
+  transform-origin: left;
 }
 .stream-line {
   display: flex;

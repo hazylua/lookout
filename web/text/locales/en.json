@@ -82,6 +82,8 @@
     "color": "Color",
     "sound": "Sound",
     "noSound": "None",
+    "measure": "Show how much is moving",
+    "measured": "{{moving}}%, alerts from {{needed}}%",
     "delete": "Delete zone",
     "removed": "“{{label}}” deleted"
   },

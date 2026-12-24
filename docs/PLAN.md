@@ -1,6 +1,6 @@
 # Architecture plan
 
-How lookout is put together. M0 to M2 are built; the rest is what M3 to M5 build.
+How lookout is put together. M0 to M3 are built; the rest is what M4 and M5 build.
 
 ## Folders
 
@@ -20,7 +20,7 @@ web/               React app, bundled by Bun
   app/             frame, pages, routing by path
   self/            SELF's components in React
   text/            the interface's text, one file per language
-  streams/ zones/ sounds/ events/ media-tools/
+  streams/ zones/ activity/ sounds/ events/ media-tools/
 shared/            used by both sides: protocol, palette, REST types
 vendor/self-web/   SELF's stylesheets and fonts
 data/              created when lookout runs, ignored by git
@@ -88,8 +88,8 @@ One per page. Text frames are JSON, binary frames are below. Integers are little
 
 A level byte is the charge level × 255. A stream has at most 255 zones. Decoders reject an unknown type and a length that doesn't match.
 
-- Client to server: `{"type":"subscribe","streams":[1,2]}`, which replaces the last list. `{"type":"debug","on":true}` adds each zone's raw motion.
-- Server to client: `{"type":"changed","what":"zones","stream":1}`, so other tabs load it again. `{"type":"debug",…}` with the raw motion.
+- Client to server: `{"type":"subscribe","streams":[1,2]}`, which replaces the last list. `{"type":"debug","on":true}` asks for each zone's raw motion, 5 times a second.
+- Server to client: `{"type":"changed","what":"zones","stream":1}`, so other tabs load it again. `{"type":"debug","stream":1,"zones":[{"zone":4,"moving":0.03,"needed":0.02}]}` with the raw motion.
 
 `LEVELS` goes only to subscribers of that stream, 15 times a second while a level is above 0, and once at 0. `TRIGGER` and `STATUS` go to every page, because every open page plays the sound.
 
@@ -120,11 +120,13 @@ Stream and zone ids are never used again after a delete and fit in 16 bits. An e
 
 The Y plane of a frame is its gray picture; halved, it's the 320 pixels wide one that detection reads. For each frame of a stream:
 
-1. Blur it lightly, less at high sensitivity.
-2. Take the difference from the background, a running average that follows slow changes in light within about 10 seconds, less the change most of the picture shares, such as the camera's exposure. A change over most of the picture at once, such as the camera's night mode, resets the background instead of counting as motion.
-3. For each zone, count the pixels of its mask that differ by more than the threshold. The mask is made once and again when the zone or the resolution changes.
+1. Take the difference from the background, a running average. A pixel that holds still joins it in about 5 seconds, one that keeps changing in about 30, so a parked car is soon forgotten and someone walking past leaves no trace.
+2. Take away the change most of the picture shares, such as the camera's exposure. When 65% still differs, such as in the switch to night mode, start again from the new picture and wait 1.5 seconds.
+3. For each zone, count the pixels of its mask that differ by more than its threshold. Below sensitivity 75 the differences are averaged with their neighbors first, which removes the camera's noise. The mask is made once, and again when the zone or the resolution changes.
 
-Sensitivity sets both the pixel threshold and the share of the zone that has to move. Above that share, the charge level rises, faster with more motion; below it, the level falls smoothly. At 1 the zone triggers, waits out its cooldown and starts again from 0.
+Sensitivity sets the pixel threshold (40 to 6 of 255), the share of the zone that has to move (20% to 0.2%) and the time to fill (2.5 to 0.5 seconds), each step the same factor. Above that share the charge level rises, up to three times faster with more motion; below it, the level falls smoothly. At 1 the zone triggers, waits out its cooldown, at least a second, and starts again.
+
+A frame takes 1 to 2 ms with four zones.
 
 These parts are plain functions of a frame, a state and the time passed, so tests run them on made-up frames.
 
