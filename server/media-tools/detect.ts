@@ -1,4 +1,5 @@
 import type { MediaTool, MediaToolName, MediaTools } from "../../shared/media-tools";
+import { runBriefly } from "../shared/processes";
 import { readVersion } from "./rules";
 
 export type MediaToolPaths = Partial<Record<MediaToolName, string>>;
@@ -21,17 +22,10 @@ async function detect(name: MediaToolName, configuredPath?: string): Promise<Med
       : { state: "missing", configuredPath };
   }
   try {
-    const child = Bun.spawn([program, "-version"], {
-      stdin: "ignore",
-      stdout: "pipe",
-      stderr: "ignore",
-      timeout: TIMEOUT_MS,
-      windowsHide: true,
-    });
-    const [output, exitCode] = await Promise.all([new Response(child.stdout).text(), child.exited]);
-    if (child.signalCode !== null) return { state: "failed", cause: String(child.signalCode) };
-    if (exitCode !== 0) return { state: "exited", code: exitCode };
-    const version = readVersion(name, output);
+    const result = await runBriefly([program, "-version"], { withinMs: TIMEOUT_MS });
+    if (result === undefined) return { state: "failed", cause: "ETIMEDOUT" };
+    if (result.exitCode !== 0) return { state: "exited", code: result.exitCode };
+    const version = readVersion(name, new TextDecoder().decode(result.output));
     return version === undefined
       ? { state: "unrecognized", path: program }
       : { state: "found", version };
