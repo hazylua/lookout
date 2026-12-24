@@ -97,9 +97,6 @@ h2[data-scope="dialog"] {
   margin: 0;
   line-height: var(--line-height-type-headline);
 }
-[data-scope="page"][data-part="heading"] {
-  flex-basis: min-content;
-}
 .page-row {
   align-self: flex-start;
   margin: calc(var(--size-space) * 4);

@@ -1,4 +1,4 @@
-/* SELF 34.0.0: its components and patterns
+/* SELF 34.0.1: its components and patterns
    Written by tools/generate.mjs from SELF's definition. Do not edit: change the definition and write it again. */
 @keyframes self-pulse {
   from { box-shadow: 0 0 0 0 var(--fx-color); }
@@ -5367,7 +5367,7 @@
     align-items: stretch;
     justify-content: flex-start;
     flex: 1 1 0;
-    min-inline-size: 0;
+    min-inline-size: 200px;
     gap: 8px;
     inline-size: 100%;
     block-size: auto;
