@@ -30,6 +30,11 @@ export function createGate(database: Database, { hasPassword }: { hasPassword: b
       : "signedOut";
   }
 
+  function followSession(request: CookieRequest): () => boolean {
+    const tokenHash = hasPassword ? readToken(request) : undefined;
+    return () => tokenHash === undefined || isSignedIn(database, tokenHash, Date.now());
+  }
+
   function isForeign(request: Request): boolean {
     const host = request.headers.get("host");
     if (!hasPassword && !isLocalHost(host)) return true;
@@ -116,7 +121,7 @@ export function createGate(database: Database, { hasPassword }: { hasPassword: b
     },
   };
 
-  return { protect, upgrade, routes, stop: () => clearInterval(sessionCheck) };
+  return { protect, upgrade, followSession, routes, stop: () => clearInterval(sessionCheck) };
 }
 
 function readToken(request: CookieRequest): string | undefined {
