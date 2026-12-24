@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import type { Zone, ZoneFields } from "../../shared/zones";
 import { type RequestError, send } from "../api";
-import { type LiveEvent, useLive } from "../live";
+import { useLive } from "../live";
 
 const SAVE_AFTER_MS = 400;
 
@@ -31,16 +31,12 @@ export function useZones(streamId: number): ZoneList {
     else setError(answer.error);
   }, [streamId]);
 
-  const onLive = useCallback(
-    (event: LiveEvent) => {
-      if (event.type === "connected") void load();
-      if (event.type === "changed" && event.what === "zones" && event.stream === streamId) {
-        void load();
-      }
-    },
-    [load, streamId],
-  );
-  useLive(onLive);
+  useLive((event) => {
+    if (event.type === "connected") void load();
+    if (event.type === "changed" && event.what === "zones" && event.stream === streamId) {
+      void load();
+    }
+  });
 
   const save = useCallback(
     async (id: number) => {

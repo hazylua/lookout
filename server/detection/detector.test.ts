@@ -25,6 +25,7 @@ function makeZone(changes: Partial<Zone> = {}): Zone {
     cooldown: 5,
     enabled: true,
     tags: [],
+    soundId: null,
     ...changes,
   };
 }

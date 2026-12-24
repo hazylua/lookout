@@ -8,10 +8,11 @@ export type Place = { href: string; label: string; icon: Glyph };
 type FrameProps = {
   places: readonly Place[];
   current: string;
+  tools: { labeled: ReactNode; icon: ReactNode };
   children: ReactNode;
 };
 
-export function Frame({ places, current, children }: FrameProps) {
+export function Frame({ places, current, tools, children }: FrameProps) {
   return (
     <div {...part("workbench-frame", "frame")}>
       <aside {...part("sidebar", "container")} data-look="list" data-held="workbench-frame.sidebar">
@@ -35,10 +36,12 @@ export function Frame({ places, current, children }: FrameProps) {
               ))}
             </div>
           </nav>
+          <div {...part("sidebar", "foot")}>{tools.labeled}</div>
         </div>
       </aside>
       <header {...part("workbench-frame", "phone-bar")}>
         <Wordmark held="workbench-frame.phone-wordmark" label={t("app.home")} />
+        <div {...part("workbench-frame", "phone-end")}>{tools.icon}</div>
       </header>
       <main {...part("workbench-frame", "main")}>{children}</main>
       <nav

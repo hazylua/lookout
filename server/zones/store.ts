@@ -10,6 +10,7 @@ type Row = Omit<Zone, "points" | "enabled" | "tags"> & {
 
 const SELECT = `
   SELECT id, stream_id AS streamId, label, points, color, sensitivity, cooldown, enabled,
+    sound_id AS soundId,
     (SELECT json_group_array(name) FROM
       (SELECT tags.name FROM zone_tags JOIN tags ON tags.id = tag_id
        WHERE zone_id = zones.id ORDER BY zone_tags.position)) AS tags
@@ -48,8 +49,10 @@ export function insertZone(database: Database, streamId: number, fields: ZoneFie
   return database.transaction(() => {
     const { lastInsertRowid } = database
       .query(
-        `INSERT INTO zones (stream_id, label, points, color, sensitivity, cooldown, enabled)
-         VALUES ($streamId, $label, $points, $color, $sensitivity, $cooldown, $enabled)`,
+        `INSERT INTO zones
+           (stream_id, label, points, color, sensitivity, cooldown, enabled, sound_id)
+         VALUES
+           ($streamId, $label, $points, $color, $sensitivity, $cooldown, $enabled, $soundId)`,
       )
       .run({ streamId, ...toRow(fields) });
     const id = Number(lastInsertRowid);
@@ -63,7 +66,8 @@ export function updateZone(database: Database, id: number, fields: ZoneFields) {
     database
       .query(
         `UPDATE zones SET label = $label, points = $points, color = $color,
-           sensitivity = $sensitivity, cooldown = $cooldown, enabled = $enabled
+           sensitivity = $sensitivity, cooldown = $cooldown, enabled = $enabled,
+           sound_id = $soundId
          WHERE id = $id`,
       )
       .run({ id, ...toRow(fields) });
@@ -78,6 +82,10 @@ export function deleteZone(database: Database, id: number) {
   })();
 }
 
+export function replaceSound(database: Database, soundId: number, replacement: number | null) {
+  database.query("UPDATE zones SET sound_id = ? WHERE sound_id = ?").run(replacement, soundId);
+}
+
 export function listTags(database: Database): string[] {
   return database
     .query<{ name: string }, []>(
@@ -87,8 +95,9 @@ export function listTags(database: Database): string[] {
     .map((tag) => tag.name);
 }
 
-function toRow({ label, points, color, sensitivity, cooldown, enabled }: ZoneFields) {
+function toRow({ label, points, color, sensitivity, cooldown, enabled, soundId }: ZoneFields) {
   return {
+    soundId,
     label,
     color,
     sensitivity,

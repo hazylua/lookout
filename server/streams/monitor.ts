@@ -1,10 +1,10 @@
 import { join } from "node:path";
 
 import type { Stream, StreamFailure, StreamState } from "../../shared/streams";
+import { encodeJpeg } from "../media-tools";
 import { log } from "../shared/log";
 import { endWithDescendants } from "../shared/processes";
 import type { Socket } from "../shared/sockets";
-import { encodeJpeg } from "./jpeg";
 import { maskAddress, maskSecrets } from "./rules/address";
 import { detectorCommand, mjpegCommand, type Tool, viewerCommand } from "./rules/commands";
 import { FrameReader } from "./rules/frames";
@@ -85,8 +85,8 @@ export class Monitor {
     await Promise.all([this.#detector.stop(), this.#feed.stop()]);
   }
 
-  rename(name: string) {
-    this.#stream = { ...this.#stream, name };
+  relabel(changes: Partial<Pick<StoredStream, "name" | "muted">>) {
+    this.#stream = { ...this.#stream, ...changes };
   }
 
   addViewer(socket: Socket) {
@@ -144,7 +144,7 @@ export class Monitor {
   }
 
   async #writeThumbnail(frame: Uint8Array, size: Size, time: number) {
-    const picture = await encodeJpeg(this.#parts.ffmpeg, frame, size);
+    const picture = await encodeJpeg(this.#parts.ffmpeg.path, frame, size);
     if (picture === undefined) return;
     await Bun.write(this.thumbnailPath, picture);
     this.#thumbnailAt = time;

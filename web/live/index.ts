@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useEffectEvent, useState, useSyncExternalStore } from "react";
 
 import type { LiveMessage, LiveRequest, MeasuredZone } from "../../shared/live";
 import { decodeFrame, type LiveFrame } from "../../shared/protocol";
@@ -79,15 +79,11 @@ export function watchStream(stream: number): () => void {
 
 export function useMeasurements(stream: number, isOn: boolean): ReadonlyMap<number, MeasuredZone> {
   const [measured, setMeasured] = useState<ReadonlyMap<number, MeasuredZone>>(new Map());
-  const onLive = useCallback(
-    (event: LiveEvent) => {
-      if (event.type === "debug" && event.stream === stream) {
-        setMeasured(new Map(event.zones.map((zone) => [zone.zone, zone])));
-      }
-    },
-    [stream],
-  );
-  useLive(onLive);
+  useLive((event) => {
+    if (event.type === "debug" && event.stream === stream) {
+      setMeasured(new Map(event.zones.map((zone) => [zone.zone, zone])));
+    }
+  });
   useEffect(() => {
     if (!isOn) return;
     const measurement = Symbol("measurement");
@@ -102,8 +98,10 @@ export function useMeasurements(stream: number, isOn: boolean): ReadonlyMap<numb
   return measured;
 }
 
-export function useLive(listener: (event: LiveEvent) => void) {
+export function useLive(onEvent: (event: LiveEvent) => void) {
+  const receive = useEffectEvent(onEvent);
   useEffect(() => {
+    const listener = (event: LiveEvent) => receive(event);
     listeners.add(listener);
     if (listeners.size === 1) connect();
     else if (socket?.readyState === WebSocket.OPEN) listener({ type: "connected" });
@@ -111,7 +109,7 @@ export function useLive(listener: (event: LiveEvent) => void) {
       listeners.delete(listener);
       if (listeners.size === 0) disconnect();
     };
-  }, [listener]);
+  }, []);
 }
 
 export function useIsConnectionLost(): boolean {

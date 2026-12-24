@@ -57,4 +57,34 @@ export const MIGRATIONS: readonly Migration[] = [
       ) STRICT, WITHOUT ROWID;
     `,
   },
+  {
+    id: "0003_sounds_and_events",
+    sql: `
+      CREATE TABLE sounds (
+        id INTEGER PRIMARY KEY AUTOINCREMENT CHECK (id BETWEEN 1 AND 65535),
+        name TEXT NOT NULL,
+        file TEXT NOT NULL UNIQUE,
+        format TEXT NOT NULL,
+        created_at INTEGER NOT NULL
+      ) STRICT;
+      ALTER TABLE zones ADD COLUMN sound_id INTEGER REFERENCES sounds (id) ON DELETE SET NULL;
+      CREATE INDEX zones_with_sound ON zones (sound_id) WHERE sound_id IS NOT NULL;
+      ALTER TABLE streams ADD COLUMN muted INTEGER NOT NULL DEFAULT 0;
+      CREATE TABLE events (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        stream_id INTEGER NOT NULL,
+        zone_id INTEGER NOT NULL,
+        stream_name TEXT NOT NULL,
+        zone_label TEXT NOT NULL,
+        color TEXT NOT NULL,
+        points TEXT NOT NULL,
+        tags TEXT NOT NULL,
+        triggered_at INTEGER NOT NULL,
+        snapshot_bytes INTEGER
+      ) STRICT;
+      CREATE INDEX events_of_stream ON events (stream_id);
+      CREATE INDEX events_of_zone ON events (zone_id);
+      CREATE INDEX events_by_time ON events (triggered_at);
+    `,
+  },
 ];

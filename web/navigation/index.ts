@@ -6,14 +6,23 @@ function notify() {
   for (const listener of listeners) listener();
 }
 
-export function navigate(path: string) {
-  if (path !== location.pathname) history.pushState(null, "", path);
+export function navigate(address: string) {
+  if (address !== location.pathname + location.search) history.pushState(null, "", address);
   window.scrollTo(0, 0);
+  notify();
+}
+
+export function replaceQuery(query: string) {
+  history.replaceState(null, "", location.pathname + (query === "" ? "" : `?${query}`));
   notify();
 }
 
 export function usePath(): string {
   return useSyncExternalStore(subscribe, () => location.pathname);
+}
+
+export function useQuery(): string {
+  return useSyncExternalStore(subscribe, () => location.search);
 }
 
 function subscribe(listener: () => void) {
@@ -29,6 +38,6 @@ export function followLinksInPlace() {
     const link = event.target instanceof Element ? event.target.closest("a") : null;
     if (link === null || link.target !== "" || link.origin !== location.origin) return;
     event.preventDefault();
-    navigate(link.pathname);
+    navigate(link.pathname + link.search);
   });
 }

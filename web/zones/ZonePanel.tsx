@@ -4,18 +4,9 @@ import { ZONE_COLOR_NAMES, ZONE_COLORS } from "../../shared/palette";
 import type { MeasuredZone } from "../../shared/live";
 import { type Zone, ZONE_LIMITS, type ZoneFields } from "../../shared/zones";
 import { describeError } from "../api";
-import {
-  Button,
-  EmptyState,
-  Field,
-  Notice,
-  Panel,
-  Select,
-  Slider,
-  Switch,
-  TextInput,
-} from "../self";
+import { Button, EmptyState, Field, Notice, Panel, Slider, Switch, TextInput } from "../self";
 import { useMeasurements } from "../live";
+import { SoundField } from "../sounds";
 import { t } from "../text";
 import { TagInput } from "./TagInput";
 import type { ZoneEditor } from "./use-zone-editor";
@@ -241,11 +232,7 @@ function ZoneSettings({ zone, editor }: { zone: Zone; editor: ZoneEditor }) {
             ))}
           </div>
         </fieldset>
-        <Field htmlFor={`${id}sound`} label={t("zones.sound")}>
-          <Select id={`${id}sound`}>
-            <option>{t("zones.noSound")}</option>
-          </Select>
-        </Field>
+        <SoundField soundId={zone.soundId} onChange={(soundId) => change({ soundId })} />
       </div>
     </Panel>
   );

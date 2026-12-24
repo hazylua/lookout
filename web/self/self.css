@@ -79,3 +79,7 @@ h2[data-scope="dialog"] {
   block-size: auto;
   min-block-size: calc(var(--size-type-small) * var(--line-height-type-small));
 }
+
+[data-scope="dialog"][data-part="container"][data-size="wide"] {
+  max-inline-size: 1000px;
+}
