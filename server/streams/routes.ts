@@ -7,7 +7,7 @@ import { MJPEG_BOUNDARY } from "./rules/commands";
 const LONGEST_ADDRESS_CHECK_SECONDS = 60;
 const LONGEST_RECORDER_SEARCH_SECONDS = 240;
 
-export function streamRoutes(streams: Streams, { protect, upgrade }: Gate) {
+export function streamRoutes(streams: Streams, { protect, upgrade, followSession }: Gate) {
   return {
     "/api/streams": {
       GET: protect<"/api/streams">(() => reply(streams.list())),
@@ -46,7 +46,10 @@ export function streamRoutes(streams: Streams, { protect, upgrade }: Gate) {
     },
     "/api/streams/:id/mjpeg": {
       GET: protect<"/api/streams/:id/mjpeg">((request, server) => {
-        const pictures = streams.mjpeg(readId(request.params.id) ?? 0, request.signal);
+        const pictures = streams.mjpeg(readId(request.params.id) ?? 0, {
+          signal: request.signal,
+          isAllowed: followSession(request),
+        });
         if (pictures === undefined) return refuse(404, "missing");
         server.timeout(request, 0);
         return new Response(pictures, {

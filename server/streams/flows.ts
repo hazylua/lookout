@@ -14,7 +14,7 @@ import {
 } from "../../shared/streams";
 import { log } from "../shared/log";
 import type { SocketHandler } from "../shared/sockets";
-import { type Frame, Monitor } from "./monitor";
+import { type Frame, type MjpegViewer, Monitor } from "./monitor";
 import { probe, probeOver, type ProbeResult } from "./probe";
 import { searchRecorder } from "./recorder";
 import { guessSmallerStream, maskSecrets, parseAddress } from "./rules/address";
@@ -203,8 +203,8 @@ export function createStreams({ database, dataDir, tools, onChange, ...listeners
       };
     },
 
-    mjpeg(id: number, signal: AbortSignal): ReadableStream<Uint8Array> | undefined {
-      return monitors.get(id)?.openMjpeg(signal);
+    mjpeg(id: number, viewer: MjpegViewer): ReadableStream<Uint8Array> | undefined {
+      return monitors.get(id)?.openMjpeg(viewer);
     },
   };
 }
