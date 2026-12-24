@@ -21,11 +21,9 @@ export type MonitorParts = {
   thumbnailDir: string;
   onChange: () => void;
   onFrame: (frame: Frame) => void;
-  /** The camera may have come back with other video settings. */
   onReconnected: (stream: StoredStream) => void;
 };
 
-/** Everything lookout runs for one stream: the process it watches with, and one for viewers. */
 export class Monitor {
   #stream: StoredStream;
   readonly #parts: MonitorParts;

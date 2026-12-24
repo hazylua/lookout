@@ -7,8 +7,7 @@ import { hashToken, isSignedIn, signIn, signOut } from "./flows";
 import { isFromThisSite, isLocalHost } from "./rules";
 
 const COOKIE = "lookout_session";
-/** The server decides when a session ends. The cookie only has to outlive it. */
-const COOKIE_SECONDS = 400 * 24 * 60 * 60;
+const LONGEST_COOKIE_SECONDS = 400 * 24 * 60 * 60;
 const SESSION_CHECK_MS = 60_000;
 
 type Server = Bun.Server<SocketHandler>;
@@ -20,12 +19,11 @@ type CookieRequest = Request & { cookies: Bun.CookieMap };
 
 export type Gate = ReturnType<typeof createGate>;
 
-/** `open`: there is no password, and only this computer can connect. */
-export function createGate(database: Database, { open }: { open: boolean }) {
+export function createGate(database: Database, { hasPassword }: { hasPassword: boolean }) {
   const sockets = new Map<Socket, string>();
 
   function readState(request: CookieRequest): SessionReport["state"] {
-    if (open) return "open";
+    if (!hasPassword) return "noPassword";
     const tokenHash = readToken(request);
     return tokenHash !== undefined && isSignedIn(database, tokenHash, Date.now())
       ? "signedIn"
@@ -34,7 +32,7 @@ export function createGate(database: Database, { open }: { open: boolean }) {
 
   function isForeign(request: Request): boolean {
     const host = request.headers.get("host");
-    if (open && !isLocalHost(host)) return true;
+    if (!hasPassword && !isLocalHost(host)) return true;
     return !isFromThisSite({ host, origin: request.headers.get("origin") });
   }
 
@@ -52,7 +50,7 @@ export function createGate(database: Database, { open }: { open: boolean }) {
     return protect<Path>((request, server) => {
       const handler = connect(request);
       if (handler === undefined) return refuse(404, "missing");
-      const tokenHash = open ? undefined : readToken(request);
+      const tokenHash = hasPassword ? readToken(request) : undefined;
       const data: SocketHandler = {
         ...handler,
         open(socket) {
@@ -102,7 +100,7 @@ export function createGate(database: Database, { open }: { open: boolean }) {
           httpOnly: true,
           sameSite: "strict",
           path: "/",
-          maxAge: COOKIE_SECONDS,
+          maxAge: LONGEST_COOKIE_SECONDS,
         });
         return done();
       },

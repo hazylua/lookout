@@ -4,22 +4,21 @@ import { done, readFields, readId, refuse, reply } from "../shared/http";
 import type { StreamResult, Streams } from "./flows";
 import { MJPEG_BOUNDARY } from "./rules/commands";
 
-/** Checking an address can take 8 seconds over TCP and 8 more over UDP. */
-const CHECK_SECONDS = 60;
+const LONGEST_ADDRESS_CHECK_SECONDS = 60;
 
 export function streamRoutes(streams: Streams, { protect, upgrade }: Gate) {
   return {
     "/api/streams": {
       GET: protect<"/api/streams">(() => reply(streams.list())),
       POST: protect<"/api/streams">(async (request, server) => {
-        server.timeout(request, CHECK_SECONDS);
+        server.timeout(request, LONGEST_ADDRESS_CHECK_SECONDS);
         const { name = "", address = "" } = readInput(await readFields(request));
         return answer(await streams.add({ name, address }), 201);
       }),
     },
     "/api/streams/:id": {
       PATCH: protect<"/api/streams/:id">(async (request, server) => {
-        server.timeout(request, CHECK_SECONDS);
+        server.timeout(request, LONGEST_ADDRESS_CHECK_SECONDS);
         const id = readId(request.params.id);
         if (id === undefined) return refuse(404, "missing");
         return answer(await streams.edit(id, readInput(await readFields(request))), 200);

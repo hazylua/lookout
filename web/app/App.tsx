@@ -60,7 +60,7 @@ function SignedIn({ session }: { session: ReturnType<typeof useSession> }) {
         </Notice>
       ) : null}
       {health.state === "loaded" ? <MediaToolsNotice tools={health.mediaTools} /> : null}
-      {session.state === "open" && streamId === undefined ? <OnlyHereNotice /> : null}
+      {session.state === "noPassword" && streamId === undefined ? <OnlyHereNotice /> : null}
       {path === "/styles" ? (
         <StyleSheetPage />
       ) : path === "/settings" ? (

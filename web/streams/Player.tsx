@@ -8,7 +8,6 @@ import { play, type Playback } from "./play";
 
 const MJPEG_RETRY_MS = 3000;
 
-/** The live picture, with `children` laid exactly over it. */
 export function Player({ stream, children }: { stream: Stream; children?: ReactNode }) {
   const video = useRef<HTMLVideoElement>(null);
   const [playback, setPlayback] = useState<Playback>({ state: "loading" });

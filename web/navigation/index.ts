@@ -21,7 +21,6 @@ function subscribe(listener: () => void) {
   return () => void listeners.delete(listener);
 }
 
-/** Following a link without loading the page again keeps the sound that a tap allowed. */
 export function followLinksInPlace() {
   addEventListener("popstate", notify);
   document.addEventListener("click", (event) => {

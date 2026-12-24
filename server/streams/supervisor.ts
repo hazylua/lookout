@@ -1,6 +1,6 @@
 import type { StreamFailure, StreamState } from "../../shared/streams";
 import { classifyFailure, isPermanent } from "./rules/failures";
-import { retryDelay, SETTLED_AFTER_MS } from "./rules/retry";
+import { retryDelay, FORGET_FAILURES_AFTER_MS } from "./rules/retry";
 
 export type Timing = {
   firstOutputMs: number;
@@ -13,7 +13,7 @@ export type Timing = {
 const TIMING: Timing = {
   firstOutputMs: 20_000,
   silenceMs: 10_000,
-  settledMs: SETTLED_AFTER_MS,
+  settledMs: FORGET_FAILURES_AFTER_MS,
   stopMs: 3000,
   retryDelay,
 };
@@ -31,7 +31,6 @@ export type SupervisorParts = {
 type Child = Bun.Subprocess<"ignore", "pipe", "pipe">;
 type Job = { wanted: boolean; failures: number; child?: Child | undefined; wake?: () => void };
 
-/** Keeps one ffmpeg process running until it's told to stop. */
 export class Supervisor {
   readonly #parts: SupervisorParts;
   readonly #timing: Timing;

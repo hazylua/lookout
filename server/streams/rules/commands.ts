@@ -6,11 +6,10 @@ const LONGEST_CONVERTED_SIDE = 1920;
 const LONGEST_MJPEG_SIDE = 1280;
 export const MJPEG_BOUNDARY = "lookout";
 
-/**
- * Joining an H.265 stream between keyframes gives gray pictures until the next one. A camera that
- * never marks a keyframe gets through after 250 pictures.
- */
-const FROM_KEYFRAME = "select='if(key+gt(n,250),st(0,1),ld(0))'";
+const LONGEST_WAIT_FOR_KEYFRAME = 250;
+const FROM_KEYFRAME = `select='if(key+gt(n,${LONGEST_WAIT_FOR_KEYFRAME}),st(0,1),ld(0))'`;
+const STAMP_BY_ARRIVAL = "-use_wallclock_as_timestamps 1";
+const END_WITHOUT_LOOKOUT_AFTER_US = 30_000_000;
 const QUIET = words("-nostdin -hide_banner -nostats -loglevel error");
 
 export function probeCommand(ffprobe: Tool, { address, transport }: Source): string[] {
@@ -33,8 +32,7 @@ export function detectorCommand(
   return [
     ffmpeg.path,
     ...QUIET,
-    // Some cameras' clocks jump. Arrival time keeps the fps filter from filling the gap with copies.
-    ...words("-threads 2 -use_wallclock_as_timestamps 1"),
+    ...words(`-threads 2 ${STAMP_BY_ARRIVAL}`),
     ...input(ffmpeg, source),
     ...words(`-vf ${FROM_KEYFRAME},fps=${detectionFps(picture.fps)},${scale},format=yuv420p`),
     ...words("-f rawvideo pipe:1"),
@@ -76,8 +74,7 @@ export function encodeJpegCommand(ffmpeg: Tool, { width, height }: Size): string
 }
 
 function input(ffmpeg: Tool, { address, transport }: Source): string[] {
-  // The supervisor gives up sooner. This one ends an ffmpeg whose lookout has crashed.
-  const timeout = `${timeoutOption(ffmpeg.version)} 30000000`;
+  const timeout = `${timeoutOption(ffmpeg.version)} ${END_WITHOUT_LOOKOUT_AFTER_US}`;
   return [
     ...words(`-rtsp_transport ${transport} ${timeout} -i`),
     address,

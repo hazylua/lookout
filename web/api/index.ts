@@ -36,13 +36,11 @@ export async function send<T = undefined>(
 }
 
 async function readError(response: Response): Promise<RequestError> {
-  try {
-    const { error } = (await response.json()) as Partial<ApiFailure>;
-    if (error !== undefined) return error;
-  } catch {
-    // Not every failure comes from lookout: a proxy in between answers with its own page.
-  }
-  return { code: "http", status: response.status };
+  const notFromLookout: Partial<ApiFailure> = {};
+  const { error } = await (response.json() as Promise<Partial<ApiFailure>>).catch(
+    () => notFromLookout,
+  );
+  return error ?? { code: "http", status: response.status };
 }
 
 export function describeError(error: RequestError): string {

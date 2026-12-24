@@ -42,7 +42,6 @@ export async function signIn(
   const retryAt = signInBlockedUntil(listFailedSignIns(database), address, now);
   if (retryAt !== undefined) return { ok: false, code: "throttled", retryAt };
 
-  // Counted before the slow check, so many tries at once can't get past the limit.
   const attempt = insertFailedAttempt(database, address, now);
   const hash = findPasswordHash(database);
   const matches =

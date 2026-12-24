@@ -1,6 +1,6 @@
 import type { StreamFailure, VideoMessage } from "../../shared/streams";
 import type { Socket } from "../shared/sockets";
-import { RecentVideo, SegmentReader } from "./rules/mp4";
+import { VideoSinceKeyframe, SegmentReader } from "./rules/mp4";
 import { Supervisor } from "./supervisor";
 
 const LINGER_MS = 10_000;
@@ -8,11 +8,10 @@ const LONGEST_BACKLOG = 4 * 1024 * 1024;
 
 type Viewer = { skipping: boolean };
 
-/** One ffmpeg process whose video goes to everyone watching the stream. */
 export class VideoFeed {
   readonly #viewers = new Map<Socket, Viewer>();
   readonly #supervisor: Supervisor;
-  readonly #recent = new RecentVideo();
+  readonly #recent = new VideoSinceKeyframe();
   #reader = new SegmentReader();
   #announcement: VideoMessage = { type: "waiting" };
   #linger: Timer | undefined;

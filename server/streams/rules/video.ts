@@ -81,7 +81,7 @@ export function detectionFps(fps: number | null): number {
   return fps === null ? DETECTION_FPS : Math.min(DETECTION_FPS, Math.max(1, Math.round(fps)));
 }
 
-/** ffmpeg 4 calls its RTSP read timeout `-stimeout`; there, `-timeout` makes it wait for a caller. */
+/** In ffmpeg 4, `-timeout` waits for a caller: https://github.com/FFmpeg/FFmpeg/blob/n4.4/doc/protocols.texi#L1167 */
 export function timeoutOption(ffmpegVersion: string | undefined): "-timeout" | "-stimeout" {
   const major = /^n?(\d+)\./.exec(ffmpegVersion ?? "")?.[1];
   return major !== undefined && Number(major) < 5 ? "-stimeout" : "-timeout";

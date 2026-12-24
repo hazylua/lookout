@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 
-import { type Mp4Segment, RecentVideo, SegmentReader } from "./mp4";
+import { type Mp4Segment, VideoSinceKeyframe, SegmentReader } from "./mp4";
 
 const RECORDING = await Bun.file(
   new URL("fixtures/keyframe-every-second.mp4", import.meta.url),
@@ -43,14 +43,14 @@ test("refuses output that isn't MP4", () => {
 
 test("keeps what a new viewer needs: the init segment and all since the last keyframe", () => {
   const [init, ...fragments] = read(RECORDING.length);
-  const recent = new RecentVideo();
+  const recent = new VideoSinceKeyframe();
   for (const segment of read(RECORDING.length)) recent.push(segment);
   expect(recent.init).toEqual(init?.bytes);
   expect(recent.fragments).toEqual(fragments.slice(3).map(({ bytes }) => bytes));
 });
 
 test("drops a run without keyframes instead of growing", () => {
-  const recent = new RecentVideo(10);
+  const recent = new VideoSinceKeyframe(10);
   recent.push(fragment(true));
   recent.push(fragment(false));
   expect(recent.fragments).toHaveLength(2);

@@ -24,7 +24,7 @@ export type ServerParts = {
 export function startServer(parts: ServerParts) {
   const { host, port, development, database, dataDir, mediaTools, hasPassword } = parts;
   const live = createLive();
-  const gate = createGate(database, { open: !hasPassword });
+  const gate = createGate(database, { hasPassword });
   const streams = createStreams({
     database,
     dataDir,

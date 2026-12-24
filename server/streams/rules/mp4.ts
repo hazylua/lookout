@@ -65,8 +65,7 @@ export class SegmentReader {
   }
 }
 
-/** What a new viewer needs to start at once: the init segment and all since the last keyframe. */
-export class RecentVideo {
+export class VideoSinceKeyframe {
   init: Uint8Array | undefined;
   #fragments: Uint8Array[] = [];
   #length = 0;

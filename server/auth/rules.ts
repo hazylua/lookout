@@ -49,7 +49,6 @@ function blockedUntil(
 
 type RequestSource = { host: string | null; origin: string | null };
 
-/** Another site's page can send requests here, so its address gives it away. */
 export function isFromThisSite({ host, origin }: RequestSource): boolean {
   if (origin === null) return true;
   try {
@@ -59,7 +58,6 @@ export function isFromThisSite({ host, origin }: RequestSource): boolean {
   }
 }
 
-/** Without a password, a site whose name points to 127.0.0.1 would otherwise get in. */
 export function isLocalHost(host: string | null): boolean {
   return /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i.test(host ?? "");
 }

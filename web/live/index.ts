@@ -52,7 +52,6 @@ function disconnect() {
   closed?.close();
 }
 
-/** The page's one connection to lookout, open while something on it listens. */
 export function useLive(listener: (event: LiveEvent) => void) {
   useEffect(() => {
     listeners.add(listener);

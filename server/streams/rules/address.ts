@@ -36,15 +36,13 @@ export function maskAddress(address: string): string {
   return `${parts.scheme}${at}${parts.host}${maskNamedSecrets(parts.path)}`;
 }
 
-/** ffmpeg repeats the address it was given in its messages. */
-export function maskSecrets(text: string, address: string): string {
+export function maskSecrets(ffmpegMessage: string, address: string): string {
   const secrets = listSecrets(address).toSorted((a, b) => b.length - a.length);
-  let masked = text.replaceAll(address, maskAddress(address));
+  let masked = ffmpegMessage.replaceAll(address, maskAddress(address));
   for (const secret of secrets) masked = masked.replaceAll(secret, MASK);
   return masked;
 }
 
-/** Recorders and cameras offer a small copy of the picture at an address of a known form. */
 export function guessSmallerStream(address: string): string | undefined {
   const forms: readonly [RegExp, string][] = [
     [/([?&]subtype=)0(?=&|$)/i, "$11"],
@@ -63,8 +61,8 @@ function split(text: string): AddressParts | undefined {
   const end = rest.search(/[/?#]/);
   const authority = end === -1 ? rest : rest.slice(0, end);
   let at = authority.lastIndexOf("@");
-  // A password with an unescaped / ? or # ends the authority early, which leaves a "port" that isn't one.
-  if (at === -1 && !HOST.test(authority)) at = rest.lastIndexOf("@");
+  const endsInsidePassword = at === -1 && !HOST.test(authority);
+  if (endsInsidePassword) at = rest.lastIndexOf("@");
   const userInfo = at === -1 ? undefined : rest.slice(0, at);
   const afterUser = rest.slice(at + 1);
   const pathStart = afterUser.search(/[/?]/);

@@ -20,7 +20,6 @@ function findMediaSource(): SourceConstructor | undefined {
   return (scope.MediaSource ?? scope.ManagedMediaSource) as SourceConstructor | undefined;
 }
 
-/** Plays a stream until the returned function is called. */
 export function play(
   video: HTMLVideoElement,
   streamId: number,
@@ -92,7 +91,7 @@ export function play(
     source = next;
     picture = undefined;
     waiting = [];
-    // ManagedMediaSource doesn't open while the video could play on another device.
+    // Safari needs this for ManagedMediaSource: https://webkit.org/blog/14735/
     video.disableRemotePlayback = true;
     const address = URL.createObjectURL(next);
     next.addEventListener(
