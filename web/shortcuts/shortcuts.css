@@ -1,0 +1,40 @@
+.shortcut-groups {
+  columns: 2 18rem;
+  column-gap: calc(var(--size-space) * 8);
+}
+.shortcut-groups section {
+  break-inside: avoid;
+  padding-block-end: calc(var(--size-space) * 5);
+}
+.shortcut-groups h3 {
+  margin: 0 0 calc(var(--size-space) * 1);
+  font-weight: 600;
+  font-size: var(--size-type-body);
+}
+.shortcut-groups dl {
+  margin: 0;
+}
+.shortcut {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--size-space) * 3);
+  min-block-size: 32px;
+  border-block-end: 1px solid var(--color-border);
+}
+.shortcut dd {
+  display: flex;
+  flex: none;
+  gap: calc(var(--size-space) * 1);
+  margin: 0;
+}
+.shortcut kbd {
+  min-inline-size: 1.75em;
+  padding: 1px calc(var(--size-space) * 1.5);
+  font-family: var(--font-mono);
+  font-size: var(--size-type-small);
+  text-align: center;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--size-radius-ctl);
+}

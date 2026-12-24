@@ -552,7 +552,7 @@ export function RemovableChip({
 export type DialogProps = {
   title: ReactNode;
   children: ReactNode;
-  action: ReactNode;
+  action?: ReactNode;
   size?: "wide" | undefined;
   closeLabel?: string | undefined;
   onClose: () => void;

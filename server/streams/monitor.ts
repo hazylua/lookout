@@ -14,8 +14,11 @@ import { Supervisor } from "./supervisor";
 import { VideoFeed } from "./video-feed";
 
 const THUMBNAIL_EVERY_MS = 30_000;
+const CHECK_VIEWER_EVERY_MS = 60_000;
 
 export type Frame = { streamId: number; size: Size; bytes: Uint8Array; time: number };
+
+export type MjpegViewer = { signal: AbortSignal; isAllowed: () => boolean };
 
 export type MonitorParts = {
   ffmpeg: Tool;
@@ -97,7 +100,7 @@ export class Monitor {
     this.#feed.remove(socket);
   }
 
-  openMjpeg(signal: AbortSignal): ReadableStream<Uint8Array> {
+  openMjpeg({ signal, isAllowed }: MjpegViewer): ReadableStream<Uint8Array> {
     const child = Bun.spawn(mjpegCommand(this.#parts.ffmpeg, this.#stream), {
       stdin: "ignore",
       stdout: "pipe",
@@ -106,7 +109,13 @@ export class Monitor {
     });
     const end = () => void endWithDescendants(child, 0);
     this.#mjpegEnds.add(end);
-    void child.exited.then(() => this.#mjpegEnds.delete(end));
+    const check = setInterval(() => {
+      if (!isAllowed()) end();
+    }, CHECK_VIEWER_EVERY_MS);
+    void child.exited.then(() => {
+      clearInterval(check);
+      this.#mjpegEnds.delete(end);
+    });
     signal.addEventListener("abort", end, { once: true });
     return child.stdout;
   }

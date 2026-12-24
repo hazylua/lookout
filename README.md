@@ -2,7 +2,7 @@
 
 Watches your cameras for movement in the zones you draw over the picture, and plays a sound when something is there. It runs on a computer at home and opens in any browser on the same network, phones included.
 
-It's in development. So far you can add cameras, or import all of a recorder's, watch them live and draw zones over the picture. When something moves in a zone, it lights up, plays its sound on every open page and saves a picture of the moment. The architecture is in [docs/PLAN.md](docs/PLAN.md).
+Add your cameras, or import all of a recorder's, watch them live and draw zones over the picture. When something moves in a zone, it lights up, plays its sound on every open page and saves a picture of the moment. How it's built is in [docs/PLAN.md](docs/PLAN.md).
 
 ## Run it
 
@@ -60,13 +60,7 @@ Open a stream and choose "Draw zone". With "Polygon", select points around the a
 
 In a drawn zone, drag a point to move it, a dot between two points to add one, or the zone itself to move it whole. Press a point twice to remove it. Everything is saved as you change it, and other open pages follow.
 
-| Key       | While editing zones                                                              |
-| --------- | -------------------------------------------------------------------------------- |
-| Enter     | Finish the drawing                                                               |
-| Backspace | Remove the drawing's last point                                                  |
-| Esc       | Cancel the drawing, or clear the selection                                       |
-| Delete    | Delete the focused point, or else the selected zone                              |
-| Arrows    | Move the focused point, or else the selected zone, a little; with Shift, further |
+E starts and stops editing, P draws a polygon and R a rectangle. Press ? for all the keyboard shortcuts.
 
 ## How a zone reacts
 
@@ -99,6 +93,12 @@ Import MP3, WAV, OGG or M4A files in Settings or beside a zone's "Sound", then c
 Every alert is saved with the picture that caused it, whether a page is open or not. Alerts lists them by day, with filters for stream, zone and tag, and a stream's page shows its last 6.
 
 lookout deletes alerts after 30 days. To change that, go to Settings, Alerts. It never keeps more than the newest 20,000, which take around 1 GB.
+
+## What it uses
+
+Six cameras in H.264, 1080p at 15 pictures a second, with a zone on each and no page open, take one core of a 2.1 GHz Xeon and 400 MB of memory. Each camera is one ffmpeg process, and a second one while someone watches it. Watching H.264 adds little, because the video is passed on as it is. Converting H.265 takes more.
+
+The picture is about a second behind the camera.
 
 ## Install ffmpeg
 

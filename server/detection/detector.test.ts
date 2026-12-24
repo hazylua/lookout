@@ -128,3 +128,17 @@ test("a change to the zone keeps its cooldown", () => {
   show(15, 35);
   expect(triggers).toBe(1);
 });
+
+test("a zone added to a stream without one starts from the picture of that moment", () => {
+  const detector = new Detector(SIZE, []);
+  const dark = new Uint8Array(SIZE.width * SIZE.height).fill(20);
+  const lit = new Uint8Array(SIZE.width * SIZE.height).map((_, index) =>
+    index % SIZE.width < SIZE.width / 2 ? 180 : 20,
+  );
+  expect(detector.read(dark, 0)).toEqual([]);
+  detector.watch([makeZone({ sensitivity: 100 })]);
+  for (let frame = 0; frame < 5 * FPS; frame++) {
+    const [reading] = detector.read(lit, 60_000 + (frame * 1000) / FPS);
+    expect(reading?.level).toBe(0);
+  }
+});

@@ -29,6 +29,7 @@ export function Player({ stream, children }: { stream: Stream; children?: ReactN
         muted
         playsInline
         autoPlay
+        disablePictureInPicture
         hidden={isUnsupported}
         poster={thumbnailAddress(stream)}
       />

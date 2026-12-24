@@ -1,12 +1,13 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { EventsPage } from "../events";
 import { useIsConnectionLost } from "../live";
 import { MediaToolsNotice } from "../media-tools";
 import { usePath } from "../navigation";
-import { Notice } from "../self";
+import { Button, Notice } from "../self";
 import { OnlyHereNotice, SignInPage, useSession } from "../session";
-import { BlockedNotice, MuteButton, useZoneSounds } from "../sounds";
+import { ShortcutsDialog, useShortcuts } from "../shortcuts";
+import { BlockedNotice, MuteButton, toggleMute, useZoneSounds } from "../sounds";
 import { readStreamId, StreamPage, StreamsPage, useStreams } from "../streams";
 import { t } from "../text";
 import { Frame, type Place } from "./Frame";
@@ -43,6 +44,13 @@ function SignedIn({ session }: { session: ReturnType<typeof useSession> }) {
     [streams],
   );
   const { areSoundsUsed } = useZoneSounds(mutedStreams);
+  const [showsShortcuts, setShowsShortcuts] = useState(false);
+  useShortcuts(({ key }) => {
+    if (key === "m") toggleMute();
+    else if (key === "?") setShowsShortcuts(true);
+    else return false;
+    return true;
+  });
 
   const streamId = readStreamId(path);
   const stream = streams?.find((other) => other.id === streamId);
@@ -60,7 +68,22 @@ function SignedIn({ session }: { session: ReturnType<typeof useSession> }) {
     <Frame
       places={PLACES}
       current={place}
-      tools={{ labeled: <MuteButton look="labeled" />, icon: <MuteButton look="icon" /> }}
+      tools={{
+        labeled: (
+          <>
+            <Button
+              variant="ghost"
+              size="sm"
+              icon="keyboard"
+              onClick={() => setShowsShortcuts(true)}
+            >
+              {t("shortcuts.title")}
+            </Button>
+            <MuteButton look="labeled" />
+          </>
+        ),
+        icon: <MuteButton look="icon" />,
+      }}
     >
       {isConnectionLost ? <Notice tone="warning">{t("app.connectionLost")}</Notice> : null}
       {health.state === "failed" && !isConnectionLost ? (
@@ -82,6 +105,7 @@ function SignedIn({ session }: { session: ReturnType<typeof useSession> }) {
       ) : (
         <StreamPage id={streamId} list={list} />
       )}
+      {showsShortcuts ? <ShortcutsDialog onClose={() => setShowsShortcuts(false)} /> : null}
     </Frame>
   );
 }

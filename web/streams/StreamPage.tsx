@@ -4,7 +4,8 @@ import type { Stream } from "../../shared/streams";
 import { describeError, type RequestError, send } from "../api";
 import { RecentEvents } from "../events";
 import { navigate } from "../navigation";
-import { Button, Dialog, EmptyState, Notice, PageHead } from "../self";
+import { Button, ButtonLink, Dialog, EmptyState, Notice, PageHead } from "../self";
+import { useShortcuts } from "../shortcuts";
 import { t } from "../text";
 import { useZoneEditor, ZoneLayer, ZonePanel, ZoneTools } from "../zones";
 import { Player } from "./Player";
@@ -23,7 +24,15 @@ export function StreamPage({ id, list: { loaded, reload } }: { id: number; list:
     );
   }
   const stream = loaded.streams.find((other) => other.id === id);
-  if (stream === undefined) return <EmptyState icon="cctv" title={t("streams.gone")} />;
+  if (stream === undefined) {
+    return (
+      <EmptyState
+        icon="cctv"
+        title={t("streams.gone")}
+        action={<ButtonLink href="/">{t("streams.title")}</ButtonLink>}
+      />
+    );
+  }
   return <LoadedStream key={stream.id} stream={stream} reload={reload} />;
 }
 
@@ -31,6 +40,14 @@ function LoadedStream({ stream, reload }: { stream: Stream; reload: () => Promis
   const zones = useZoneEditor(stream.id);
   const [dialog, setDialog] = useState<"edit" | "delete">();
   const closeDialog = () => setDialog(undefined);
+  useShortcuts(({ key }) => {
+    if (key === "e" && zones.isEditing) zones.stopEditing();
+    else if (key === "e") zones.edit();
+    else if (key === "p" && !zones.isEditing) zones.edit("polygon");
+    else if (key === "r" && !zones.isEditing) zones.edit("rectangle");
+    else return false;
+    return true;
+  });
   return (
     <>
       <PageHead

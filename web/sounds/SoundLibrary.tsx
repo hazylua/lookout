@@ -39,7 +39,7 @@ export function SoundLibrary() {
         </Notice>
       ) : null}
       {loaded.state === "loaded" && sounds.length === 0 ? (
-        <EmptyState icon="bell" title={t("sounds.empty")} action={importing.button({})} />
+        <EmptyState icon="volume-2" title={t("sounds.empty")} action={importing.button({})} />
       ) : null}
       <ul className="sound-list">
         {sounds.map((sound) => (
