@@ -476,6 +476,51 @@ export function Slider({ value, min, max, step, shown, held, onValue, ...input }
   );
 }
 
+export function Switch({
+  isOn,
+  onChange,
+  ...rest
+}: { isOn: boolean; onChange: (isOn: boolean) => void } & Omit<
+  ButtonHTMLAttributes<HTMLButtonElement>,
+  "onChange"
+>) {
+  return (
+    <button
+      {...part("switch", "container")}
+      type="button"
+      role="switch"
+      data-on={isOn ? "on" : "off"}
+      aria-checked={isOn}
+      onClick={() => onChange(!isOn)}
+      {...rest}
+    >
+      <span {...part("switch", "knob")} />
+    </button>
+  );
+}
+
+export function RemovableChip({
+  removeLabel,
+  onRemove,
+  children,
+}: {
+  removeLabel: string;
+  onRemove: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <button
+      {...part("filter-chip", "container")}
+      type="button"
+      aria-label={removeLabel}
+      onClick={onRemove}
+    >
+      <span {...part("filter-chip", "value")}>{children}</span>
+      <Icon scope="filter-chip" name="remove" glyph="x" />
+    </button>
+  );
+}
+
 export type DialogProps = {
   title: ReactNode;
   children: ReactNode;

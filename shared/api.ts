@@ -9,7 +9,11 @@ export type ApiErrorCode =
   | "nameLength"
   | "address"
   | "addressMasked"
-  | "refused";
+  | "refused"
+  | "zoneMissing"
+  | "zoneShape"
+  | "zoneCount"
+  | "zoneSettings";
 
 export type ApiError = { code: ApiErrorCode; detail?: string; retryAt?: number };
 export type ApiFailure = { error: ApiError };

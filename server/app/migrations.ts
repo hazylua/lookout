@@ -31,4 +31,30 @@ export const MIGRATIONS: readonly Migration[] = [
       ) STRICT;
     `,
   },
+  {
+    id: "0002_zones",
+    sql: `
+      CREATE TABLE zones (
+        id INTEGER PRIMARY KEY AUTOINCREMENT CHECK (id BETWEEN 1 AND 65535),
+        stream_id INTEGER NOT NULL REFERENCES streams (id) ON DELETE CASCADE,
+        label TEXT NOT NULL,
+        points TEXT NOT NULL,
+        color TEXT NOT NULL,
+        sensitivity INTEGER NOT NULL,
+        cooldown INTEGER NOT NULL,
+        enabled INTEGER NOT NULL
+      ) STRICT;
+      CREATE INDEX zones_of_stream ON zones (stream_id);
+      CREATE TABLE tags (
+        id INTEGER PRIMARY KEY,
+        name TEXT NOT NULL UNIQUE COLLATE NOCASE
+      ) STRICT;
+      CREATE TABLE zone_tags (
+        zone_id INTEGER NOT NULL REFERENCES zones (id) ON DELETE CASCADE,
+        tag_id INTEGER NOT NULL REFERENCES tags (id) ON DELETE CASCADE,
+        position INTEGER NOT NULL,
+        PRIMARY KEY (zone_id, tag_id)
+      ) STRICT, WITHOUT ROWID;
+    `,
+  },
 ];

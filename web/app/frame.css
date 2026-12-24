@@ -91,3 +91,12 @@ body {
   flex-direction: column;
   gap: calc(var(--size-space) * 4);
 }
+.field-inline[data-scope="field"] > [data-part="head"] {
+  flex: 1 1 0;
+  inline-size: auto;
+}
+.field-inline[data-scope="field"] {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}

@@ -2,7 +2,7 @@
 
 Watches your cameras for movement in the zones you draw over the picture, and plays a sound when something is there. It runs on a computer at home and opens in any browser on the same network, phones included.
 
-It's in development. So far you can add cameras, watch them live and see when one stops answering. Zones come next, then motion detection, and sounds with an event log. The architecture is in [docs/PLAN.md](docs/PLAN.md).
+It's in development. So far you can add cameras, watch them live and draw zones over the picture. Nothing happens in a zone yet: motion detection comes next, then sounds with an event log. The architecture is in [docs/PLAN.md](docs/PLAN.md).
 
 ## Run it
 
@@ -50,6 +50,20 @@ A browser that can't play the video gets still pictures instead, 10 a second.
 
 Addresses are kept in `data/lookout.sqlite` with their passwords. The app and the log show them as `rtsp://•••:•••@192.168.1.20:554/stream1`. While ffmpeg runs, other programs on this computer can see the full address in its command line.
 
+## Draw zones
+
+Open a stream and choose "Draw zone". With "Polygon", select points around the area, then the first one again. With "Rectangle", drag across it.
+
+In a drawn zone, drag a point to move it, a dot between two points to add one, or the zone itself to move it whole. Press a point twice to remove it. Everything is saved as you change it, and other open pages follow.
+
+| Key       | While editing zones                                                              |
+| --------- | -------------------------------------------------------------------------------- |
+| Enter     | Finish the drawing                                                               |
+| Backspace | Remove the drawing's last point                                                  |
+| Esc       | Cancel the drawing, or clear the selection                                       |
+| Delete    | Delete the focused point, or else the selected zone                              |
+| Arrows    | Move the focused point, or else the selected zone, a little; with Shift, further |
+
 ## Install ffmpeg
 
 lookout uses `ffmpeg` and `ffprobe`, which come together.
@@ -80,11 +94,11 @@ The terminal shows the addresses, then the log, one JSON object per line. The lo
 
 ## Code
 
-| Folder   | Holds                                                                                                       |
-| -------- | ----------------------------------------------------------------------------------------------------------- |
-| `server` | The Bun server: startup, the database, the password, and the ffmpeg processes that read and convert streams |
-| `web`    | The React app: its frame, pages, the player, SELF's components and the interface's text                     |
-| `shared` | What both sides use: the zone colors and the types they exchange                                            |
+| Folder   | Holds                                                                                                              |
+| -------- | ------------------------------------------------------------------------------------------------------------------ |
+| `server` | The Bun server: startup, the database, the password, zones, and the ffmpeg processes that read and convert streams |
+| `web`    | The React app: its frame, pages, the player, the zone editor, SELF's components and the interface's text           |
+| `shared` | What both sides use: zone colors and limits, and the types they exchange                                           |
 
 `bun run verify` runs every check: types, lint, bucket boundaries, format and tests.
 

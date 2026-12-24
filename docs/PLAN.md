@@ -1,6 +1,6 @@
 # Architecture plan
 
-How lookout is put together. M0 and M1 are built; the rest is what M2 to M5 build.
+How lookout is put together. M0 to M2 are built; the rest is what M3 to M5 build.
 
 ## Folders
 
