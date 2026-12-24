@@ -9,10 +9,14 @@ import type {
   SelectHTMLAttributes,
 } from "react";
 
+import { composeWordmark } from "../../vendor/self-web/wordmark";
 import { t } from "../text";
 import { GLYPHS, type Glyph } from "./icons";
 
 export type { Glyph } from "./icons";
+
+const ADDRESS = "hazylua://lookout";
+const WORDMARK = composeWordmark(ADDRESS);
 
 export function part(scope: string, name: string) {
   return { "data-scope": scope, "data-part": name } as const;
@@ -667,22 +671,18 @@ export function Wordmark({
       aria-label={label}
       translate="no"
     >
-      <span {...part("wordmark", "hazy")} dir="ltr">
-        hazy
-      </span>
-      <span {...part("wordmark", "lua")} dir="ltr">
-        lua
-      </span>
-      <span {...part("wordmark", "scheme")} dir="ltr">
-        ://
-      </span>
+      <svg {...part("wordmark", "mark")} viewBox={WORDMARK.viewBox} aria-hidden="true">
+        {WORDMARK.shapes.map((shape) => (
+          <path
+            key={shape.part}
+            {...part("wordmark", shape.part)}
+            fill="currentColor"
+            d={shape.d}
+          />
+        ))}
+      </svg>
       <span {...part("wordmark", "name")} dir="ltr">
-        lookout
-      </span>
-      <span {...part("wordmark", "caret")} aria-hidden="true">
-        <span {...part("wordmark", "caret-mark")} dir="ltr">
-          _
-        </span>
+        {ADDRESS}
       </span>
     </a>
   );

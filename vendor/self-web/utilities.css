@@ -1,4 +1,4 @@
-/* SELF 32.0.0: spacing and layout classes
+/* SELF 33.0.0: spacing and layout classes
    Written by tools/generate.mjs from SELF's definition. Do not edit: change the definition and write it again. */
 /* Spacing comes only in the multiples of size-space the space rule in tokens.json lists between components
    (2, 4, 6, 10): .gap-4 is 4 × size-space. The multiples only a component uses inside itself

@@ -1,4 +1,4 @@
-/* SELF 32.0.0: its components and patterns
+/* SELF 33.0.0: its components and patterns
    Written by tools/generate.mjs from SELF's definition. Do not edit: change the definition and write it again. */
 @keyframes self-pulse {
   from { box-shadow: 0 0 0 0 var(--fx-color); }
@@ -11806,13 +11806,9 @@
 
   /* wordmark */
   :where([data-scope="wordmark"][data-part="container"]) {
-    --wordmark-caret-mark-font-size: initial;
     --wordmark-caret-animation: none;
     --wordmark-caret-opacity: 0;
-    --wordmark-hazy-font-size: initial;
-    --wordmark-lua-font-size: initial;
-    --wordmark-name-font-size: initial;
-    --wordmark-scheme-font-size: initial;
+    --wordmark-mark-block-size: auto;
     display: inline-flex;
     position: relative;
     flex-direction: row;
@@ -11838,125 +11834,60 @@
     border-inline-end-color: transparent;
     text-transform: none;
   }
-  :where([data-scope="wordmark"][data-part="hazy"]) {
-    font-family: var(--font-brand);
-    font-weight: 500;
-    color: var(--color-brand-haze);
-    line-height: 1;
-    white-space: nowrap;
+  :where([data-scope="wordmark"][data-part="mark"]) {
+    display: block;
+    flex: none;
     overflow: visible;
-    text-overflow: clip;
-    letter-spacing: -0.03em;
-    font-variant-ligatures: normal;
-    direction: ltr;
-    unicode-bidi: isolate;
-    font-size: var(--wordmark-hazy-font-size);
+    inline-size: auto;
+    block-size: var(--wordmark-mark-block-size);
+  }
+  :where([data-scope="wordmark"][data-part="hazy"]) {
+    color: var(--color-brand-haze);
   }
   :where([data-scope="wordmark"][data-part="lua"]) {
-    font-family: var(--font-brand);
-    font-weight: 500;
     color: var(--color-text);
-    line-height: 1;
-    white-space: nowrap;
-    overflow: visible;
-    text-overflow: clip;
-    letter-spacing: -0.03em;
-    font-variant-ligatures: normal;
-    direction: ltr;
-    unicode-bidi: isolate;
-    font-size: var(--wordmark-lua-font-size);
   }
   :where([data-scope="wordmark"][data-part="scheme"]) {
-    font-family: var(--font-brand);
-    font-weight: 500;
-    color: var(--color-brand-haze);
-    line-height: 1;
-    white-space: nowrap;
-    overflow: visible;
-    text-overflow: clip;
-    letter-spacing: -0.02em;
-    font-variant-ligatures: normal;
-    direction: ltr;
-    unicode-bidi: isolate;
-    font-size: var(--wordmark-scheme-font-size);
+    color: var(--color-brand);
   }
-  :where([data-scope="wordmark"][data-part="name"]) {
-    font-family: var(--font-brand);
-    font-weight: 500;
-    color: var(--color-brand-name);
-    line-height: 1;
-    white-space: nowrap;
-    overflow: visible;
-    text-overflow: clip;
-    letter-spacing: -0.03em;
-    font-variant-ligatures: normal;
-    direction: ltr;
-    unicode-bidi: isolate;
-    font-size: var(--wordmark-name-font-size);
+  :where([data-scope="wordmark"][data-part="scheme-end"]) {
+    color: var(--color-brand-scheme-end);
+  }
+  :where([data-scope="wordmark"][data-part="name-start"]) {
+    color: var(--color-brand-haze);
+  }
+  :where([data-scope="wordmark"][data-part="name-end"]) {
+    color: var(--color-text);
   }
   :where([data-scope="wordmark"][data-part="caret"]) {
-    display: flex;
-    position: relative;
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-start;
-    flex: none;
-    inline-size: fit-content;
-    block-size: auto;
-    border-radius: 0;
-    background-color: transparent;
-    color: inherit;
-    border-block-start-width: 0;
-    border-block-start-style: none;
-    border-block-start-color: transparent;
-    border-block-end-width: 0;
-    border-block-end-style: none;
-    border-block-end-color: transparent;
-    border-inline-start-width: 0;
-    border-inline-start-style: none;
-    border-inline-start-color: transparent;
-    border-inline-end-width: 0;
-    border-inline-end-style: none;
-    border-inline-end-color: transparent;
+    color: var(--color-brand);
     opacity: var(--wordmark-caret-opacity);
-    transition-property: background-color, border-color, color, outline-color, box-shadow, opacity;
+    transition-property: color, opacity;
     transition-duration: var(--duration-fast);
     animation: var(--wordmark-caret-animation);
   }
-  :where([data-scope="wordmark"][data-part="caret-mark"]) {
-    font-family: var(--font-brand);
-    font-weight: 500;
-    color: var(--color-brand);
+  :where([data-scope="wordmark"][data-part="name"]) {
+    color: inherit;
     line-height: 1;
     white-space: nowrap;
-    overflow: visible;
+    overflow: hidden;
     text-overflow: clip;
-    letter-spacing: 0em;
     font-variant-ligatures: normal;
     direction: ltr;
     unicode-bidi: isolate;
-    font-size: var(--wordmark-caret-mark-font-size);
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    clip-path: inset(50%);
   }
   :where([data-scope="wordmark"][data-part="container"]:is([data-size="title"], :not([data-size]))) {
-    --wordmark-hazy-font-size: var(--size-type-title);
-    --wordmark-lua-font-size: var(--size-type-title);
-    --wordmark-scheme-font-size: var(--size-type-title);
-    --wordmark-name-font-size: var(--size-type-title);
-    --wordmark-caret-mark-font-size: var(--size-type-title);
+    --wordmark-mark-block-size: var(--size-type-title);
   }
   :where([data-scope="wordmark"][data-part="container"][data-size="display"]) {
-    --wordmark-hazy-font-size: var(--size-type-display);
-    --wordmark-lua-font-size: var(--size-type-display);
-    --wordmark-scheme-font-size: var(--size-type-display);
-    --wordmark-name-font-size: var(--size-type-display);
-    --wordmark-caret-mark-font-size: var(--size-type-display);
+    --wordmark-mark-block-size: var(--size-type-display);
   }
   :where([data-scope="wordmark"][data-part="container"][data-size="meta"]) {
-    --wordmark-hazy-font-size: var(--size-type-meta);
-    --wordmark-lua-font-size: var(--size-type-meta);
-    --wordmark-scheme-font-size: var(--size-type-meta);
-    --wordmark-name-font-size: var(--size-type-meta);
-    --wordmark-caret-mark-font-size: var(--size-type-meta);
+    --wordmark-mark-block-size: var(--size-type-meta);
   }
   :where([data-scope="wordmark"][data-part="container"]:is(:hover, [data-hover])) {
     --wordmark-caret-opacity: 1;
