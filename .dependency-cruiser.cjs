@@ -1,7 +1,8 @@
-const DOMAIN_FILES = "^src/[^/]+/(types|rules)(\\.ts$|/)";
-const SERVER_ONLY = "^src/[^/]+/(store|flows|detect)(\\.ts$|/)|^src/shared/database\\.ts$";
-const CLIENT_CODE = "\\.tsx$|^src/[^/]+/ui\\.ts$|^src/app/client/";
-const FRAMEWORK_PACKAGES = "node_modules/(react|react-dom)/|^bun(:|$)";
+const SERVER = "^server/";
+const WEB = "^web/";
+const DOMAIN_FILES = "^(server|web)/[^/]+/rules(\\.ts$|/)|^shared/";
+const EFFECTS =
+  "node_modules/(react|react-dom)/|^bun(:|$)|^server/[^/]+/(store|flows|detect)(\\.ts$|/)";
 
 /** @type {import('dependency-cruiser').IConfiguration} */
 module.exports = {
@@ -18,41 +19,54 @@ module.exports = {
       name: "import-buckets-through-index",
       severity: "error",
       comment:
-        "Buckets import each other only through index.ts, or ui.ts from browser code. shared/ is a set of standalone modules, imported directly.",
-      from: { path: "^src/([^/]+)/" },
+        "Buckets import each other only through their index. server/shared/ is a set of standalone modules, imported directly.",
+      from: { path: "^(server|web)/([^/]+)/" },
       to: {
-        path: "^src/[^/]+/",
-        pathNot: ["^src/$1/", "^src/[^/]+/(index|ui)\\.ts$", "^src/app/", "^src/shared/"],
+        path: "^$1/[^/]+/",
+        pathNot: ["^$1/$2/", "^$1/[^/]+/index\\.tsx?$", "^$1/app/", "^server/shared/"],
       },
     },
     {
       name: "only-app-imports-app",
       severity: "error",
       comment: "app/ knows every bucket, so no bucket may import it.",
-      from: { path: "^src/", pathNot: "^src/app/" },
-      to: { path: "^src/app/" },
+      from: { path: "^(server|web|shared)/", pathNot: "^(server|web)/app/" },
+      to: { path: "^(server|web)/app/" },
     },
     {
-      name: "shared-has-no-domain-knowledge",
+      name: "server-shared-has-no-domain-knowledge",
       severity: "error",
-      comment: "shared/ never imports a domain bucket.",
-      from: { path: "^src/shared/" },
-      to: { path: "^src/", pathNot: "^src/shared/" },
+      comment: "server/shared/ never imports a bucket.",
+      from: { path: "^server/shared/" },
+      to: { path: SERVER, pathNot: "^server/shared/" },
+    },
+    {
+      name: "shared-stands-alone",
+      severity: "error",
+      comment: "Both sides load shared/, so it imports neither.",
+      from: { path: "^shared/", pathNot: "\\.test\\.ts$" },
+      to: { path: [SERVER, WEB] },
+    },
+    {
+      name: "web-never-reaches-the-server",
+      severity: "error",
+      comment: "The browser gets data over HTTP and WebSocket, and types from shared/.",
+      from: { path: WEB, pathNot: "\\.test\\.tsx?$" },
+      to: { path: [SERVER, "^bun(:|$)"] },
+    },
+    {
+      name: "server-only-serves-the-page",
+      severity: "error",
+      comment: "The server's one link to the web app is the page it bundles.",
+      from: { path: SERVER },
+      to: { path: WEB, pathNot: "^web/app/index\\.html$" },
     },
     {
       name: "domain-is-pure",
       severity: "error",
-      comment: "types and rules never import a framework, the database or server-only code.",
+      comment: "rules and shared/ never import a framework, the database or code with effects.",
       from: { path: DOMAIN_FILES, pathNot: "\\.test\\.ts$" },
-      to: { path: [FRAMEWORK_PACKAGES, SERVER_ONLY] },
-    },
-    {
-      name: "browser-code-never-reaches-server-code",
-      severity: "error",
-      comment:
-        "Nothing a component imports, directly or through other modules, may be server code. Import other buckets through ui.ts, never index.ts.",
-      from: { path: CLIENT_CODE, pathNot: "\\.test\\.tsx?$" },
-      to: { path: [SERVER_ONLY, "^bun(:|$)"], reachable: true },
+      to: { path: EFFECTS },
     },
     {
       name: "not-to-unresolvable",
@@ -65,7 +79,7 @@ module.exports = {
       name: "not-to-dev-dep",
       severity: "error",
       comment: "Runtime code must not depend on devDependencies.",
-      from: { path: "^src/", pathNot: "\\.test\\.tsx?$" },
+      from: { path: "^(server|web|shared)/", pathNot: "\\.test\\.tsx?$" },
       to: { dependencyTypes: ["npm-dev"], dependencyTypesNot: ["type-only"] },
     },
   ],

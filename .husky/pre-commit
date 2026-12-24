@@ -1,2 +1,2 @@
 bunx lint-staged
-bunx depcruise src
+bunx depcruise server web shared
