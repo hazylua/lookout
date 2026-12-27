@@ -4,24 +4,24 @@ import { ZONE_COLOR_NAMES, ZONE_COLORS } from "../../shared/palette";
 import type { MeasuredZone } from "../../shared/live";
 import { type Zone, ZONE_LIMITS, type ZoneFields } from "../../shared/zones";
 import { describeError } from "../api";
-import { Button, EmptyState, Field, Notice, Panel, Slider, Switch, TextInput } from "../self";
+import { Button, EmptyState, Field, Notice, Section, Slider, Switch, TextInput } from "../self";
 import { useMeasurements } from "../live";
 import { SoundField } from "../sounds";
 import { t } from "../text";
 import { TagInput } from "./TagInput";
 import type { ZoneEditor } from "./use-zone-editor";
 
-export function ZonePanel({ stream, editor }: { stream: number; editor: ZoneEditor }) {
+export function ZoneSections({ stream, editor }: { stream: number; editor: ZoneEditor }) {
   const id = useId();
   const [isMeasuring, setMeasuring] = useState(false);
   const measured = useMeasurements(stream, isMeasuring);
   const { zones, isEditing, edit, selected, error, removed, undoRemove } = editor;
   return (
-    <div className="zone-panels">
+    <>
       {selected === undefined ? null : (
         <ZoneSettings key={selected.id} zone={selected} editor={editor} />
       )}
-      <Panel
+      <Section
         title={t("zones.title")}
         titleId="zones"
         body="flush"
@@ -71,8 +71,8 @@ export function ZonePanel({ stream, editor }: { stream: number; editor: ZoneEdit
             </li>
           )}
         </ul>
-      </Panel>
-    </div>
+      </Section>
+    </>
   );
 }
 
@@ -134,7 +134,7 @@ function ZoneSettings({ zone, editor }: { zone: Zone; editor: ZoneEditor }) {
     ? undefined
     : t("zones.cooldownError", { most: ZONE_LIMITS.cooldown });
   return (
-    <Panel
+    <Section
       title={t("zones.settings")}
       titleId={`${id}title`}
       actions={
@@ -234,6 +234,6 @@ function ZoneSettings({ zone, editor }: { zone: Zone; editor: ZoneEditor }) {
         </fieldset>
         <SoundField soundId={zone.soundId} onChange={(soundId) => change({ soundId })} />
       </div>
-    </Panel>
+    </Section>
   );
 }

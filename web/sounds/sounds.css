@@ -7,7 +7,10 @@
   flex: 1;
 }
 
-[data-body="flush"] [data-scope="notice"][data-part="container"] {
+[data-scope="section"][data-body="flush"]
+  > [data-part="body"]
+  > [data-part="content"]
+  > [data-scope="notice"] {
   margin-block-end: calc(var(--size-space) * 3);
   margin-inline: calc(var(--size-space) * 4);
   inline-size: auto;

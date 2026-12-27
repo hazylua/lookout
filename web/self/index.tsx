@@ -1,4 +1,4 @@
-import { createElement, useEffect, useId, useRef } from "react";
+import { createContext, createElement, useContext, useEffect, useId, useRef } from "react";
 import type {
   AnchorHTMLAttributes,
   ButtonHTMLAttributes,
@@ -9,10 +9,14 @@ import type {
   SelectHTMLAttributes,
 } from "react";
 
+import { composeWordmark } from "../../vendor/self-web/wordmark";
 import { t } from "../text";
 import { GLYPHS, type Glyph } from "./icons";
 
 export type { Glyph } from "./icons";
+
+const ADDRESS = "hazylua://lookout";
+const WORDMARK = composeWordmark(ADDRESS);
 
 export function part(scope: string, name: string) {
   return { "data-scope": scope, "data-part": name } as const;
@@ -98,57 +102,54 @@ export function ButtonLink({
   );
 }
 
-export type PanelProps = {
+export type SectionProps = {
   title: ReactNode;
   titleId: string;
-  description?: ReactNode | undefined;
-  level?: 1 | 2 | 3 | undefined;
+  level?: 2 | 3 | undefined;
   actions?: ReactNode | undefined;
   body?: "padded" | "flush" | undefined;
-  stripe?: "none" | "brand" | undefined;
-  tone?: Tone | undefined;
-  headHidden?: boolean | undefined;
   children: ReactNode;
 } & Omit<HTMLAttributes<HTMLElement>, "title">;
 
-export function Panel({
+export function Section({
   title,
   titleId,
-  description,
   level = 2,
   actions,
   body,
-  stripe,
-  tone,
-  headHidden,
   children,
   ...rest
-}: PanelProps) {
-  const Heading = level === 1 ? "h1" : level === 2 ? "h2" : "h3";
+}: SectionProps) {
+  const Heading = level === 2 ? "h2" : "h3";
   return (
-    <section
-      {...part("panel", "container")}
-      data-body={body}
-      data-stripe={stripe}
-      data-tone={tone}
-      aria-labelledby={titleId}
-      {...rest}
-    >
-      <div {...part("panel", "head")} className={headHidden ? "visually-hidden" : undefined}>
-        <div {...part("panel", "heading")}>
-          <Heading {...part("panel", "title")} id={titleId}>
+    <section {...part("section", "container")} data-body={body} aria-labelledby={titleId} {...rest}>
+      <div {...part("section", "head")}>
+        <div {...part("section", "heading")}>
+          <Heading {...part("section", "title")} id={titleId}>
             {title}
           </Heading>
-          {description === undefined ? null : (
-            <p {...part("panel", "description")}>{description}</p>
-          )}
         </div>
-        {actions === undefined ? null : <div {...part("panel", "actions")}>{actions}</div>}
+        {actions === undefined ? null : <div {...part("section", "actions")}>{actions}</div>}
       </div>
-      <div {...part("panel", "body")}>
-        <div {...part("panel", "content")}>{children}</div>
+      <div {...part("section", "body")}>
+        <div {...part("section", "content")}>{children}</div>
       </div>
     </section>
+  );
+}
+
+export function SectionPair({
+  main,
+  side,
+  ...rest
+}: { main: ReactNode; side: ReactNode } & HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div {...part("section-pair", "container")} data-share="wide" {...rest}>
+      <div {...part("section-pair", "row")}>
+        <div {...part("section-pair", "main")}>{main}</div>
+        <div {...part("section-pair", "side")}>{side}</div>
+      </div>
+    </div>
   );
 }
 
@@ -335,28 +336,40 @@ export function Field({
   );
 }
 
-export function PageHead({
+export const PageNotices = createContext<ReactNode>(null);
+
+export function Page({
   title,
   back,
   actions,
+  lead,
+  children,
 }: {
   title: ReactNode;
   back?: { href: string; label: string } | undefined;
   actions?: ReactNode;
+  lead?: ReactNode;
+  children?: ReactNode;
 }) {
+  const notices = useContext(PageNotices);
   return (
-    <div {...part("workbench-frame", "page-head")}>
-      <div {...part("workbench-frame", "heading")}>
-        {back === undefined ? null : (
-          <a className="page-back" href={back.href}>
-            {back.label}
-          </a>
-        )}
-        <h1 {...part("workbench-frame", "title")}>{title}</h1>
+    <div {...part("page", "container")}>
+      <div {...part("page", "head")}>
+        <div {...part("page", "heading")}>
+          {back === undefined ? null : (
+            <a className="page-back" href={back.href}>
+              {back.label}
+            </a>
+          )}
+          <h1 {...part("page", "title")}>{title}</h1>
+        </div>
+        {actions === undefined ? null : <div {...part("page", "actions")}>{actions}</div>}
       </div>
-      {actions === undefined ? null : (
-        <div {...part("workbench-frame", "page-actions")}>{actions}</div>
-      )}
+      <div {...part("page", "lead")}>
+        {notices}
+        {lead}
+      </div>
+      <div {...part("page", "sheet")}>{children}</div>
     </div>
   );
 }
@@ -667,22 +680,18 @@ export function Wordmark({
       aria-label={label}
       translate="no"
     >
-      <span {...part("wordmark", "hazy")} dir="ltr">
-        hazy
-      </span>
-      <span {...part("wordmark", "lua")} dir="ltr">
-        lua
-      </span>
-      <span {...part("wordmark", "scheme")} dir="ltr">
-        ://
-      </span>
+      <svg {...part("wordmark", "mark")} viewBox={WORDMARK.viewBox} aria-hidden="true">
+        {WORDMARK.shapes.map((shape) => (
+          <path
+            key={shape.part}
+            {...part("wordmark", shape.part)}
+            fill="currentColor"
+            d={shape.d}
+          />
+        ))}
+      </svg>
       <span {...part("wordmark", "name")} dir="ltr">
-        lookout
-      </span>
-      <span {...part("wordmark", "caret")} aria-hidden="true">
-        <span {...part("wordmark", "caret-mark")} dir="ltr">
-          _
-        </span>
+        {ADDRESS}
       </span>
     </a>
   );

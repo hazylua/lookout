@@ -1,28 +1,6 @@
-.stream-view {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--size-space-block);
-  align-items: start;
-}
-.stream-main,
-.zone-panels {
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--size-space) * 3);
-  min-inline-size: 0;
-}
-@media (width >= 1280px) {
-  .stream-view {
-    grid-template-columns: minmax(0, 1fr) 20rem;
-  }
-}
-
 @media (width < 1024px) and (orientation: portrait) {
-  .stream-main {
+  .stream-view [data-scope="section-pair"][data-part="main"] {
     display: contents;
-  }
-  .stream-view {
-    gap: calc(var(--size-space) * 3);
   }
   .recent-events {
     order: 1;

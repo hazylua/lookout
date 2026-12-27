@@ -1,6 +1,6 @@
-import { StoragePanel } from "../events";
+import { StorageSection } from "../events";
 import { SignOutButton } from "../session";
-import { ButtonLink, PageHead, Panel } from "../self";
+import { ButtonLink, Page, Section } from "../self";
 import { SoundLibrary } from "../sounds";
 import { t } from "../text";
 
@@ -12,18 +12,17 @@ export function SettingsPage({
   onSignedOut: () => Promise<void>;
 }) {
   return (
-    <>
-      <PageHead title={t("settings.title")} />
+    <Page title={t("settings.title")}>
       <SoundLibrary />
-      <StoragePanel />
+      <StorageSection />
       {canSignOut ? (
-        <Panel title={t("settings.session")} titleId="session">
+        <Section title={t("settings.session")} titleId="session">
           <SignOutButton onSignedOut={onSignedOut} />
-        </Panel>
+        </Section>
       ) : null}
-      <Panel title={t("settings.design")} titleId="design">
+      <Section title={t("settings.design")} titleId="design">
         <ButtonLink href="/styles">{t("styles.title")}</ButtonLink>
-      </Panel>
-    </>
+      </Section>
+    </Page>
   );
 }
