@@ -343,17 +343,19 @@ export function Page({
   back,
   actions,
   lead,
+  width,
   children,
 }: {
   title: ReactNode;
   back?: { href: string; label: string } | undefined;
   actions?: ReactNode;
   lead?: ReactNode;
+  width?: "column" | "full" | undefined;
   children?: ReactNode;
 }) {
   const notices = useContext(PageNotices);
   return (
-    <div {...part("page", "container")}>
+    <div {...part("page", "container")} data-width={width}>
       <div {...part("page", "head")}>
         <div {...part("page", "heading")}>
           {back === undefined ? null : (

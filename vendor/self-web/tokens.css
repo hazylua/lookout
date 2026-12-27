@@ -1,255 +1,10 @@
-/* SELF 34.0.1: its tokens as custom properties
+/* SELF 36.0.0: its tokens as custom properties
    Written by tools/generate.mjs from SELF's definition. Do not edit: change the definition and write it again. */
 /* Set a context on any element, and everything inside follows it:
    data-mode="light" | "dark" | "system" (default light)
    data-density="compact" | "roomy" (default compact) */
 
-@property --color-palette-neutral-3 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-neutral-8 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-neutral-12 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-neutral-13 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-neutral-20 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-neutral-88 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-neutral-93 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-neutral-95 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-neutral-100 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-danger-38 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-danger-72 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-warning-40 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-warning-84 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-success-40 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-success-82 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-neutral-variant-40 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-neutral-variant-43 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-neutral-variant-49 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-neutral-variant-56 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-neutral-variant-67 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-neutral-variant-70 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-accent-3 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-accent-8 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-accent-12 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-accent-20 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-accent-84 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-accent-93 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-accent-100 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-series-1-55 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-series-1-67 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-series-2-55 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-series-2-70 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-series-3-52 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-series-3-59 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-series-4-55 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-series-4-67 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-series-5-50 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-series-5-62 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-series-6-57 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-series-6-66 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-brand-40 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-brand-53 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-brand-55 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-brand-72 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-brand-93 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-moon-90 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-night-30 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
 @property --color-scrim {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-brand-night {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-brand-moon {
   syntax: "<color>";
   inherits: true;
   initial-value: transparent;
@@ -459,6 +214,256 @@
   inherits: true;
   initial-value: 0s;
 }
+@property --color-palette-bg-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-surface-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-surface-2-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-border-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-border-strong-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-text-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-text-muted-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-accent-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-accent-hover-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-accent-fill-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-accent-fill-hover-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-accent-contrast-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-success-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-warning-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-danger-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-brand-haze-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-brand-scheme-end-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-brand-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-brand-tint-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-series-1-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-series-2-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-series-3-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-series-4-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-series-5-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-series-6-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-bg-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-surface-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-surface-2-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-border-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-border-strong-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-text-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-text-muted-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-accent-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-accent-hover-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-accent-fill-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-accent-fill-hover-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-accent-contrast-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-success-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-warning-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-danger-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-brand-haze-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-brand-scheme-end-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-brand-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-brand-tint-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-series-1-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-series-2-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-series-3-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-series-4-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-series-5-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-series-6-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
 @property --color-bg {
   syntax: "<color>";
   inherits: true;
@@ -628,56 +633,7 @@
 @layer self.tokens {
   :root {
     color-scheme: light;
-    --color-palette-neutral-3: #0c0b08;
-    --color-palette-neutral-8: #191714;
-    --color-palette-neutral-12: #211f1b;
-    --color-palette-neutral-13: #23211d;
-    --color-palette-neutral-20: #32302c;
-    --color-palette-neutral-88: #e1dcd5;
-    --color-palette-neutral-93: #f0eae3;
-    --color-palette-neutral-95: #f5f0e9;
-    --color-palette-neutral-100: #ffffff;
-    --color-palette-danger-38: #ad1f38;
-    --color-palette-danger-72: #ff9197;
-    --color-palette-warning-40: #805600;
-    --color-palette-warning-84: #ffc876;
-    --color-palette-success-40: #2c6a3d;
-    --color-palette-success-82: #99dba4;
-    --color-palette-neutral-variant-40: #625e53;
-    --color-palette-neutral-variant-43: #6a655a;
-    --color-palette-neutral-variant-49: #797469;
-    --color-palette-neutral-variant-56: #8b867a;
-    --color-palette-neutral-variant-67: #a8a396;
-    --color-palette-neutral-variant-70: #b1ab9e;
-    --color-palette-accent-3: #0d0b07;
-    --color-palette-accent-8: #1a1713;
-    --color-palette-accent-12: #221f1b;
-    --color-palette-accent-20: #33302b;
-    --color-palette-accent-84: #d8d0ca;
-    --color-palette-accent-93: #f2eae3;
-    --color-palette-accent-100: #ffffff;
-    --color-palette-series-1-55: #418f96;
-    --color-palette-series-1-67: #63afb6;
-    --color-palette-series-2-55: #a47e21;
-    --color-palette-series-2-70: #cfa545;
-    --color-palette-series-3-52: #8d6dba;
-    --color-palette-series-3-59: #a07fce;
-    --color-palette-series-4-55: #64903f;
-    --color-palette-series-4-67: #83b05b;
-    --color-palette-series-5-50: #bb5383;
-    --color-palette-series-5-62: #e171a2;
-    --color-palette-series-6-57: #5e8db7;
-    --color-palette-series-6-66: #76a5d0;
-    --color-palette-brand-40: #a23f00;
-    --color-palette-brand-53: #d35911;
-    --color-palette-brand-55: #da5e17;
-    --color-palette-brand-72: #ff9563;
-    --color-palette-brand-93: #ffe6dc;
-    --color-palette-moon-90: #fedf9b;
-    --color-palette-night-30: #3b456d;
     --color-scrim: rgb(0 0 0 / 0.45);
-    --color-brand-night: var(--color-palette-night-30);
-    --color-brand-moon: var(--color-palette-moon-90);
     --font-sans: "IBM Plex Sans", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
     --font-mono: "Lilex", "IBM Plex Mono", "Cascadia Mono", "Consolas", ui-monospace, monospace;
     --font-display: "IBM Plex Serif", "Georgia", serif;
@@ -724,33 +680,83 @@
     --duration-enter: 200ms;
     --ease-enter: cubic-bezier(0.2, 0.7, 0.2, 1);
     --shadow-pop: 0px 3px 0px 0px var(--color-shadow-pop);
-    --color-bg: var(--color-palette-neutral-95);
-    --color-surface: var(--color-palette-neutral-100);
-    --color-surface-2: var(--color-palette-neutral-93);
-    --color-border: var(--color-palette-neutral-88);
-    --color-border-strong: var(--color-palette-neutral-variant-56);
-    --color-text: var(--color-palette-neutral-12);
-    --color-text-muted: var(--color-palette-neutral-variant-40);
-    --color-accent: var(--color-palette-accent-12);
-    --color-accent-hover: var(--color-palette-accent-3);
-    --color-accent-fill: var(--color-palette-accent-12);
-    --color-accent-fill-hover: var(--color-palette-accent-20);
-    --color-accent-contrast: var(--color-palette-accent-100);
-    --color-success: var(--color-palette-success-40);
-    --color-warning: var(--color-palette-warning-40);
-    --color-danger: var(--color-palette-danger-38);
-    --color-brand-haze: var(--color-palette-neutral-variant-43);
-    --color-brand-scheme-end: var(--color-palette-brand-72);
-    --color-brand: var(--color-palette-brand-53);
-    --color-brand-tint: var(--color-palette-brand-93);
-    --color-series-1: var(--color-palette-series-1-55);
-    --color-series-2: var(--color-palette-series-2-55);
-    --color-series-3: var(--color-palette-series-3-52);
-    --color-series-4: var(--color-palette-series-4-55);
-    --color-series-5: var(--color-palette-series-5-50);
-    --color-series-6: var(--color-palette-series-6-57);
+    --color-palette-bg-light: #ced8e5;
+    --color-palette-surface-light: #ffffff;
+    --color-palette-surface-2-light: #ebeef4;
+    --color-palette-border-light: #c7ccd5;
+    --color-palette-border-strong-light: #826c7a;
+    --color-palette-text-light: #2f1b2b;
+    --color-palette-text-muted-light: #5b4856;
+    --color-palette-accent-light: #2f1b2b;
+    --color-palette-accent-hover-light: #1a0817;
+    --color-palette-accent-fill-light: #341f2f;
+    --color-palette-accent-fill-hover-light: #4e3648;
+    --color-palette-accent-contrast-light: #ffffff;
+    --color-palette-success-light: #37575e;
+    --color-palette-warning-light: #78471e;
+    --color-palette-danger-light: #803d52;
+    --color-palette-brand-haze-light: #685462;
+    --color-palette-brand-scheme-end-light: #a199d5;
+    --color-palette-brand-light: #685dae;
+    --color-palette-brand-tint-light: #b3c3d4;
+    --color-palette-series-1-light: #6b649a;
+    --color-palette-series-2-light: #9e6a60;
+    --color-palette-series-3-light: #597a9e;
+    --color-palette-series-4-light: #6b5264;
+    --color-palette-series-5-light: #657199;
+    --color-palette-series-6-light: #937053;
+    --color-palette-bg-dark: #131016;
+    --color-palette-surface-dark: #1e1a21;
+    --color-palette-surface-2-dark: #2c282f;
+    --color-palette-border-dark: #37333a;
+    --color-palette-border-strong-dark: #857f88;
+    --color-palette-text-dark: #ebe3e6;
+    --color-palette-text-muted-dark: #abb1b9;
+    --color-palette-accent-dark: #dce3ed;
+    --color-palette-accent-hover-dark: #ffffff;
+    --color-palette-accent-fill-dark: #c8d3df;
+    --color-palette-accent-fill-hover-dark: #dce6f3;
+    --color-palette-accent-contrast-dark: #1a161d;
+    --color-palette-success-dark: #aac6cc;
+    --color-palette-warning-dark: #efb58a;
+    --color-palette-danger-dark: #e59cb0;
+    --color-palette-brand-haze-dark: #a2a6ad;
+    --color-palette-brand-scheme-end-dark: #726c9f;
+    --color-palette-brand-dark: #aca2ed;
+    --color-palette-brand-tint-dark: #2e3d4b;
+    --color-palette-series-1-dark: #b2aae5;
+    --color-palette-series-2-dark: #cc9387;
+    --color-palette-series-3-dark: #7293b9;
+    --color-palette-series-4-dark: #e9c8de;
+    --color-palette-series-5-dark: #9eaad5;
+    --color-palette-series-6-dark: #a47f61;
+    --color-bg: var(--color-palette-bg-light);
+    --color-surface: var(--color-palette-surface-light);
+    --color-surface-2: var(--color-palette-surface-2-light);
+    --color-border: var(--color-palette-border-light);
+    --color-border-strong: var(--color-palette-border-strong-light);
+    --color-text: var(--color-palette-text-light);
+    --color-text-muted: var(--color-palette-text-muted-light);
+    --color-accent: var(--color-palette-accent-light);
+    --color-accent-hover: var(--color-palette-accent-hover-light);
+    --color-accent-fill: var(--color-palette-accent-fill-light);
+    --color-accent-fill-hover: var(--color-palette-accent-fill-hover-light);
+    --color-accent-contrast: var(--color-palette-accent-contrast-light);
+    --color-success: var(--color-palette-success-light);
+    --color-warning: var(--color-palette-warning-light);
+    --color-danger: var(--color-palette-danger-light);
+    --color-brand-haze: var(--color-palette-brand-haze-light);
+    --color-brand-scheme-end: var(--color-palette-brand-scheme-end-light);
+    --color-brand: var(--color-palette-brand-light);
+    --color-brand-tint: var(--color-palette-brand-tint-light);
+    --color-series-1: var(--color-palette-series-1-light);
+    --color-series-2: var(--color-palette-series-2-light);
+    --color-series-3: var(--color-palette-series-3-light);
+    --color-series-4: var(--color-palette-series-4-light);
+    --color-series-5: var(--color-palette-series-5-light);
+    --color-series-6: var(--color-palette-series-6-light);
     --color-shadow-pop: rgb(0 0 0 / 0.16);
-    --opacity-room: 0.92;
+    --opacity-room: 0.95;
     --size-type-base: var(--size-type-body);
     --line-height-type-base: var(--line-height-type-body);
     --size-radius-card: 6px;
@@ -761,64 +767,64 @@
 
   [data-mode="light"] {
     color-scheme: light;
-    --color-bg: var(--color-palette-neutral-95);
-    --color-surface: var(--color-palette-neutral-100);
-    --color-surface-2: var(--color-palette-neutral-93);
-    --color-border: var(--color-palette-neutral-88);
-    --color-border-strong: var(--color-palette-neutral-variant-56);
-    --color-text: var(--color-palette-neutral-12);
-    --color-text-muted: var(--color-palette-neutral-variant-40);
-    --color-accent: var(--color-palette-accent-12);
-    --color-accent-hover: var(--color-palette-accent-3);
-    --color-accent-fill: var(--color-palette-accent-12);
-    --color-accent-fill-hover: var(--color-palette-accent-20);
-    --color-accent-contrast: var(--color-palette-accent-100);
-    --color-success: var(--color-palette-success-40);
-    --color-warning: var(--color-palette-warning-40);
-    --color-danger: var(--color-palette-danger-38);
-    --color-brand-haze: var(--color-palette-neutral-variant-43);
-    --color-brand-scheme-end: var(--color-palette-brand-72);
-    --color-brand: var(--color-palette-brand-53);
-    --color-brand-tint: var(--color-palette-brand-93);
-    --color-series-1: var(--color-palette-series-1-55);
-    --color-series-2: var(--color-palette-series-2-55);
-    --color-series-3: var(--color-palette-series-3-52);
-    --color-series-4: var(--color-palette-series-4-55);
-    --color-series-5: var(--color-palette-series-5-50);
-    --color-series-6: var(--color-palette-series-6-57);
+    --color-bg: var(--color-palette-bg-light);
+    --color-surface: var(--color-palette-surface-light);
+    --color-surface-2: var(--color-palette-surface-2-light);
+    --color-border: var(--color-palette-border-light);
+    --color-border-strong: var(--color-palette-border-strong-light);
+    --color-text: var(--color-palette-text-light);
+    --color-text-muted: var(--color-palette-text-muted-light);
+    --color-accent: var(--color-palette-accent-light);
+    --color-accent-hover: var(--color-palette-accent-hover-light);
+    --color-accent-fill: var(--color-palette-accent-fill-light);
+    --color-accent-fill-hover: var(--color-palette-accent-fill-hover-light);
+    --color-accent-contrast: var(--color-palette-accent-contrast-light);
+    --color-success: var(--color-palette-success-light);
+    --color-warning: var(--color-palette-warning-light);
+    --color-danger: var(--color-palette-danger-light);
+    --color-brand-haze: var(--color-palette-brand-haze-light);
+    --color-brand-scheme-end: var(--color-palette-brand-scheme-end-light);
+    --color-brand: var(--color-palette-brand-light);
+    --color-brand-tint: var(--color-palette-brand-tint-light);
+    --color-series-1: var(--color-palette-series-1-light);
+    --color-series-2: var(--color-palette-series-2-light);
+    --color-series-3: var(--color-palette-series-3-light);
+    --color-series-4: var(--color-palette-series-4-light);
+    --color-series-5: var(--color-palette-series-5-light);
+    --color-series-6: var(--color-palette-series-6-light);
     --color-shadow-pop: rgb(0 0 0 / 0.16);
-    --opacity-room: 0.92;
+    --opacity-room: 0.95;
     --color-room: var(--color-bg);
     --shadow-pop: 0px 3px 0px 0px var(--color-shadow-pop);
   }
 
   [data-mode="dark"] {
     color-scheme: dark;
-    --color-bg: var(--color-palette-neutral-3);
-    --color-surface: var(--color-palette-neutral-8);
-    --color-surface-2: var(--color-palette-neutral-13);
-    --color-border: var(--color-palette-neutral-20);
-    --color-border-strong: var(--color-palette-neutral-variant-49);
-    --color-text: var(--color-palette-neutral-93);
-    --color-text-muted: var(--color-palette-neutral-variant-70);
-    --color-accent: var(--color-palette-accent-93);
-    --color-accent-hover: var(--color-palette-accent-100);
-    --color-accent-fill: var(--color-palette-accent-93);
-    --color-accent-fill-hover: var(--color-palette-accent-84);
-    --color-accent-contrast: var(--color-palette-accent-8);
-    --color-success: var(--color-palette-success-82);
-    --color-warning: var(--color-palette-warning-84);
-    --color-danger: var(--color-palette-danger-72);
-    --color-brand-haze: var(--color-palette-neutral-variant-67);
-    --color-brand-scheme-end: var(--color-palette-brand-40);
-    --color-brand: var(--color-palette-brand-55);
-    --color-brand-tint: var(--color-palette-neutral-13);
-    --color-series-1: var(--color-palette-series-1-67);
-    --color-series-2: var(--color-palette-series-2-70);
-    --color-series-3: var(--color-palette-series-3-59);
-    --color-series-4: var(--color-palette-series-4-67);
-    --color-series-5: var(--color-palette-series-5-62);
-    --color-series-6: var(--color-palette-series-6-66);
+    --color-bg: var(--color-palette-bg-dark);
+    --color-surface: var(--color-palette-surface-dark);
+    --color-surface-2: var(--color-palette-surface-2-dark);
+    --color-border: var(--color-palette-border-dark);
+    --color-border-strong: var(--color-palette-border-strong-dark);
+    --color-text: var(--color-palette-text-dark);
+    --color-text-muted: var(--color-palette-text-muted-dark);
+    --color-accent: var(--color-palette-accent-dark);
+    --color-accent-hover: var(--color-palette-accent-hover-dark);
+    --color-accent-fill: var(--color-palette-accent-fill-dark);
+    --color-accent-fill-hover: var(--color-palette-accent-fill-hover-dark);
+    --color-accent-contrast: var(--color-palette-accent-contrast-dark);
+    --color-success: var(--color-palette-success-dark);
+    --color-warning: var(--color-palette-warning-dark);
+    --color-danger: var(--color-palette-danger-dark);
+    --color-brand-haze: var(--color-palette-brand-haze-dark);
+    --color-brand-scheme-end: var(--color-palette-brand-scheme-end-dark);
+    --color-brand: var(--color-palette-brand-dark);
+    --color-brand-tint: var(--color-palette-brand-tint-dark);
+    --color-series-1: var(--color-palette-series-1-dark);
+    --color-series-2: var(--color-palette-series-2-dark);
+    --color-series-3: var(--color-palette-series-3-dark);
+    --color-series-4: var(--color-palette-series-4-dark);
+    --color-series-5: var(--color-palette-series-5-dark);
+    --color-series-6: var(--color-palette-series-6-dark);
     --color-shadow-pop: rgb(0 0 0 / 0.6);
     --opacity-room: 0.85;
     --color-room: var(--color-bg);
@@ -847,33 +853,33 @@
 
   [data-mode="system"] {
     color-scheme: light;
-    --color-bg: var(--color-palette-neutral-95);
-    --color-surface: var(--color-palette-neutral-100);
-    --color-surface-2: var(--color-palette-neutral-93);
-    --color-border: var(--color-palette-neutral-88);
-    --color-border-strong: var(--color-palette-neutral-variant-56);
-    --color-text: var(--color-palette-neutral-12);
-    --color-text-muted: var(--color-palette-neutral-variant-40);
-    --color-accent: var(--color-palette-accent-12);
-    --color-accent-hover: var(--color-palette-accent-3);
-    --color-accent-fill: var(--color-palette-accent-12);
-    --color-accent-fill-hover: var(--color-palette-accent-20);
-    --color-accent-contrast: var(--color-palette-accent-100);
-    --color-success: var(--color-palette-success-40);
-    --color-warning: var(--color-palette-warning-40);
-    --color-danger: var(--color-palette-danger-38);
-    --color-brand-haze: var(--color-palette-neutral-variant-43);
-    --color-brand-scheme-end: var(--color-palette-brand-72);
-    --color-brand: var(--color-palette-brand-53);
-    --color-brand-tint: var(--color-palette-brand-93);
-    --color-series-1: var(--color-palette-series-1-55);
-    --color-series-2: var(--color-palette-series-2-55);
-    --color-series-3: var(--color-palette-series-3-52);
-    --color-series-4: var(--color-palette-series-4-55);
-    --color-series-5: var(--color-palette-series-5-50);
-    --color-series-6: var(--color-palette-series-6-57);
+    --color-bg: var(--color-palette-bg-light);
+    --color-surface: var(--color-palette-surface-light);
+    --color-surface-2: var(--color-palette-surface-2-light);
+    --color-border: var(--color-palette-border-light);
+    --color-border-strong: var(--color-palette-border-strong-light);
+    --color-text: var(--color-palette-text-light);
+    --color-text-muted: var(--color-palette-text-muted-light);
+    --color-accent: var(--color-palette-accent-light);
+    --color-accent-hover: var(--color-palette-accent-hover-light);
+    --color-accent-fill: var(--color-palette-accent-fill-light);
+    --color-accent-fill-hover: var(--color-palette-accent-fill-hover-light);
+    --color-accent-contrast: var(--color-palette-accent-contrast-light);
+    --color-success: var(--color-palette-success-light);
+    --color-warning: var(--color-palette-warning-light);
+    --color-danger: var(--color-palette-danger-light);
+    --color-brand-haze: var(--color-palette-brand-haze-light);
+    --color-brand-scheme-end: var(--color-palette-brand-scheme-end-light);
+    --color-brand: var(--color-palette-brand-light);
+    --color-brand-tint: var(--color-palette-brand-tint-light);
+    --color-series-1: var(--color-palette-series-1-light);
+    --color-series-2: var(--color-palette-series-2-light);
+    --color-series-3: var(--color-palette-series-3-light);
+    --color-series-4: var(--color-palette-series-4-light);
+    --color-series-5: var(--color-palette-series-5-light);
+    --color-series-6: var(--color-palette-series-6-light);
     --color-shadow-pop: rgb(0 0 0 / 0.16);
-    --opacity-room: 0.92;
+    --opacity-room: 0.95;
     --color-room: var(--color-bg);
     --shadow-pop: 0px 3px 0px 0px var(--color-shadow-pop);
   }
@@ -881,31 +887,31 @@
   @media (prefers-color-scheme: dark) {
     [data-mode="system"] {
       color-scheme: dark;
-      --color-bg: var(--color-palette-neutral-3);
-      --color-surface: var(--color-palette-neutral-8);
-      --color-surface-2: var(--color-palette-neutral-13);
-      --color-border: var(--color-palette-neutral-20);
-      --color-border-strong: var(--color-palette-neutral-variant-49);
-      --color-text: var(--color-palette-neutral-93);
-      --color-text-muted: var(--color-palette-neutral-variant-70);
-      --color-accent: var(--color-palette-accent-93);
-      --color-accent-hover: var(--color-palette-accent-100);
-      --color-accent-fill: var(--color-palette-accent-93);
-      --color-accent-fill-hover: var(--color-palette-accent-84);
-      --color-accent-contrast: var(--color-palette-accent-8);
-      --color-success: var(--color-palette-success-82);
-      --color-warning: var(--color-palette-warning-84);
-      --color-danger: var(--color-palette-danger-72);
-      --color-brand-haze: var(--color-palette-neutral-variant-67);
-      --color-brand-scheme-end: var(--color-palette-brand-40);
-      --color-brand: var(--color-palette-brand-55);
-      --color-brand-tint: var(--color-palette-neutral-13);
-      --color-series-1: var(--color-palette-series-1-67);
-      --color-series-2: var(--color-palette-series-2-70);
-      --color-series-3: var(--color-palette-series-3-59);
-      --color-series-4: var(--color-palette-series-4-67);
-      --color-series-5: var(--color-palette-series-5-62);
-      --color-series-6: var(--color-palette-series-6-66);
+      --color-bg: var(--color-palette-bg-dark);
+      --color-surface: var(--color-palette-surface-dark);
+      --color-surface-2: var(--color-palette-surface-2-dark);
+      --color-border: var(--color-palette-border-dark);
+      --color-border-strong: var(--color-palette-border-strong-dark);
+      --color-text: var(--color-palette-text-dark);
+      --color-text-muted: var(--color-palette-text-muted-dark);
+      --color-accent: var(--color-palette-accent-dark);
+      --color-accent-hover: var(--color-palette-accent-hover-dark);
+      --color-accent-fill: var(--color-palette-accent-fill-dark);
+      --color-accent-fill-hover: var(--color-palette-accent-fill-hover-dark);
+      --color-accent-contrast: var(--color-palette-accent-contrast-dark);
+      --color-success: var(--color-palette-success-dark);
+      --color-warning: var(--color-palette-warning-dark);
+      --color-danger: var(--color-palette-danger-dark);
+      --color-brand-haze: var(--color-palette-brand-haze-dark);
+      --color-brand-scheme-end: var(--color-palette-brand-scheme-end-dark);
+      --color-brand: var(--color-palette-brand-dark);
+      --color-brand-tint: var(--color-palette-brand-tint-dark);
+      --color-series-1: var(--color-palette-series-1-dark);
+      --color-series-2: var(--color-palette-series-2-dark);
+      --color-series-3: var(--color-palette-series-3-dark);
+      --color-series-4: var(--color-palette-series-4-dark);
+      --color-series-5: var(--color-palette-series-5-dark);
+      --color-series-6: var(--color-palette-series-6-dark);
       --color-shadow-pop: rgb(0 0 0 / 0.6);
       --opacity-room: 0.85;
       --color-room: var(--color-bg);
