@@ -40,10 +40,15 @@ function Get-Health {
     try { Invoke-RestMethod 'http://127.0.0.1:7878/health' -TimeoutSec 5 } catch { $null }
 }
 
+Add-Type -Namespace Native -Name Windows -MemberDefinition @'
+[DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr FindWindow(string kind, string title);
+[DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr window);
+'@
 function Test-Window {
-    $handles = Get-Process lookout -ErrorAction SilentlyContinue | ForEach-Object { $_.MainWindowHandle }
-    [bool]($handles | Where-Object { $_ -ne 0 })
+    [Native.Windows]::IsWindowVisible([Native.Windows]::FindWindow([NullString]::Value, 'lookout'))
 }
+
+function Get-Page { & bun package\test-window.ts 9222 | ConvertFrom-Json }
 
 Assert-That 'installs' ((Invoke-Silently $setup '/TASKS=desktop') -eq 0)
 foreach ($file in Get-ChildItem $packed -Recurse -File -Exclude portable.txt) {
@@ -60,14 +65,13 @@ Assert-That 'starts its server' (Wait-Until { Get-Health })
 $health = Get-Health | ConvertTo-Json -Compress -Depth 5
 Write-Output $health
 Assert-That 'finds its own ffmpeg' ($health -match 'n8\.1\.3')
-$answer = & bun package\test-window.ts 9222
-Write-Output $answer
-$page = $answer | ConvertFrom-Json
+$page = Get-Page
+Write-Output $page
 Assert-That 'opens its page in the hidden window' ($page.heading -eq 'Streams' -and $page.session.isDesktop)
 Assert-That 'may play sounds before anyone clicks' ($page.audio -eq 'running')
 Assert-That 'stays hidden when it starts with Windows' (-not (Test-Window) -and $page.visibility -eq 'hidden')
 Start-Process $program
-Assert-That 'shows its window when it''s started again' (Wait-Until { Test-Window })
+Assert-That 'shows its window when it''s started again' (Wait-Until { (Test-Window) -and (Get-Page).visibility -eq 'visible' })
 Start-Sleep -Seconds 3
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
 $size = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
