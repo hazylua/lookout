@@ -30,6 +30,8 @@ function Get-CrateLicenses($metadata) {
             Where-Object { $_.Name -match '^(LICEN[SC]E|COPYING|NOTICE|UNLICENSE)' -and $_.Extension -notin '.rs', '.html' }
         if (-not $texts) {
             if ($package.license -match 'Apache-2\.0') { 'Used under Apache-2.0, see Apache-2.0.txt' }
+            elseif ($package.license -eq 'MPL-2.0') { 'See MPL-2.0.txt' }
+            elseif ($package.repository -eq 'https://github.com/wravery/webview2-rs') { 'See webview2-rs.txt' }
             else { throw "$name comes without its license text" }
         }
         foreach ($text in $texts) {
@@ -44,8 +46,8 @@ function Get-CrateLicenses($metadata) {
 Set-Location 'desktop'
 $metadata = Invoke-Program cargo metadata --locked --format-version 1 --filter-platform x86_64-pc-windows-msvc | ConvertFrom-Json
 $version = ($metadata.packages | Where-Object { $_.name -eq 'lookout' -and -not $_.source }).version
-Invoke-Program cargo build --locked --release
 $crateLicenses = Get-CrateLicenses $metadata
+Invoke-Program cargo build --locked --release
 Set-Location '..'
 
 $output = 'desktop\target\package'
@@ -65,7 +67,7 @@ Copy-Item 'desktop\package\README.txt' $folder
 Copy-Item 'LICENSE' "$folder\LICENSE.txt"
 
 $licenses = "$folder\licenses"
-Copy-Item 'desktop\package\licenses\Apache-2.0.txt' $licenses
+Copy-Item 'desktop\package\licenses\*' $licenses
 Copy-Item 'desktop\target\ffmpeg\LICENSE.txt' "$licenses\ffmpeg-GPL-3.0.txt"
 Copy-Item 'vendor\self-web\LICENSE' "$licenses\SELF-code.txt"
 Copy-Item 'vendor\self-web\LICENSE-CONTENT' "$licenses\SELF-content.txt"
