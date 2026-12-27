@@ -25,3 +25,7 @@ jobs:
           bun-version-file: package.json
       - run: bun install --frozen-lockfile
       - run: bun run verify
+
+  package:
+    name: Package
+    uses: ./.github/workflows/package.yml

@@ -30,6 +30,7 @@ export type SignInResult =
 export type PasswordResult = SignInResult | { ok: false; code: "passwordLength" };
 
 type Attempt = { password: string; address: string; now: number };
+type PasswordChange = Attempt & { next: string; needsCurrent: boolean };
 
 export async function setPassword(database: Database, password: string) {
   replacePassword(database, await Bun.password.hash(password, "argon2id"));
@@ -46,10 +47,10 @@ export async function signIn(database: Database, attempt: Attempt): Promise<Sign
 
 export async function changePassword(
   database: Database,
-  { next, ...current }: Attempt & { next: string },
+  { next, needsCurrent, ...current }: PasswordChange,
 ): Promise<PasswordResult> {
   if (!isLongEnough(next)) return { ok: false, code: "passwordLength" };
-  if (hasPassword(database)) {
+  if (needsCurrent && hasPassword(database)) {
     const refusal = await refuseWrongPassword(database, current);
     if (refusal !== undefined) return refusal;
   }

@@ -20,7 +20,12 @@ afterEach(async () => {
   await Promise.all(cleanups.splice(0).map((cleanUp) => cleanUp()));
 });
 
-async function start({ mediaTools = FOUND, password = "", host = "127.0.0.1" } = {}) {
+async function start({
+  mediaTools = FOUND,
+  password = "",
+  host = "127.0.0.1",
+  desktopKey = "",
+} = {}) {
   const dataDir = mkdtempSync(join(tmpdir(), "lookout-"));
   const database = openDatabase(":memory:");
   migrate(database, MIGRATIONS);
@@ -33,6 +38,7 @@ async function start({ mediaTools = FOUND, password = "", host = "127.0.0.1" } =
     dataDir,
     mediaTools,
     toolPaths: { ffmpeg: "no-such-ffmpeg", ffprobe: "no-such-ffprobe" },
+    desktopKey: desktopKey || undefined,
   });
   cleanups.push(async () => {
     await server.stop();
@@ -128,7 +134,10 @@ test("asks for the password everywhere but the page, the sign-in and health", as
   ];
   const answers = await Promise.all(closed.map(([method, path]) => send(path, { method })));
   expect(answers.map((answer) => answer.status)).toEqual(closed.map(() => 401));
-  expect(await (await send("/api/session")).json()).toEqual({ state: "signedOut" });
+  expect(await (await send("/api/session")).json()).toEqual({
+    state: "signedOut",
+    isDesktop: false,
+  });
   expect((await fetch(`${address}/health`)).status).toBe(200);
 });
 
@@ -142,7 +151,10 @@ test("signs in with the password and out again", async () => {
   expect(signedIn.headers.get("set-cookie")).toMatch(/SameSite=Strict/i);
   const headers = { cookie: readCookie(signedIn) };
   expect((await send("/api/streams", { headers })).status).toBe(200);
-  expect(await (await send("/api/session", { headers })).json()).toEqual({ state: "signedIn" });
+  expect(await (await send("/api/session", { headers })).json()).toEqual({
+    state: "signedIn",
+    isDesktop: false,
+  });
 
   expect((await send("/api/session", { method: "DELETE", headers })).status).toBe(204);
   expect((await send("/api/streams", { headers })).status).toBe(401);
@@ -161,13 +173,22 @@ test("sets the first password, and asks for it from then on", async () => {
     send("/api/password", { method: "POST", body: JSON.stringify({ next }) });
   const short = await set("too short");
   expect([short.status, await short.json()]).toEqual(failure("passwordLength"));
-  expect(await (await send("/api/session")).json()).toEqual({ state: "noPassword" });
+  expect(await (await send("/api/session")).json()).toEqual({
+    state: "noPassword",
+    isDesktop: false,
+  });
 
   const saved = await set(PASSWORD);
   expect(saved.status).toBe(204);
   const headers = { cookie: readCookie(saved) };
-  expect(await (await send("/api/session", { headers })).json()).toEqual({ state: "signedIn" });
-  expect(await (await send("/api/session")).json()).toEqual({ state: "signedOut" });
+  expect(await (await send("/api/session", { headers })).json()).toEqual({
+    state: "signedIn",
+    isDesktop: false,
+  });
+  expect(await (await send("/api/session")).json()).toEqual({
+    state: "signedOut",
+    isDesktop: false,
+  });
 });
 
 test("answers on the network once there's a password", async () => {
@@ -202,6 +223,33 @@ test("changes the password for whoever knows it, and signs the others out", asyn
   expect(await read(readCookie(changed))).toBe(200);
   expect(await read(elsewhere)).toBe(401);
   expect((await signIn("another long password")).status).toBe(204);
+});
+
+test("lets the desktop app in without the password, and change it", async () => {
+  const { send } = await start({ password: PASSWORD, desktopKey: "desktop-key" });
+  const open = (key: string) => send(`/desktop/${key}`, { redirect: "manual" });
+  expect((await open("another-key")).status).toBe(404);
+  const opened = await open("desktop-key");
+  expect([opened.status, opened.headers.get("location")]).toEqual([303, "/"]);
+
+  const headers = { cookie: readCookie(opened) };
+  const session = await send("/api/session", { headers });
+  expect(await session.json()).toEqual({ state: "signedIn", isDesktop: true });
+  const change = (init: RequestInit) =>
+    send("/api/password", {
+      method: "POST",
+      body: JSON.stringify({ next: "another long password" }),
+      ...init,
+    });
+  expect((await change({})).status).toBe(401);
+  expect((await change({ headers })).status).toBe(204);
+});
+
+test("has no way in for the desktop app when it didn't start the server", async () => {
+  const { send } = await start({ password: PASSWORD });
+  expect((await send("/desktop/undefined", { redirect: "manual" })).status).toBe(404);
+  const headers = { cookie: "lookout_desktop=undefined" };
+  expect((await send("/api/streams", { headers })).status).toBe(401);
 });
 
 test("counts wrong passwords sent at the same time", async () => {

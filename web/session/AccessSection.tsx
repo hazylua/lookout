@@ -13,7 +13,7 @@ export function AccessSection({ session }: { session: Session }) {
       {session.state === "noPassword" ? (
         <FirstPassword onSaved={session.refresh} />
       ) : (
-        <Access onSignedOut={session.refresh} onChanged={session.refresh} />
+        <Access session={session} />
       )}
     </Section>
   );
@@ -35,13 +35,7 @@ function FirstPassword({ onSaved }: { onSaved: () => Promise<void> }) {
   );
 }
 
-function Access({
-  onSignedOut,
-  onChanged,
-}: {
-  onSignedOut: () => Promise<void>;
-  onChanged: () => Promise<void>;
-}) {
+function Access({ session }: { session: Session }) {
   const [changing, setChanging] = useState(false);
   return (
     <div className="form access">
@@ -50,18 +44,21 @@ function Access({
         <Button variant="secondary" onClick={() => setChanging(true)}>
           {t("session.changePassword")}
         </Button>
-        <Button
-          variant="secondary"
-          onClick={() => void send("DELETE", "/api/session").then(onSignedOut)}
-        >
-          {t("session.signOut")}
-        </Button>
+        {session.isDesktop ? null : (
+          <Button
+            variant="secondary"
+            onClick={() => void send("DELETE", "/api/session").then(session.refresh)}
+          >
+            {t("session.signOut")}
+          </Button>
+        )}
       </div>
       {changing ? (
         <ChangePassword
+          asksForCurrent={!session.isDesktop}
           onClose={() => setChanging(false)}
           onSaved={async () => {
-            await onChanged();
+            await session.refresh();
             setChanging(false);
           }}
         />
@@ -94,9 +91,11 @@ function Addresses() {
 }
 
 function ChangePassword({
+  asksForCurrent,
   onClose,
   onSaved,
 }: {
+  asksForCurrent: boolean;
   onClose: () => void;
   onSaved: () => Promise<void>;
 }) {
@@ -112,7 +111,12 @@ function ChangePassword({
         </Button>
       }
     >
-      <PasswordForm id={id} asksForCurrent onSending={setSending} onSaved={onSaved} />
+      <PasswordForm
+        id={id}
+        asksForCurrent={asksForCurrent}
+        onSending={setSending}
+        onSaved={onSaved}
+      />
     </Dialog>
   );
 }

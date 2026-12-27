@@ -1,6 +1,6 @@
 export type SessionState = "noPassword" | "signedIn" | "signedOut";
 
-export type SessionReport = { state: SessionState };
+export type SessionReport = { state: SessionState; isDesktop: boolean };
 
 export type NetworkAddresses = { addresses: string[] };
 

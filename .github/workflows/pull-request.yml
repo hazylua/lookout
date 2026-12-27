@@ -20,3 +20,5 @@ jobs:
         with:
           messages: |
             web/text/locales/*.json
+            desktop/locales/*.json
+            desktop/package/locales/*.isl
