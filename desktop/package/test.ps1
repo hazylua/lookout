@@ -65,7 +65,7 @@ Write-Output $answer
 $page = $answer | ConvertFrom-Json
 Assert-That 'opens its page in the hidden window' ($page.heading -eq 'Streams' -and $page.session.isDesktop)
 Assert-That 'may play sounds before anyone clicks' ($page.audio -eq 'running')
-Assert-That 'stays hidden when it starts with Windows' (-not (Test-Window))
+Assert-That 'stays hidden when it starts with Windows' (-not (Test-Window) -and $page.visibility -eq 'hidden')
 Start-Process $program
 Assert-That 'shows its window when it''s started again' (Wait-Until { Test-Window })
 Assert-That 'keeps its data in AppData' (Test-Path "$data\lookout.sqlite")

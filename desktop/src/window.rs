@@ -3,7 +3,8 @@ use std::sync::atomic::{AtomicBool, Ordering};
 
 use tauri::webview::{NewWindowResponse, PageLoadEvent};
 use tauri::{
-    AppHandle, Manager as _, Url, WebviewUrl, WebviewWindow, WebviewWindowBuilder, WindowEvent,
+    AppHandle, Manager as _, Url, Webview, WebviewUrl, WebviewWindow, WebviewWindowBuilder,
+    WindowEvent,
 };
 use tauri_plugin_window_state::{AppHandleExt as _, StateFlags};
 
@@ -43,7 +44,7 @@ pub fn open(app: &AppHandle, address: Url, profile: PathBuf) -> tauri::Result<()
         })
         .on_page_load(|window, page| {
             if page.event() == PageLoadEvent::Finished {
-                show_if_wanted(&window);
+                match_wish(&window);
             }
         })
         .build()?;
@@ -67,21 +68,32 @@ pub fn show(app: &AppHandle) {
 fn hide(app: &AppHandle) {
     app.state::<IsWanted>().0.store(false, Ordering::Release);
     if let Some(window) = app.get_webview_window(LABEL) {
-        let _window_closed = window.hide();
+        put_away(&window);
     }
     let _written_again_at_exit = app.save_window_state(remembered());
 }
 
-fn show_if_wanted(window: &WebviewWindow) {
+fn match_wish(window: &WebviewWindow) {
     let is_wanted = window.state::<IsWanted>().0.load(Ordering::Acquire);
-    if is_wanted && !window.is_visible().unwrap_or_default() {
+    if !is_wanted {
+        put_away(window);
+    } else if !window.is_visible().unwrap_or_default() {
         bring_up(window);
     }
 }
 
 fn bring_up(window: &WebviewWindow) {
-    let _window_closed =
-        window.unminimize().and_then(|()| window.show()).and_then(|()| window.set_focus());
+    let page: &Webview = window.as_ref();
+    let _window_closed = page
+        .show()
+        .and_then(|()| window.unminimize())
+        .and_then(|()| window.show())
+        .and_then(|()| window.set_focus());
+}
+
+fn put_away(window: &WebviewWindow) {
+    let page: &Webview = window.as_ref();
+    let _window_closed = window.hide().and_then(|()| page.hide());
 }
 
 fn open_in_browser(url: &Url) {

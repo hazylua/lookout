@@ -8,6 +8,7 @@ const QUESTION = `(async () => {
     heading: document.querySelector("h1")?.textContent,
     session: await (await fetch("/api/session")).json(),
     audio: audio.state,
+    visibility: document.visibilityState,
   };
 })()`;
 
