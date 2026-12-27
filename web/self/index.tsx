@@ -31,9 +31,9 @@ export function Icon({ scope, name, glyph }: { scope: string; name: string; glyp
         createElement(element, {
           // oxlint-disable-next-line react/no-array-index-key -- a glyph's elements never move
           key: index,
-          ...attributes,
           fill: "none",
           stroke: "currentColor",
+          ...attributes,
           strokeLinecap: "round",
           strokeLinejoin: "round",
           vectorEffect: "non-scaling-stroke",
@@ -535,7 +535,7 @@ export function Checkbox({
         onChange={(event) => onChange(event.currentTarget.checked)}
       />
       <span {...part("checkbox", "box")}>
-        <Icon scope="checkbox" name="mark" glyph="check" />
+        <Icon scope="checkbox" name="mark" glyph="square-filled" />
       </span>
       <span {...part("checkbox", "label")}>{children}</span>
     </label>

@@ -280,6 +280,10 @@
   opacity: 0;
   cursor: pointer;
 }
+.zone-color-option:hover {
+  outline: 2px solid var(--color-border-strong);
+  outline-offset: 2px;
+}
 .zone-color-option:has(:checked) {
   outline: 2px solid var(--color-text);
   outline-offset: 2px;
