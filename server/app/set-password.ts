@@ -3,7 +3,8 @@ import { join } from "node:path";
 import { createInterface } from "node:readline/promises";
 import { Writable } from "node:stream";
 
-import { MIN_PASSWORD_LENGTH, setPassword } from "../auth";
+import { MIN_PASSWORD_LENGTH } from "../../shared/session";
+import { isLongEnough, setPassword } from "../auth";
 import { migrate, openDatabase } from "../shared/database";
 import { readConfig } from "./config";
 import { MIGRATIONS } from "./migrations";
@@ -13,7 +14,7 @@ if (password === undefined) {
   console.error("The passwords differ.");
   process.exit(1);
 }
-if ([...password].length < MIN_PASSWORD_LENGTH) {
+if (!isLongEnough(password)) {
   console.error(
     `Use at least ${MIN_PASSWORD_LENGTH} characters. A few random words make a strong one.`,
   );

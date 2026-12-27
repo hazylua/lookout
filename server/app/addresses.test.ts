@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
 import type { NetworkInterfaceInfo } from "node:os";
 
-import { listAddresses } from "./addresses";
+import { listAddresses, listNetworkAddresses } from "./addresses";
 
 const entry = (address: string, internal = false): NetworkInterfaceInfo => ({
   address,
@@ -28,4 +28,14 @@ test("lists only the address it was told to use", () => {
   const interfaces = { wifi: [entry("192.168.0.12")] };
   expect(listAddresses("127.0.0.1", 80, interfaces)).toEqual(["http://127.0.0.1:80"]);
   expect(listAddresses("::1", 80, interfaces)).toEqual(["http://[::1]:80"]);
+  expect(listAddresses("192.168.0.12", 80, interfaces)).toEqual(["http://192.168.0.12:80"]);
+});
+
+test("leaves this computer out of the addresses for other devices", () => {
+  const interfaces = { loopback: [entry("127.0.0.1", true)], wifi: [entry("192.168.0.12")] };
+  expect(listNetworkAddresses("0.0.0.0", 80, interfaces)).toEqual(["http://192.168.0.12:80"]);
+  expect(listNetworkAddresses("192.168.0.12", 80, {})).toEqual(["http://192.168.0.12:80"]);
+  for (const host of ["127.0.0.1", "localhost", "::1"]) {
+    expect(listNetworkAddresses(host, 80, interfaces)).toEqual([]);
+  }
 });

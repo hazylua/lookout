@@ -1,8 +1,10 @@
 import type { Database } from "bun:sqlite";
+import { networkInterfaces } from "node:os";
 
 import type { MediaTools } from "../../shared/media-tools";
+import type { NetworkAddresses } from "../../shared/session";
 import page from "../../web/app/index.html";
-import { createGate } from "../auth";
+import { createGate, hasPassword } from "../auth";
 import { createDetection } from "../detection";
 import { createEvents, eventRoutes } from "../events";
 import { createLive } from "../live";
@@ -14,6 +16,7 @@ import type { SocketHandler } from "../shared/sockets";
 import { createSounds, soundRoutes } from "../sounds";
 import { createStreams, streamRoutes, type StreamTools } from "../streams";
 import { createZones, zoneRoutes } from "../zones";
+import { listNetworkAddresses, THIS_COMPUTER } from "./addresses";
 import { buildHealth } from "./health";
 
 export type ServerParts = {
@@ -24,13 +27,14 @@ export type ServerParts = {
   dataDir: string;
   mediaTools: MediaTools;
   toolPaths: { ffmpeg: string; ffprobe: string };
-  hasPassword: boolean;
 };
 
+const CLOSE_AFTER_MOVING_MS = 1000;
+
 export function startServer(parts: ServerParts) {
-  const { host, port, development, database, dataDir, mediaTools, hasPassword } = parts;
+  const { host, port, development, database, dataDir, mediaTools } = parts;
   const live = createLive();
-  const gate = createGate(database, { hasPassword });
+  const gate = createGate(database, { onFirstPassword: () => moveTo(host) });
   const streams = createStreams({
     database,
     dataDir,
@@ -100,44 +104,70 @@ export function startServer(parts: ServerParts) {
     },
   });
 
-  const server = Bun.serve<SocketHandler>({
-    hostname: hasPassword ? host : "127.0.0.1",
-    port,
-    development,
-    routes: {
-      "/": page,
-      "/streams/:id": page,
-      "/alerts": page,
-      "/settings": page,
-      "/styles": page,
-      "/health": {
-        GET: () => {
-          const health = buildHealth(answersQueries(database), mediaTools);
-          return reply(health, { status: health.status === "failed" ? 503 : 200 });
+  const listen = (at: { hostname: string; port: number }): Bun.Server<SocketHandler> =>
+    Bun.serve<SocketHandler>({
+      ...at,
+      development,
+      routes: {
+        "/": page,
+        "/streams/:id": page,
+        "/alerts": page,
+        "/settings": page,
+        "/styles": page,
+        "/health": {
+          GET: () => {
+            const health = buildHealth(answersQueries(database), mediaTools);
+            return reply(health, { status: health.status === "failed" ? 503 : 200 });
+          },
         },
+        ...gate.routes,
+        "/api/addresses": {
+          GET: gate.protect<"/api/addresses">(() =>
+            reply({
+              addresses: listNetworkAddresses(hostname, server.port ?? port, networkInterfaces()),
+            } satisfies NetworkAddresses),
+          ),
+        },
+        ...streamRoutes(streams, gate),
+        ...zoneRoutes(zones, gate),
+        ...soundRoutes(sounds, gate),
+        ...eventRoutes(events, gate),
+        "/ws": { GET: gate.upgrade<"/ws">(() => live.connect()) },
       },
-      ...gate.routes,
-      ...streamRoutes(streams, gate),
-      ...zoneRoutes(zones, gate),
-      ...soundRoutes(sounds, gate),
-      ...eventRoutes(events, gate),
-      "/ws": { GET: gate.upgrade<"/ws">(() => live.connect()) },
-    },
-    fetch: () => new Response(null, { status: 404 }),
-    websocket: {
-      open: (socket) => socket.data.open?.(socket),
-      message: (socket, message) => socket.data.message?.(socket, message),
-      close: (socket) => socket.data.close?.(socket),
-      maxPayloadLength: 64 * 1024,
-      backpressureLimit: 64 * 1024 * 1024,
-      perMessageDeflate: false,
-    },
-  });
+      fetch: () => new Response(null, { status: 404 }),
+      websocket: {
+        open: (socket) => socket.data.open?.(socket),
+        message: (socket, message) => socket.data.message?.(socket, message),
+        close: (socket) => socket.data.close?.(socket),
+        maxPayloadLength: 64 * 1024,
+        backpressureLimit: 64 * 1024 * 1024,
+        perMessageDeflate: false,
+      },
+    });
+  let hostname = hasPassword(database) ? host : THIS_COMPUTER;
+  let server = listen({ hostname, port });
+
+  function moveTo(next: string) {
+    if (next === hostname) return;
+    const before = server;
+    const at = { hostname, port: before.port ?? port };
+    void before.stop();
+    try {
+      server = listen({ ...at, hostname: next });
+      hostname = next;
+    } catch (error) {
+      log.warn("server.moveFailed", { host: next, cause: String(error) });
+      server = listen(at);
+    }
+    setTimeout(() => void before.stop(true), CLOSE_AFTER_MOVING_MS);
+  }
+
   events.start();
   streams.start();
 
   return {
     port: server.port ?? port,
+    host: hostname,
     async stop() {
       gate.stop();
       await Promise.all([streams.stop(), server.stop(true)]);

@@ -4,6 +4,7 @@ export type ApiErrorCode =
   | StreamFailureCode
   | "signedOut"
   | "wrongPassword"
+  | "passwordLength"
   | "throttled"
   | "missing"
   | "nameLength"

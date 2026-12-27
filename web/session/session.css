@@ -1,0 +1,16 @@
+.access {
+  max-inline-size: 24rem;
+}
+.access p {
+  margin: 0;
+}
+.access-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--size-space) * 2);
+}
+.access-addresses {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

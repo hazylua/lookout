@@ -1,10 +1,9 @@
 import { type FormEvent, useEffect, useState } from "react";
 
+import { MAX_PASSWORD_LENGTH } from "../../shared/session";
 import { describeError, send } from "../api";
 import { Button, Icon, Notice, part, Wordmark } from "../self";
 import { t } from "../text";
-
-const MAX_PASSWORD_LENGTH = 1024;
 
 export function SignInPage({ onSignedIn }: { onSignedIn: () => Promise<void> }) {
   const [password, setPassword] = useState("");

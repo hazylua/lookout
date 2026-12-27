@@ -20,20 +20,19 @@ afterEach(async () => {
   await Promise.all(cleanups.splice(0).map((cleanUp) => cleanUp()));
 });
 
-async function start({ mediaTools = FOUND, password = "" } = {}) {
+async function start({ mediaTools = FOUND, password = "", host = "127.0.0.1" } = {}) {
   const dataDir = mkdtempSync(join(tmpdir(), "lookout-"));
   const database = openDatabase(":memory:");
   migrate(database, MIGRATIONS);
   if (password !== "") await setPassword(database, password);
   const server = startServer({
-    host: "127.0.0.1",
+    host,
     port: 0,
     development: false,
     database,
     dataDir,
     mediaTools,
     toolPaths: { ffmpeg: "no-such-ffmpeg", ffprobe: "no-such-ffprobe" },
-    hasPassword: password !== "",
   });
   cleanups.push(async () => {
     await server.stop();
@@ -52,6 +51,23 @@ function failure(code: string) {
 
 function readCookie(response: Response): string {
   return response.headers.get("set-cookie")?.split(";")[0] ?? "";
+}
+
+async function openSocket(address: string, cookie: string): Promise<{ code: Promise<number> }> {
+  const headers = { cookie };
+  const socket = new WebSocket(`${address.replace("http", "ws")}/ws`, { headers } as never);
+  const code = new Promise<number>((resolve) => {
+    socket.addEventListener("close", (event) => resolve(event.code));
+  });
+  await new Promise((resolve) => socket.addEventListener("open", resolve));
+  return { code };
+}
+
+async function doesAnswer(address: string): Promise<boolean> {
+  return fetch(`${address}/health`).then(
+    () => true,
+    () => false,
+  );
 }
 
 test("is healthy with a database and both tools", async () => {
@@ -139,6 +155,55 @@ test("a new password ends every session", async () => {
   expect((await send("/api/streams", { headers })).status).toBe(401);
 });
 
+test("sets the first password, and asks for it from then on", async () => {
+  const { send } = await start();
+  const set = (next: string) =>
+    send("/api/password", { method: "POST", body: JSON.stringify({ next }) });
+  const short = await set("too short");
+  expect([short.status, await short.json()]).toEqual(failure("passwordLength"));
+  expect(await (await send("/api/session")).json()).toEqual({ state: "noPassword" });
+
+  const saved = await set(PASSWORD);
+  expect(saved.status).toBe(204);
+  const headers = { cookie: readCookie(saved) };
+  expect(await (await send("/api/session", { headers })).json()).toEqual({ state: "signedIn" });
+  expect(await (await send("/api/session")).json()).toEqual({ state: "signedOut" });
+});
+
+test("answers on the network once there's a password", async () => {
+  const { send, address } = await start({ host: "0.0.0.0" });
+  const other = address.replace("127.0.0.1", "127.0.0.2");
+  expect(await doesAnswer(other)).toBe(false);
+  await send("/api/password", { method: "POST", body: JSON.stringify({ next: PASSWORD }) });
+  expect(await doesAnswer(other)).toBe(true);
+  await Bun.sleep(1200);
+  expect(await doesAnswer(address)).toBe(true);
+});
+
+test("changes the password for whoever knows it, and signs the others out", async () => {
+  const { send, signIn, address } = await start({ password: PASSWORD });
+  const [here, elsewhere] = [
+    readCookie(await signIn(PASSWORD)),
+    readCookie(await signIn(PASSWORD)),
+  ];
+  const closed = await openSocket(address, elsewhere);
+  const change = (password: string) =>
+    send("/api/password", {
+      method: "POST",
+      headers: { cookie: here },
+      body: JSON.stringify({ password, next: "another long password" }),
+    });
+  expect((await change("wrong")).status).toBe(401);
+  const changed = await change(PASSWORD);
+  expect(changed.status).toBe(204);
+  expect(await closed.code).toBe(4001);
+  const read = async (cookie: string) =>
+    (await send("/api/streams", { headers: { cookie } })).status;
+  expect(await read(readCookie(changed))).toBe(200);
+  expect(await read(elsewhere)).toBe(401);
+  expect((await signIn("another long password")).status).toBe(204);
+});
+
 test("counts wrong passwords sent at the same time", async () => {
   const { signIn } = await start({ password: PASSWORD });
   const answers = await Promise.all(Array.from({ length: 12 }, () => signIn("wrong")));
@@ -162,14 +227,10 @@ test("without a password, refuses requests for another name and from other sites
 
 test("a signed-out browser loses its open connection", async () => {
   const { address, send, signIn } = await start({ password: PASSWORD });
-  const headers = { cookie: readCookie(await signIn(PASSWORD)) };
-  const socket = new WebSocket(`${address.replace("http", "ws")}/ws`, { headers } as never);
-  await new Promise((resolve) => socket.addEventListener("open", resolve));
-  const closed = new Promise<number>((resolve) => {
-    socket.addEventListener("close", (event) => resolve(event.code));
-  });
-  await send("/api/session", { method: "DELETE", headers });
-  expect(await closed).toBe(4001);
+  const cookie = readCookie(await signIn(PASSWORD));
+  const closed = await openSocket(address, cookie);
+  await send("/api/session", { method: "DELETE", headers: { cookie } });
+  expect(await closed.code).toBe(4001);
 });
 
 test("says why a stream can't be added", async () => {

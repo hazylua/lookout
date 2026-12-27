@@ -53,8 +53,9 @@ The detector can read a second, smaller stream of the same camera. Recorders and
 
 One password, as in the finances app:
 
-- `bun run password` asks for one of at least 15 characters and stores its argon2id hash, which Bun has built in, in the database. Until there is one, lookout answers only on this computer and says so.
-- A session is 256 random bits in a cookie; the database has only their SHA-256. It lasts 14 days and is extended while it's used. A new password ends every session.
+- Settings asks for one of at least 15 characters. The database has its argon2id hash, which Bun has built in. Until there is one, lookout answers only on this computer. Setting the first one makes it answer on the network too, without a restart.
+- Changing it needs the current one, and wrong ones count as failed sign-ins. `bun run password` sets a new one without it, for whoever forgot it and can use the computer.
+- A session is 256 random bits in a cookie; the database has only their SHA-256. It lasts 14 days and is extended while it's used. A new password ends every session except the one it was set in.
 - Sign-in stops for a while after 5 wrong passwords from one address in 15 minutes, or 30 in an hour from all.
 - Everything needs a session, the video and `/ws` included, except the sign-in screen and `/health`.
 
