@@ -72,14 +72,45 @@ Assert-That 'may play sounds before anyone clicks' ($page.audio -eq 'running')
 Assert-That 'stays hidden when it starts with Windows' (-not (Test-Window) -and $page.visibility -eq 'hidden')
 Start-Process $program
 Assert-That 'shows its window when it''s started again' (Wait-Until { (Test-Window) -and (Get-Page).visibility -eq 'visible' })
-Start-Sleep -Seconds 3
+Start-Sleep -Seconds 2
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
-$size = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
-$picture = [System.Drawing.Bitmap]::new($size.Width, $size.Height)
-[System.Drawing.Graphics]::FromImage($picture).CopyFromScreen(0, 0, 0, 0, $size.Size)
-$stream = [IO.MemoryStream]::new()
-$picture.Save($stream, [System.Drawing.Imaging.ImageFormat]::Jpeg)
-Write-Output "SCREEN $([Convert]::ToBase64String($stream.ToArray()))"
+Add-Type -Namespace Native -Name Mouse -MemberDefinition @'
+[DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
+[DllImport("user32.dll")] public static extern void mouse_event(uint flags, uint x, uint y, uint data, UIntPtr extra);
+'@
+function Write-Screen($name) {
+    $size = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+    $picture = [System.Drawing.Bitmap]::new($size.Width, $size.Height)
+    [System.Drawing.Graphics]::FromImage($picture).CopyFromScreen(0, 0, 0, 0, $size.Size)
+    $stream = [IO.MemoryStream]::new()
+    $picture.Save($stream, [System.Drawing.Imaging.ImageFormat]::Jpeg)
+    Write-Output "SCREEN-$name $([Convert]::ToBase64String($stream.ToArray()))"
+}
+function Invoke-Click($x, $y, $down, $up) {
+    [Native.Mouse]::SetCursorPos($x, $y) | Out-Null
+    Start-Sleep -Milliseconds 300
+    [Native.Mouse]::mouse_event($down, 0, 0, 0, [UIntPtr]::Zero)
+    [Native.Mouse]::mouse_event($up, 0, 0, 0, [UIntPtr]::Zero)
+    Start-Sleep -Seconds 1
+}
+Write-Screen window
+Invoke-Click 847 748 8 16
+Write-Screen menu
+[System.Windows.Forms.SendKeys]::SendWait('{DOWN}{DOWN}{ENTER}')
+Start-Sleep -Seconds 1
+Write-Output "TRAY run key: $((Get-ItemProperty $runKey).lookout)"
+Invoke-Click 847 748 8 16
+Write-Screen checked
+[System.Windows.Forms.SendKeys]::SendWait('{DOWN}{DOWN}{ENTER}')
+Start-Sleep -Seconds 1
+Write-Output "TRAY run key: $((Get-ItemProperty $runKey).lookout)"
+Write-Output "TRAY close: $([Native.Windows]::IsWindowVisible([Native.Windows]::FindWindow([NullString]::Value, 'lookout')))"
+[System.Windows.Forms.SendKeys]::SendWait('%{F4}')
+Start-Sleep -Seconds 2
+Write-Output "TRAY after Alt+F4 visible: $(Test-Window), page $((Get-Page).visibility), server $([bool](Get-Health))"
+Invoke-Click 847 748 2 4
+Write-Output "TRAY after a click visible: $(Test-Window), page $((Get-Page).visibility)"
+Write-Screen reopened
 Assert-That 'keeps its data in AppData' (Test-Path "$data\lookout.sqlite")
 
 Stop-Process -Name lookout-server -Force
@@ -97,7 +128,10 @@ Assert-That 'the portable version runs' (Wait-Until { Get-Health })
 Start-Process "$packed\lookout.exe" '--quit' -Wait
 Assert-That 'quits' (Wait-Until { -not (Get-Process lookout, lookout-server -ErrorAction SilentlyContinue) })
 Assert-That 'keeps its data beside itself' (Test-Path "$packed\data\lookout.sqlite")
-Remove-Item "$packed\data" -Recurse -Force
+Assert-That 'lets go of its folder' (Wait-Until {
+    Remove-Item "$packed\data" -Recurse -Force -ErrorAction SilentlyContinue
+    -not (Test-Path "$packed\data")
+})
 
 Set-ItemProperty $runKey 'lookout' "`"$program`" --background"
 Assert-That 'uninstalls' ((Invoke-Silently "$app\unins000.exe") -eq 0)
