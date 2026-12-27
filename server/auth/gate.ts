@@ -15,6 +15,7 @@ import {
 import { isFromThisSite, isLocalHost } from "./rules";
 
 const COOKIE = "lookout_session";
+const DESKTOP_COOKIE = "lookout_desktop";
 const LONGEST_COOKIE_SECONDS = 400 * 24 * 60 * 60;
 const SESSION_CHECK_MS = 60_000;
 
@@ -29,21 +30,34 @@ export type Gate = ReturnType<typeof createGate>;
 
 export function createGate(
   database: Database,
-  { onFirstPassword }: { onFirstPassword: () => void },
+  { desktopKey, onFirstPassword }: { desktopKey: string | undefined; onFirstPassword: () => void },
 ) {
   const sockets = new Map<Socket, string>();
   let isProtected = hasPassword(database);
 
   function readState(request: CookieRequest): SessionReport["state"] {
     if (!isProtected) return "noPassword";
+    if (isDesktop(request)) return "signedIn";
     const tokenHash = readToken(request);
     return tokenHash !== undefined && isSignedIn(database, tokenHash, Date.now())
       ? "signedIn"
       : "signedOut";
   }
 
+  function isDesktop(request: CookieRequest): boolean {
+    return matchesKey(request.cookies.get(DESKTOP_COOKIE));
+  }
+
+  function matchesKey(key: string | null | undefined): boolean {
+    return desktopKey !== undefined && hashToken(key ?? "") === hashToken(desktopKey);
+  }
+
+  function readSession(request: CookieRequest): string | undefined {
+    return isProtected && !isDesktop(request) ? readToken(request) : undefined;
+  }
+
   function followSession(request: CookieRequest): () => boolean {
-    const tokenHash = isProtected ? readToken(request) : undefined;
+    const tokenHash = readSession(request);
     return () => tokenHash === undefined || isSignedIn(database, tokenHash, Date.now());
   }
 
@@ -67,7 +81,7 @@ export function createGate(
     return protect<Path>((request, server) => {
       const handler = connect(request);
       if (handler === undefined) return refuse(404, "missing");
-      const tokenHash = isProtected ? readToken(request) : undefined;
+      const tokenHash = readSession(request);
       const data: SocketHandler = {
         ...handler,
         open(socket) {
@@ -102,11 +116,22 @@ export function createGate(
   }
 
   const routes = {
+    "/desktop/:key": {
+      GET: (request: RouteRequest<"/desktop/:key">) => {
+        const { key } = request.params;
+        if (isForeign(request) || !matchesKey(key)) return refuse(404, "missing");
+        request.cookies.set(DESKTOP_COOKIE, key, { httpOnly: true, sameSite: "strict", path: "/" });
+        return new Response(null, { status: 303, headers: { location: "/" } });
+      },
+    },
     "/api/session": {
       GET: (request: RouteRequest<"/api/session">) =>
         isForeign(request)
           ? refuse(403, "refused")
-          : reply({ state: readState(request) } satisfies SessionReport),
+          : reply({
+              state: readState(request),
+              isDesktop: isDesktop(request),
+            } satisfies SessionReport),
       POST: async (request: RouteRequest<"/api/session">, server: Server) => {
         if (isForeign(request)) return refuse(403, "refused");
         const { password } = await readFields(request);
@@ -132,10 +157,11 @@ export function createGate(
         const result = await changePassword(database, {
           password: toText(password),
           next: toText(next),
+          needsCurrent: !isDesktop(request),
           ...from(request, server),
         });
         if (!result.ok) return refusePassword(result);
-        replaceSession(readToken(request), hashToken(result.token));
+        replaceSession(readSession(request), hashToken(result.token));
         if (!isProtected) onFirstPassword();
         isProtected = true;
         return handOver(request, result.token);

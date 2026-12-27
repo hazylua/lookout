@@ -5,6 +5,7 @@ export type Config = {
   port: number;
   dataDir: string;
   toolPaths: MediaToolPaths;
+  desktopKey: string | undefined;
 };
 
 type Variables = Readonly<Record<string, string | undefined>>;
@@ -21,6 +22,7 @@ export function readConfig(variables: Variables): Config {
       ...(ffmpeg === undefined ? {} : { ffmpeg }),
       ...(ffprobe === undefined ? {} : { ffprobe }),
     },
+    desktopKey: read("DESKTOP_KEY"),
   };
 }
 

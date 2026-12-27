@@ -27,6 +27,7 @@ export type ServerParts = {
   dataDir: string;
   mediaTools: MediaTools;
   toolPaths: { ffmpeg: string; ffprobe: string };
+  desktopKey?: string | undefined;
 };
 
 const CLOSE_AFTER_MOVING_MS = 1000;
@@ -34,7 +35,10 @@ const CLOSE_AFTER_MOVING_MS = 1000;
 export function startServer(parts: ServerParts) {
   const { host, port, development, database, dataDir, mediaTools } = parts;
   const live = createLive();
-  const gate = createGate(database, { onFirstPassword: () => moveTo(host) });
+  const gate = createGate(database, {
+    desktopKey: parts.desktopKey,
+    onFirstPassword: () => moveTo(host),
+  });
   const streams = createStreams({
     database,
     dataDir,

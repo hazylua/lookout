@@ -2,7 +2,13 @@ import { expect, test } from "bun:test";
 
 import { readConfig } from "./config";
 
-const DEFAULTS = { host: "0.0.0.0", port: 7878, dataDir: "data", toolPaths: {} };
+const DEFAULTS = {
+  host: "0.0.0.0",
+  port: 7878,
+  dataDir: "data",
+  toolPaths: {},
+  desktopKey: undefined,
+};
 
 test("has a default for every setting", () => {
   expect(readConfig({})).toEqual(DEFAULTS);
@@ -20,12 +26,14 @@ test("reads every setting", () => {
       DATA_DIR: "/srv/lookout",
       FFMPEG_PATH: "/opt/ffmpeg",
       FFPROBE_PATH: "/opt/ffprobe",
+      DESKTOP_KEY: "key",
     }),
   ).toEqual({
     host: "127.0.0.1",
     port: 8080,
     dataDir: "/srv/lookout",
     toolPaths: { ffmpeg: "/opt/ffmpeg", ffprobe: "/opt/ffprobe" },
+    desktopKey: "key",
   });
 });
 

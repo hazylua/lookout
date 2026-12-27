@@ -1,0 +1,45 @@
+[package]
+name = "lookout"
+description = "lookout"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "MIT"
+repository = "https://github.com/hazylua/lookout"
+publish = false
+
+[dependencies]
+anyhow = "1.0.105"
+auto-launch = "0.6.1"
+dirs = "6.0.0"
+getrandom = "0.4.4"
+humantime = "2.3.0"
+open = "5.4.5"
+rfd = { version = "0.18.0", default-features = false, features = ["common-controls-v6", "gtk3"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+tauri = { version = "2.13.1", default-features = false, features = [
+  "image-png",
+  "tray-icon",
+  "wry",
+  "x11",
+] }
+tauri-plugin-single-instance = "2.5.5"
+tauri-plugin-window-state = "2.5.1"
+
+[build-dependencies]
+tauri-build = { version = "2.8.1", default-features = false }
+
+[dev-dependencies]
+tempfile = "3.27.0"
+
+[lints.rust]
+unsafe_code = "deny"
+
+[lints.clippy]
+unwrap_used = "deny"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

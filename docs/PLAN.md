@@ -22,6 +22,8 @@ web/               React app, bundled by Bun
   text/            the interface's text, one file per language
   streams/ zones/ activity/ sounds/ events/ shortcuts/ media-tools/
 shared/            used by both sides: protocol, palette, REST types
+desktop/           the Windows app, in Rust: window, tray icon, starting the server
+  package/         installer, portable version, their test
 vendor/self-web/   SELF's stylesheets and fonts
 data/              created when lookout runs, ignored by git
   lookout.sqlite
@@ -60,6 +62,19 @@ One password, as in the finances app:
 - Everything needs a session, the video and `/ws` included, except the sign-in screen and `/health`.
 
 lookout speaks plain HTTP, so on a network someone else can listen to, the password can be read on its way. For use away from home, put it behind a VPN such as Tailscale, never a forwarded port.
+
+## Desktop app
+
+The Windows app is a small Tauri program, `lookout.exe`, around the same server. `bun build --compile` packs the server and the page into `lookout-server.exe`, and ffmpeg comes along in its own folder.
+
+- `lookout.exe` starts the server without a console, waits for `server.started` in its log and opens `http://127.0.0.1:7878` in WebView2. It restarts a server that ends by itself, after 1, 2, 4, 8, 16 and then every 30 seconds.
+- The server ends when its input closes, which also happens when `lookout.exe` crashes. No server is left behind holding the port.
+- Closing the window hides it. The page stays open, because it plays the sounds, and stops its video like any hidden page.
+- The window gets in with `/desktop/:key`. The key is made at each start and handed to the server in `DESKTOP_KEY`. Whoever can read it could read `lookout.sqlite` too. Without it, changing the password on a phone would sign the hidden window out, and its sounds with it.
+- The page can't call into Tauri. A link that leads elsewhere opens in the browser.
+- Only one `lookout.exe` runs. Starting it again shows the window, and `--quit` ends it, which the installer uses.
+
+It's Tauri and not Electron because Windows already has WebView2, while Electron would bring a second browser along.
 
 ## Video
 
@@ -142,6 +157,6 @@ Each page has one audio output and loads the sounds its zones use ahead of time.
 ## Where this departs from the specification
 
 - **Look.** SELF replaces Fluffy Companion's tokens. It lives in `vendor/self-web/`, not `web/src/styles/tokens.css`.
-- **Network.** lookout answers on the local network by default, not only on `localhost`, so a phone can open it, and asks for a password.
+- **Network.** lookout answers on the local network once it has a password, not only on `localhost`, so a phone can open it.
 - **Frames.** The detector's output is YUV at 640 pixels instead of gray at 320, so the snapshot saved with an alert is in color and is the very frame that triggered it.
 - **Toast.** SELF has none. Its status message shows short results.

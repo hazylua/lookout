@@ -1,0 +1,62 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+
+jobs:
+  version:
+    name: Look for a new version
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      is-new: ${{ steps.version.outputs.is-new }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' desktop/Cargo.toml)
+          tags=$(gh api --paginate "repos/$GITHUB_REPOSITORY/tags" --jq '.[].name')
+          if grep -qxF "v$version" <<< "$tags"; then is_new=false; else is_new=true; fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "is-new=$is_new" >> "$GITHUB_OUTPUT"
+
+  package:
+    name: Package
+    needs: version
+    if: needs.version.outputs.is-new == 'true'
+    uses: ./.github/workflows/package.yml
+
+  publish:
+    name: Publish
+    needs: [version, package]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.version.outputs.version }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" --name package
+          cat > notes.md <<NOTES
+          - **Installer:** \`lookout-$VERSION-installer.exe\` installs lookout for your Windows account only and adds it to the Start menu.
+          - **Portable:** unpack \`lookout-$VERSION-portable.zip\` and start \`lookout.exe\`. Everything it saves stays in its own folder.
+
+          lookout isn't signed, so Windows may warn you when you start it. Choose **More info**, then **Run anyway**.
+          NOTES
+          gh release create "v$VERSION" --target "$GITHUB_SHA" --title "lookout $VERSION" --notes-file notes.md ./*.exe ./*.zip

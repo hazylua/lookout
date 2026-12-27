@@ -7,7 +7,7 @@ import { hasPassword } from "../auth";
 import { detectMediaTools } from "../media-tools";
 import { migrate, openDatabase } from "../shared/database";
 import { log } from "../shared/log";
-import { listAddresses } from "./addresses";
+import { listAddresses, THIS_COMPUTER } from "./addresses";
 import { readConfig } from "./config";
 import { MIGRATIONS } from "./migrations";
 import { startServer } from "./server";
@@ -22,16 +22,8 @@ if (applied.length > 0) log.info("database.migrated", { migrations: applied });
 const mediaTools = await detectMediaTools(config.toolPaths);
 for (const tool of listUnusable(mediaTools)) log.warn("mediaTool.unusable", tool);
 
-const server = startServer({
-  host: config.host,
-  port: config.port,
-  development: process.env.NODE_ENV !== "production",
-  database,
-  dataDir: config.dataDir,
-  mediaTools,
-  toolPaths: { ffmpeg: "ffmpeg", ffprobe: "ffprobe", ...config.toolPaths },
-});
-
+if (await isPortAnswered()) endPortTaken();
+const server = start();
 const { host, port } = server;
 console.log(`lookout\n  ${listAddresses(host, port, networkInterfaces()).join("\n  ")}`);
 if (!hasPassword(database)) {
@@ -51,3 +43,45 @@ async function stop() {
 
 process.on("SIGINT", stop);
 process.on("SIGTERM", stop);
+if (config.desktopKey !== undefined) process.stdin.on("end", stop).resume();
+
+function start() {
+  try {
+    return startServer({
+      host: config.host,
+      port: config.port,
+      development: process.env.NODE_ENV !== "production",
+      database,
+      dataDir: config.dataDir,
+      mediaTools,
+      toolPaths: { ffmpeg: "ffmpeg", ffprobe: "ffprobe", ...config.toolPaths },
+      desktopKey: config.desktopKey,
+    });
+  } catch (error) {
+    if (!isPortTaken(error)) throw error;
+    return endPortTaken();
+  }
+}
+
+function endPortTaken(): never {
+  log.error("server.portTaken", { port: config.port });
+  process.exit(1);
+}
+
+async function isPortAnswered(): Promise<boolean> {
+  try {
+    const socket = await Bun.connect({
+      hostname: THIS_COMPUTER,
+      port: config.port,
+      socket: { data() {} },
+    });
+    socket.end();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function isPortTaken(error: unknown): boolean {
+  return error instanceof Error && "code" in error && error.code === "EADDRINUSE";
+}

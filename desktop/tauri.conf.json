@@ -1,0 +1,9 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "lookout",
+  "identifier": "dev.hazylua.lookout",
+  "bundle": {
+    "publisher": "hazylua",
+    "icon": ["icons/icon.ico", "icons/icon.png"]
+  }
+}

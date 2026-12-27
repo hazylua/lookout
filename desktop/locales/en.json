@@ -1,0 +1,12 @@
+{
+  "tray": {
+    "open": "Open lookout",
+    "startWithWindows": "Start with Windows",
+    "quit": "Quit"
+  },
+  "errors": {
+    "portTaken": "lookout can't start: another program is using port {port}. If that's lookout in a terminal, stop it there. Then start lookout again.",
+    "webviewMissing": "lookout can't open its window: Microsoft Edge WebView2 isn't on this computer. Install it from {address}, then start lookout again.",
+    "failed": "lookout can't start: {cause}. The log is in {log}."
+  }
+}
