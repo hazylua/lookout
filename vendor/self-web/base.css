@@ -1,0 +1,26 @@
+/* SELF 32.0.0: the page's text and ground, its scrollbar, and the same native parts in every browser
+   Written by tools/generate.mjs from SELF's definition. Do not edit: change the definition and write it again. */
+
+@layer self.base {
+  body { background-color: var(--color-bg); color: var(--color-text); --self-ground: color-bg; --self-ground-fill: var(--color-bg); font-family: var(--font-sans); font-size: var(--size-type-base); line-height: var(--line-height-type-base); }
+  [data-mode] { background-color: var(--color-bg); color: var(--color-text); --self-ground: color-bg; --self-ground-fill: var(--color-bg); }
+  [data-density]:not(:root) { font-size: var(--size-type-base); line-height: var(--line-height-type-base); }
+  :where(*) { scrollbar-width: thin; scrollbar-color: color-mix(in oklab, var(--color-border-strong) 50%, var(--self-ground-fill, var(--color-bg))) transparent; }
+  :where(html) { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  :where([data-scope])[hidden]:not([hidden="until-found"]) { display: none !important; }
+  :where([data-scope]) { -webkit-tap-highlight-color: transparent; }
+  :where([data-scope])::placeholder { color: var(--color-text-muted); opacity: 1; }
+  :where(input[data-scope], textarea[data-scope], select[data-scope]):autofill { box-shadow: inset 0 0 0 100vmax var(--self-ground-fill, var(--color-bg)); -webkit-text-fill-color: var(--color-text); caret-color: var(--color-text); filter: none; }
+  :where(input[data-scope], textarea[data-scope], select[data-scope]):-webkit-autofill { box-shadow: inset 0 0 0 100vmax var(--self-ground-fill, var(--color-bg)); -webkit-text-fill-color: var(--color-text); caret-color: var(--color-text); transition: background-color 600000s 0s; }
+  :where(input[data-scope])::-webkit-inner-spin-button, :where(input[data-scope])::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  :where(input[type="number"][data-scope]) { -moz-appearance: textfield; }
+  :where(input[data-scope])::-webkit-search-decoration, :where(input[data-scope])::-webkit-search-cancel-button { -webkit-appearance: none; }
+  :where(input[data-scope])::-ms-reveal, :where(input[data-scope])::-ms-clear { display: none; }
+  :where([data-scope]):-moz-ui-invalid { box-shadow: none; }
+  :where([data-scope]):user-invalid { box-shadow: none; outline: none; }
+  :where(button[data-scope])::-moz-focus-inner { border: 0; padding: 0; }
+  :where(summary[data-scope]) { list-style: none; }
+  :where(summary[data-scope])::-webkit-details-marker { display: none; }
+  :where(fieldset[data-scope]) { min-inline-size: 0; }
+  :where(textarea[data-scope]) { resize: vertical; }
+}

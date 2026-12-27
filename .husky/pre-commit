@@ -1,0 +1,2 @@
+bunx lint-staged
+bunx depcruise server web shared
