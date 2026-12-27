@@ -92,3 +92,7 @@ h2[data-scope="dialog"] {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+[data-scope="workbench-frame"][data-part="heading"] {
+  flex-basis: min-content;
+}

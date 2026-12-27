@@ -2,7 +2,6 @@ import {
   type CSSProperties,
   type KeyboardEvent as ReactKeyboardEvent,
   type PointerEvent as ReactPointerEvent,
-  useEffect,
   useRef,
   useState,
 } from "react";
@@ -10,6 +9,7 @@ import {
 import { ZONE_COLORS } from "../../shared/palette";
 import { type Point, type Zone, ZONE_LIMITS } from "../../shared/zones";
 import { type Glow, useGlows } from "../activity";
+import { useShortcuts } from "../shortcuts";
 import { t } from "../text";
 import {
   clampPoint,
@@ -49,7 +49,11 @@ export function ZoneLayer({ stream, editor }: { stream: number; editor: ZoneEdit
   const layer = useRef<HTMLDivElement>(null);
   const [drag, setDrag] = useState<Drag>();
   const [pointer, setPointer] = useState<Point>();
-  useZoneKeys(editor);
+  useShortcuts((event) => {
+    if (event.key !== "Escape" || drag === undefined) return isEditing && handleKey(editor, event);
+    setDrag(undefined);
+    return true;
+  });
   useGlows(stream, (glows) => {
     for (const shape of layer.current?.querySelectorAll<SVGGElement>("[data-zone]") ?? []) {
       paintGlow(shape, glows.get(Number(shape.dataset["zone"])));
@@ -319,30 +323,13 @@ function ZonePoints({ zone, onReshape, onGrab }: ZonePointsProps) {
   );
 }
 
-function useZoneKeys(editor: ZoneEditor) {
-  const latest = useRef(editor);
-  useEffect(() => {
-    latest.current = editor;
-  });
-  const { isEditing } = editor;
-  useEffect(() => {
-    if (!isEditing) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
-      if (document.querySelector("dialog[open]") !== null) return;
-      const { target } = event;
-      const isTyping = target instanceof Element && target.closest("input, select, textarea");
-      if (isTyping) return;
-      if (handleKey(latest.current, event)) event.preventDefault();
-    };
-    addEventListener("keydown", onKeyDown);
-    return () => removeEventListener("keydown", onKeyDown);
-  }, [isEditing]);
-}
-
 function handleKey(editor: ZoneEditor, { key, shiftKey, target }: KeyboardEvent): boolean {
   const { tool, draft, selected } = editor;
   const isOnButton = target instanceof HTMLButtonElement;
+  if (key === "p" || key === "r") {
+    editor.pickTool(key === "p" ? "polygon" : "rectangle");
+    return true;
+  }
   if (key === "Escape") {
     if (tool !== "select") editor.pickTool("select");
     else if (selected !== undefined) editor.select(undefined);

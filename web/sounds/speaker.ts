@@ -137,3 +137,7 @@ class Speaker {
 }
 
 export const speaker = new Speaker();
+
+export function toggleMute() {
+  speaker.setMuted(!speaker.read().isMuted);
+}

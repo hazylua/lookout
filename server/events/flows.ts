@@ -55,12 +55,20 @@ export function createEvents({ database, dataDir, encodePicture, onChange }: Eve
   const pathOf = (id: number) => join(snapshotDir, `${id}.jpg`);
   const readKept = () => keptDaysOrDefault(findKeptDays(database));
 
+  async function deletePicture(id: number) {
+    try {
+      await rm(pathOf(id), { force: true });
+    } catch (error) {
+      log.warn("event.snapshotNotDeleted", { id, cause: String(error) });
+    }
+  }
+
   async function saveSnapshot(id: number, bytes: Uint8Array, size: Size) {
     const picture = await encodePicture(bytes, size);
     if (picture === undefined) throw new Error("ffmpeg gave no picture");
     await Bun.write(pathOf(id), picture);
     if (saveSnapshotSize(database, id, picture.length)) onChange();
-    else await rm(pathOf(id), { force: true });
+    else await deletePicture(id);
   }
 
   function queueSnapshot(id: number, { bytes, size }: Frame) {
@@ -88,7 +96,7 @@ export function createEvents({ database, dataDir, encodePicture, onChange }: Eve
     onChange();
     for (const id of deleted) {
       // oxlint-disable-next-line no-await-in-loop -- one file at a time leaves the disk to the video
-      await rm(pathOf(id), { force: true });
+      await deletePicture(id);
     }
   }
 
@@ -98,7 +106,7 @@ export function createEvents({ database, dataDir, encodePicture, onChange }: Eve
     for (const file of files) {
       const id = readSnapshotId(file);
       // oxlint-disable-next-line no-await-in-loop -- one file at a time leaves the disk to the video
-      if (id !== undefined && !known.has(id)) await rm(pathOf(id), { force: true });
+      if (id !== undefined && !known.has(id)) await deletePicture(id);
     }
   }
 
