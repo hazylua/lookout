@@ -27,5 +27,5 @@ LICENSE
 
   The programs in the ffmpeg folder are ffmpeg, under the GPL version 3. They are
   unchanged from https://github.com/BtbN/FFmpeg-Builds, release
-  autobuild-2026-11-30-12-45, which has the scripts and the sources they're built from.
+  autobuild-2026-11-30-12-45, whose scripts name every source they're built from.
   ffmpeg's own source is https://github.com/FFmpeg/FFmpeg/commit/945159fc5b

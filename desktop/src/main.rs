@@ -28,7 +28,9 @@ fn main() -> anyhow::Result<()> {
     let options = Options::read(env::args().skip(1));
     let folders = Folders::find()?;
     let log = Log::open(&folders.log())?;
-    if let Err(error) = tauri::webview_version() {
+    if !options.quits
+        && let Err(error) = tauri::webview_version()
+    {
         log.problem("webview.missing", error);
         say(&fill(&MESSAGES.errors.webview_missing, &[("address", WEBVIEW_ADDRESS)]));
         process::exit(1);
