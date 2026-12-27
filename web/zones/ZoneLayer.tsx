@@ -9,6 +9,7 @@ import {
 
 import { ZONE_COLORS } from "../../shared/palette";
 import { type Point, type Zone, ZONE_LIMITS } from "../../shared/zones";
+import { type Glow, useGlows } from "../activity";
 import { t } from "../text";
 import {
   clampPoint,
@@ -43,12 +44,17 @@ type Drag = {
   moved: boolean;
 };
 
-export function ZoneLayer({ editor }: { editor: ZoneEditor }) {
+export function ZoneLayer({ stream, editor }: { stream: number; editor: ZoneEditor }) {
   const { zones, isEditing, selected, select, tool, draft, setDraft, finish, change } = editor;
   const layer = useRef<HTMLDivElement>(null);
   const [drag, setDrag] = useState<Drag>();
   const [pointer, setPointer] = useState<Point>();
   useZoneKeys(editor);
+  useGlows(stream, (glows) => {
+    for (const shape of layer.current?.querySelectorAll<SVGGElement>("[data-zone]") ?? []) {
+      paintGlow(shape, glows.get(Number(shape.dataset["zone"])));
+    }
+  });
 
   function locate(event: ReactPointerEvent): Point {
     const box = layer.current?.getBoundingClientRect() ?? new DOMRect(0, 0, 1, 1);
@@ -204,14 +210,14 @@ function ZoneShape({
   onPointerDown: (event: ReactPointerEvent) => void;
   onSelect: () => void;
 }) {
+  const points = write(zone.points);
   const shape = {
     className: "zone-shape",
-    points: write(zone.points),
-    style: { "--zone-color": ZONE_COLORS[zone.color] } as CSSProperties,
+    points,
     "data-disabled": !zone.enabled,
     "data-selected": isSelected,
   };
-  return isEditable ? (
+  const body = isEditable ? (
     <polygon
       {...shape}
       // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- a button can't be a shape in an SVG
@@ -230,6 +236,18 @@ function ZoneShape({
   ) : (
     <polygon {...shape} />
   );
+  return (
+    <g data-zone={zone.id} style={{ "--zone-color": ZONE_COLORS[zone.color] } as CSSProperties}>
+      <polygon className="zone-halo zone-halo-wide" points={points} />
+      <polygon className="zone-halo" points={points} />
+      {body}
+    </g>
+  );
+}
+
+function paintGlow(shape: SVGGElement, glow: Glow = { level: 0, flash: 0 }) {
+  shape.style.setProperty("--level", glow.level.toFixed(3));
+  shape.style.setProperty("--flash", glow.flash.toFixed(3));
 }
 
 type ZonePointsProps = {

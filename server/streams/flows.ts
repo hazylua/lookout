@@ -9,6 +9,7 @@ import {
   type RecorderCamera,
   type Stream,
   type StreamInput,
+  type StreamState,
 } from "../../shared/streams";
 import { log } from "../shared/log";
 import type { SocketHandler } from "../shared/sockets";
@@ -34,7 +35,8 @@ export type StreamsParts = {
   dataDir: string;
   tools: StreamTools;
   onChange: () => void;
-  onFrame?: (frame: Frame) => void;
+  onState: (streamId: number, state: StreamState) => void;
+  onFrame: (frame: Frame) => void;
 };
 
 export type Refusal = { ok: false; code: ApiErrorCode; detail?: string };
@@ -43,7 +45,7 @@ export type RecorderResult = { ok: true; cameras: RecorderCamera[] } | Refusal;
 
 export type Streams = ReturnType<typeof createStreams>;
 
-export function createStreams({ database, dataDir, tools, onChange, onFrame }: StreamsParts) {
+export function createStreams({ database, dataDir, tools, onChange, ...listeners }: StreamsParts) {
   const thumbnailDir = join(dataDir, "thumbnails");
   mkdirSync(thumbnailDir, { recursive: true });
   const monitors = new Map<number, Monitor>();
@@ -51,7 +53,7 @@ export function createStreams({ database, dataDir, tools, onChange, onFrame }: S
     ffmpeg: tools.ffmpeg,
     thumbnailDir,
     onChange,
-    onFrame: onFrame ?? (() => {}),
+    ...listeners,
     onReconnected: (stream: StoredStream) => void refreshVideo(stream),
   };
 

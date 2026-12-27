@@ -1,6 +1,7 @@
 import { type CSSProperties, useId, useState } from "react";
 
 import { ZONE_COLOR_NAMES, ZONE_COLORS } from "../../shared/palette";
+import type { MeasuredZone } from "../../shared/live";
 import { type Zone, ZONE_LIMITS, type ZoneFields } from "../../shared/zones";
 import { describeError } from "../api";
 import {
@@ -14,11 +15,15 @@ import {
   Switch,
   TextInput,
 } from "../self";
+import { useMeasurements } from "../live";
 import { t } from "../text";
 import { TagInput } from "./TagInput";
 import type { ZoneEditor } from "./use-zone-editor";
 
-export function ZonePanel({ editor }: { editor: ZoneEditor }) {
+export function ZonePanel({ stream, editor }: { stream: number; editor: ZoneEditor }) {
+  const id = useId();
+  const [isMeasuring, setMeasuring] = useState(false);
+  const measured = useMeasurements(stream, isMeasuring);
   const { zones, isEditing, edit, selected, error, removed, undoRemove } = editor;
   return (
     <div className="zone-panels">
@@ -51,7 +56,13 @@ export function ZonePanel({ editor }: { editor: ZoneEditor }) {
         ) : null}
         <ul className="zone-list">
           {zones.map((zone) => (
-            <ZoneRow key={zone.id} zone={zone} editor={editor} />
+            <ZoneRow
+              key={zone.id}
+              zone={zone}
+              editor={editor}
+              isMeasuring={isMeasuring}
+              measured={measured.get(zone.id)}
+            />
           ))}
           {removed === undefined ? null : (
             <li className="zone-row zone-row-removed">
@@ -61,13 +72,27 @@ export function ZonePanel({ editor }: { editor: ZoneEditor }) {
               </Button>
             </li>
           )}
+          {zones.length === 0 ? null : (
+            <li className="zone-row zone-measuring">
+              <Field htmlFor={`${id}measure`} label={t("zones.measure")} className="field-inline">
+                <Switch id={`${id}measure`} isOn={isMeasuring} onChange={setMeasuring} />
+              </Field>
+            </li>
+          )}
         </ul>
       </Panel>
     </div>
   );
 }
 
-function ZoneRow({ zone, editor }: { zone: Zone; editor: ZoneEditor }) {
+type ZoneRowProps = {
+  zone: Zone;
+  editor: ZoneEditor;
+  isMeasuring: boolean;
+  measured: MeasuredZone | undefined;
+};
+
+function ZoneRow({ zone, editor, isMeasuring, measured }: ZoneRowProps) {
   const { selected, select, isEditing, edit, pickTool } = editor;
   return (
     <li className="zone-row" style={{ "--zone-color": ZONE_COLORS[zone.color] } as CSSProperties}>
@@ -83,12 +108,28 @@ function ZoneRow({ zone, editor }: { zone: Zone; editor: ZoneEditor }) {
       >
         <span className="zone-swatch" />
         <span className="zone-row-name">{zone.label}</span>
-        <span className="zone-row-about">
-          {zone.enabled ? zone.tags.join(", ") : t("zones.off")}
-        </span>
+        <span className="zone-row-about">{describeZone(zone, isMeasuring, measured)}</span>
       </button>
     </li>
   );
+}
+
+function describeZone(
+  zone: Zone,
+  isMeasuring: boolean,
+  measured: MeasuredZone | undefined,
+): string {
+  if (!zone.enabled) return t("zones.off");
+  if (!isMeasuring) return zone.tags.join(", ");
+  if (measured === undefined) return "";
+  return t("zones.measured", {
+    moving: percent(measured.moving),
+    needed: percent(measured.needed),
+  });
+}
+
+function percent(share: number): string {
+  return (share * 100).toFixed(1);
 }
 
 function ZoneSettings({ zone, editor }: { zone: Zone; editor: ZoneEditor }) {

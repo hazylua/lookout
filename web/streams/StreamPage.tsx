@@ -50,7 +50,7 @@ function LoadedStream({ stream, reload }: { stream: Stream; reload: () => Promis
       <div className="stream-view" data-editing={zones.isEditing}>
         <div className="stream-main">
           <Player stream={stream}>
-            <ZoneLayer editor={zones} />
+            <ZoneLayer stream={stream.id} editor={zones} />
           </Player>
           {zones.isEditing ? <ZoneTools editor={zones} /> : null}
           <div className="stream-facts">
@@ -69,7 +69,7 @@ function LoadedStream({ stream, reload }: { stream: Stream; reload: () => Promis
             <Notice tone="warning">{t("streams.converted")}</Notice>
           ) : null}
         </div>
-        <ZonePanel editor={zones} />
+        <ZonePanel stream={stream.id} editor={zones} />
       </div>
       {dialog === "edit" ? (
         <StreamForm

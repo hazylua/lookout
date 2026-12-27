@@ -2,7 +2,7 @@
 
 Watches your cameras for movement in the zones you draw over the picture, and plays a sound when something is there. It runs on a computer at home and opens in any browser on the same network, phones included.
 
-It's in development. So far you can add cameras, or import all of a recorder's, watch them live and draw zones over the picture. Nothing happens in a zone yet: motion detection comes next, then sounds with an event log. The architecture is in [docs/PLAN.md](docs/PLAN.md).
+It's in development. So far you can add cameras, or import all of a recorder's, watch them live, draw zones over the picture and see a zone light up when something moves in it. Sounds and an event log come next. The architecture is in [docs/PLAN.md](docs/PLAN.md).
 
 ## Run it
 
@@ -68,6 +68,24 @@ In a drawn zone, drag a point to move it, a dot between two points to add one, o
 | Delete    | Delete the focused point, or else the selected zone                              |
 | Arrows    | Move the focused point, or else the selected zone, a little; with Shift, further |
 
+## How a zone reacts
+
+A zone fills with color while something moves in it, faster the more there is. When it's full it flashes, which is the alert, and then stays quiet for its "Seconds between alerts". Without movement it empties again. On the Streams page, the bar under a picture shows its fullest zone.
+
+"Sensitivity" sets how different a pixel has to look, how much of the zone has to be different and how fast it fills:
+
+| Sensitivity | Part of the zone that has to move | Seconds to fill at that much |
+| ----------- | --------------------------------- | ---------------------------- |
+| 0           | 20%                               | 2.5                          |
+| 50          | 2%                                | 1.1                          |
+| 100         | 0.2%                              | 0.5                          |
+
+To set it, turn on "Show how much is moving" below the zones and walk through the picture. The number beside a zone is the part of it that moves now, and the one after it is where filling starts.
+
+Light that changes slowly, the camera adjusting its exposure and its switch to night mode don't count as movement. Something that stops in a zone becomes part of the background after a few seconds.
+
+lookout looks for movement with no page open too, up to 15 times a second.
+
 ## Install ffmpeg
 
 lookout uses `ffmpeg` and `ffprobe`, which come together.
@@ -98,11 +116,11 @@ The terminal shows the addresses, then the log, one JSON object per line. The lo
 
 ## Code
 
-| Folder   | Holds                                                                                                              |
-| -------- | ------------------------------------------------------------------------------------------------------------------ |
-| `server` | The Bun server: startup, the database, the password, zones, and the ffmpeg processes that read and convert streams |
-| `web`    | The React app: its frame, pages, the player, the zone editor, SELF's components and the interface's text           |
-| `shared` | What both sides use: zone colors and limits, and the types they exchange                                           |
+| Folder   | Holds                                                                                                                                  |
+| -------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `server` | The Bun server: startup, the database, the password, zones, movement detection, and the ffmpeg processes that read and convert streams |
+| `web`    | The React app: its frame, pages, the player, the zone editor, SELF's components and the interface's text                               |
+| `shared` | What both sides use: zone colors and limits, and the types they exchange                                                               |
 
 `bun run verify` runs every check: types, lint, bucket boundaries, format and tests.
 
