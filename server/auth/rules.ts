@@ -1,9 +1,14 @@
+import { MAX_PASSWORD_LENGTH, MIN_PASSWORD_LENGTH } from "../../shared/session";
+
 const MINUTE = 60 * 1000;
 const DAY = 24 * 60 * MINUTE;
 
-export const MIN_PASSWORD_LENGTH = 15;
-export const MAX_PASSWORD_LENGTH = 1024;
 export const SESSION_LIFETIME_MS = 14 * DAY;
+
+export function isLongEnough(password: string): boolean {
+  const { length } = [...password];
+  return length >= MIN_PASSWORD_LENGTH && password.length <= MAX_PASSWORD_LENGTH;
+}
 
 export type SignInLimit = { failures: number; windowMs: number };
 

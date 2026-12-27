@@ -1,4 +1,3 @@
-export { OnlyHereNotice } from "./OnlyHereNotice";
+export { AccessSection } from "./AccessSection";
 export { SignInPage } from "./SignInPage";
-export { SignOutButton } from "./SignOutButton";
-export { useSession } from "./use-session";
+export { type Session, useSession } from "./use-session";

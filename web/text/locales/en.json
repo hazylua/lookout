@@ -14,8 +14,15 @@
     "showPassword": "Show password",
     "missingPassword": "Enter the password.",
     "signOut": "Sign out",
-    "onlyHere": "Only this computer can open lookout",
-    "setPassword": "To open it from your phone, set a password with this command, then restart lookout:"
+    "otherDevices": "Phone and other computers",
+    "onlyHere": "Only this computer can open lookout until you set a password.",
+    "openAt": "On the other device, open:",
+    "noAddress": "Only this computer can open lookout.",
+    "newPassword": "New password",
+    "currentPassword": "Current password",
+    "length": "15 characters or more",
+    "setPassword": "Set password",
+    "changePassword": "Change password"
   },
   "streams": {
     "title": "Streams",
@@ -172,7 +179,6 @@
   },
   "settings": {
     "title": "Settings",
-    "session": "This device",
     "design": "Design"
   },
   "mediaTools": {
@@ -190,6 +196,7 @@
     "http": "The request failed: HTTP {{status}}.",
     "signedOut": "You're signed out.",
     "wrongPassword": "Wrong password.",
+    "passwordLength": "Use 15 to 1,024 characters.",
     "throttled": "Too many wrong passwords. Try again after {{time}}.",
     "missing": "The stream was deleted.",
     "nameLength": "Enter a name.",

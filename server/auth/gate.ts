@@ -3,7 +3,15 @@ import type { Database } from "bun:sqlite";
 import { SESSION_ENDED_CLOSE_CODE, type SessionReport } from "../../shared/session";
 import { done, readFields, refuse, reply } from "../shared/http";
 import type { Socket, SocketHandler } from "../shared/sockets";
-import { hashToken, isSignedIn, signIn, signOut } from "./flows";
+import {
+  changePassword,
+  hashToken,
+  hasPassword,
+  isSignedIn,
+  type PasswordResult,
+  signIn,
+  signOut,
+} from "./flows";
 import { isFromThisSite, isLocalHost } from "./rules";
 
 const COOKIE = "lookout_session";
@@ -19,11 +27,15 @@ type CookieRequest = Request & { cookies: Bun.CookieMap };
 
 export type Gate = ReturnType<typeof createGate>;
 
-export function createGate(database: Database, { hasPassword }: { hasPassword: boolean }) {
+export function createGate(
+  database: Database,
+  { onFirstPassword }: { onFirstPassword: () => void },
+) {
   const sockets = new Map<Socket, string>();
+  let isProtected = hasPassword(database);
 
   function readState(request: CookieRequest): SessionReport["state"] {
-    if (!hasPassword) return "noPassword";
+    if (!isProtected) return "noPassword";
     const tokenHash = readToken(request);
     return tokenHash !== undefined && isSignedIn(database, tokenHash, Date.now())
       ? "signedIn"
@@ -31,13 +43,13 @@ export function createGate(database: Database, { hasPassword }: { hasPassword: b
   }
 
   function followSession(request: CookieRequest): () => boolean {
-    const tokenHash = hasPassword ? readToken(request) : undefined;
+    const tokenHash = isProtected ? readToken(request) : undefined;
     return () => tokenHash === undefined || isSignedIn(database, tokenHash, Date.now());
   }
 
   function isForeign(request: Request): boolean {
     const host = request.headers.get("host");
-    if (!hasPassword && !isLocalHost(host)) return true;
+    if (!isProtected && !isLocalHost(host)) return true;
     return !isFromThisSite({ host, origin: request.headers.get("origin") });
   }
 
@@ -55,7 +67,7 @@ export function createGate(database: Database, { hasPassword }: { hasPassword: b
     return protect<Path>((request, server) => {
       const handler = connect(request);
       if (handler === undefined) return refuse(404, "missing");
-      const tokenHash = hasPassword ? readToken(request) : undefined;
+      const tokenHash = isProtected ? readToken(request) : undefined;
       const data: SocketHandler = {
         ...handler,
         open(socket) {
@@ -82,6 +94,13 @@ export function createGate(database: Database, { hasPassword }: { hasPassword: b
     closeSockets((tokenHash) => !isSignedIn(database, tokenHash, now));
   }, SESSION_CHECK_MS);
 
+  function replaceSession(before: string | undefined, after: string) {
+    for (const [socket, tokenHash] of sockets) {
+      if (tokenHash === before) sockets.set(socket, after);
+      else socket.close(SESSION_ENDED_CLOSE_CODE);
+    }
+  }
+
   const routes = {
     "/api/session": {
       GET: (request: RouteRequest<"/api/session">) =>
@@ -92,22 +111,10 @@ export function createGate(database: Database, { hasPassword }: { hasPassword: b
         if (isForeign(request)) return refuse(403, "refused");
         const { password } = await readFields(request);
         const result = await signIn(database, {
-          password: typeof password === "string" ? password : "",
-          address: server.requestIP(request)?.address ?? "",
-          now: Date.now(),
+          password: toText(password),
+          ...from(request, server),
         });
-        if (!result.ok) {
-          return result.code === "throttled"
-            ? refuse(429, "throttled", { retryAt: result.retryAt })
-            : refuse(401, "wrongPassword");
-        }
-        request.cookies.set(COOKIE, result.token, {
-          httpOnly: true,
-          sameSite: "strict",
-          path: "/",
-          maxAge: LONGEST_COOKIE_SECONDS,
-        });
-        return done();
+        return result.ok ? handOver(request, result.token) : refusePassword(result);
       },
       DELETE: protect<"/api/session">((request) => {
         const tokenHash = readToken(request);
@@ -119,9 +126,49 @@ export function createGate(database: Database, { hasPassword }: { hasPassword: b
         return done();
       }),
     },
+    "/api/password": {
+      POST: protect<"/api/password">(async (request, server) => {
+        const { password, next } = await readFields(request);
+        const result = await changePassword(database, {
+          password: toText(password),
+          next: toText(next),
+          ...from(request, server),
+        });
+        if (!result.ok) return refusePassword(result);
+        replaceSession(readToken(request), hashToken(result.token));
+        if (!isProtected) onFirstPassword();
+        isProtected = true;
+        return handOver(request, result.token);
+      }),
+    },
   };
 
   return { protect, upgrade, followSession, routes, stop: () => clearInterval(sessionCheck) };
+}
+
+function toText(field: unknown): string {
+  return typeof field === "string" ? field : "";
+}
+
+function from(request: Request, server: Server) {
+  return { address: server.requestIP(request)?.address ?? "", now: Date.now() };
+}
+
+function handOver(request: CookieRequest, token: string): Response {
+  request.cookies.set(COOKIE, token, {
+    httpOnly: true,
+    sameSite: "strict",
+    path: "/",
+    maxAge: LONGEST_COOKIE_SECONDS,
+  });
+  return done();
+}
+
+function refusePassword(result: Extract<PasswordResult, { ok: false }>): Response {
+  if (result.code === "throttled") return refuse(429, "throttled", { retryAt: result.retryAt });
+  return result.code === "passwordLength"
+    ? refuse(422, "passwordLength")
+    : refuse(401, "wrongPassword");
 }
 
 function readToken(request: CookieRequest): string | undefined {

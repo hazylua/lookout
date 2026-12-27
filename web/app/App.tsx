@@ -5,7 +5,7 @@ import { useIsConnectionLost } from "../live";
 import { MediaToolsNotice } from "../media-tools";
 import { usePath } from "../navigation";
 import { Button, Notice, PageNotices } from "../self";
-import { OnlyHereNotice, SignInPage, useSession } from "../session";
+import { type Session, SignInPage, useSession } from "../session";
 import { ShortcutsDialog, useShortcuts } from "../shortcuts";
 import { BlockedNotice, MuteButton, toggleMute, useZoneSounds } from "../sounds";
 import { readStreamId, StreamPage, StreamsPage, useStreams } from "../streams";
@@ -28,7 +28,7 @@ export function App() {
   return <SignedIn session={session} />;
 }
 
-function SignedIn({ session }: { session: ReturnType<typeof useSession> }) {
+function SignedIn({ session }: { session: Session }) {
   const path = usePath();
   const health = useHealth();
   const list = useStreams();
@@ -74,7 +74,6 @@ function SignedIn({ session }: { session: ReturnType<typeof useSession> }) {
       ) : null}
       {health.state === "loaded" ? <MediaToolsNotice tools={health.mediaTools} /> : null}
       {areSoundsUsed ? <BlockedNotice /> : null}
-      {session.state === "noPassword" && streamId === undefined ? <OnlyHereNotice /> : null}
     </>
   );
   return (
@@ -102,7 +101,7 @@ function SignedIn({ session }: { session: ReturnType<typeof useSession> }) {
         {path === "/styles" ? (
           <StyleSheetPage />
         ) : path === "/settings" ? (
-          <SettingsPage canSignOut={session.state === "signedIn"} onSignedOut={refresh} />
+          <SettingsPage session={session} />
         ) : path === "/alerts" ? (
           <EventsPage />
         ) : streamId === undefined ? (

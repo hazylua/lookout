@@ -10,21 +10,20 @@ You need [Bun](https://bun.sh) 1.4.5 or later and [ffmpeg](#install-ffmpeg).
 
 ```sh
 bun install
-bun run password
 bun run start
 ```
 
-`bun run password` asks for the password you'll sign in with, 15 characters or more. Without one, lookout answers only on this computer. Running it again changes the password and signs every browser out.
-
-`bun run start` prints the addresses lookout answers on: `http://localhost:7878` on this computer, and one like `http://192.168.0.12:7878` for each network it's on.
+Then open `http://localhost:7878`.
 
 `bun run dev` does the same for development: it restarts when the server's code changes and updates the open page when the app's does.
 
 ### On a phone
 
-Connect the phone to the same Wi-Fi and open the second address. If it doesn't load, the computer's firewall is probably blocking it. Windows asks the first time; choose private networks.
+Only this computer can open lookout until you set a password in Settings, 15 characters or more. Settings then shows an address like `http://192.168.0.12:7878`. Connect the phone to the same Wi-Fi and open it there. If it doesn't load, the computer's firewall is probably blocking it. Windows asks the first time; choose private networks.
 
 lookout speaks plain HTTP, so the password can be read by someone listening on the same network. To use it away from home, connect through a VPN such as [Tailscale](https://tailscale.com). Don't forward its port on your router. To keep it to this computer, set `HOST=127.0.0.1`.
+
+Changing the password in Settings signs every other browser out. If you forget it, stop lookout, run `bun run password` to set a new one, and start lookout again.
 
 ## Add a camera
 

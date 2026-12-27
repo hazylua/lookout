@@ -22,7 +22,6 @@ if (applied.length > 0) log.info("database.migrated", { migrations: applied });
 const mediaTools = await detectMediaTools(config.toolPaths);
 for (const tool of listUnusable(mediaTools)) log.warn("mediaTool.unusable", tool);
 
-const protectedByPassword = hasPassword(database);
 const server = startServer({
   host: config.host,
   port: config.port,
@@ -31,15 +30,14 @@ const server = startServer({
   dataDir: config.dataDir,
   mediaTools,
   toolPaths: { ffmpeg: "ffmpeg", ffprobe: "ffprobe", ...config.toolPaths },
-  hasPassword: protectedByPassword,
 });
 
-const host = protectedByPassword ? config.host : "127.0.0.1";
-console.log(`lookout\n  ${listAddresses(host, server.port, networkInterfaces()).join("\n  ")}`);
-if (!protectedByPassword) {
-  console.log("Only this computer can open it until you set a password: bun run password");
+const { host, port } = server;
+console.log(`lookout\n  ${listAddresses(host, port, networkInterfaces()).join("\n  ")}`);
+if (!hasPassword(database)) {
+  console.log("Only this computer can open it until you set a password in Settings.");
 }
-log.info("server.started", { host, port: server.port });
+log.info("server.started", { host, port });
 
 let stopping = false;
 async function stop() {
