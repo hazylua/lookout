@@ -1,6 +1,10 @@
 import { afterEach, expect, test } from "bun:test";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 
 import type { MediaTools } from "../../shared/media-tools";
+import { setPassword } from "../auth";
 import { migrate, openDatabase } from "../shared/database";
 import { MIGRATIONS } from "./migrations";
 import { startServer } from "./server";
@@ -9,35 +13,56 @@ const FOUND: MediaTools = {
   ffmpeg: { state: "found", version: "7.1" },
   ffprobe: { state: "found", version: "7.1" },
 };
+const PASSWORD = "correct horse battery";
 
-const started: ReturnType<typeof startServer>[] = [];
+const cleanups: (() => Promise<void>)[] = [];
+afterEach(async () => {
+  await Promise.all(cleanups.splice(0).map((cleanUp) => cleanUp()));
+});
 
-function start(mediaTools: MediaTools) {
+async function start({ mediaTools = FOUND, password = "" } = {}) {
+  const dataDir = mkdtempSync(join(tmpdir(), "lookout-"));
   const database = openDatabase(":memory:");
   migrate(database, MIGRATIONS);
+  if (password !== "") await setPassword(database, password);
   const server = startServer({
     host: "127.0.0.1",
     port: 0,
     development: false,
     database,
+    dataDir,
     mediaTools,
+    toolPaths: { ffmpeg: "no-such-ffmpeg", ffprobe: "no-such-ffprobe" },
+    hasPassword: password !== "",
   });
-  started.push(server);
-  return { database, get: (path: string) => fetch(new URL(path, server.url)) };
+  cleanups.push(async () => {
+    await server.stop();
+    rmSync(dataDir, { recursive: true, force: true });
+  });
+  const address = `http://127.0.0.1:${server.port}`;
+  const send = (path: string, init?: RequestInit) => fetch(address + path, init);
+  const signIn = (text: string) =>
+    send("/api/session", { method: "POST", body: JSON.stringify({ password: text }) });
+  return { database, address, send, signIn };
 }
 
-afterEach(async () => {
-  await Promise.all(started.splice(0).map((server) => server.stop(true)));
-});
+function failure(code: string) {
+  return [422, { error: { code } }];
+}
+
+function readCookie(response: Response): string {
+  return response.headers.get("set-cookie")?.split(";")[0] ?? "";
+}
 
 test("is healthy with a database and both tools", async () => {
-  const response = await start(FOUND).get("/health");
+  const response = await (await start()).send("/health");
   expect(response.status).toBe(200);
   expect(await response.json()).toEqual({ status: "ok", database: "ok", mediaTools: FOUND });
 });
 
 test("is degraded, and still serves, without ffmpeg", async () => {
-  const response = await start({ ...FOUND, ffmpeg: { state: "missing" } }).get("/health");
+  const mediaTools: MediaTools = { ...FOUND, ffmpeg: { state: "missing" } };
+  const response = await (await start({ mediaTools })).send("/health");
   expect(response.status).toBe(200);
   expect(await response.json()).toMatchObject({
     status: "degraded",
@@ -46,19 +71,109 @@ test("is degraded, and still serves, without ffmpeg", async () => {
 });
 
 test("answers 503 when the database doesn't", async () => {
-  const { database, get } = start(FOUND);
+  const { database, send } = await start();
   database.close();
-  const response = await get("/health");
+  const response = await send("/health");
   expect(response.status).toBe(503);
   expect(await response.json()).toMatchObject({ status: "failed", database: "failed" });
 });
 
 test("serves the app on its pages and 404 elsewhere", async () => {
-  const { get } = start(FOUND);
-  for (const path of ["/", "/styles"]) {
-    const response = await get(path);
+  const { send } = await start();
+  for (const path of ["/", "/streams/1", "/settings", "/styles"]) {
+    // oxlint-disable-next-line no-await-in-loop -- one page at a time
+    const response = await send(path);
     expect(response.status).toBe(200);
     expect(response.headers.get("content-type")).toStartWith("text/html");
   }
-  expect((await get("/nowhere")).status).toBe(404);
+  expect((await send("/nowhere")).status).toBe(404);
+});
+
+test("asks for the password everywhere but the page, the sign-in and health", async () => {
+  const { send, address } = await start({ password: PASSWORD });
+  const closed: [string, string][] = [
+    ["GET", "/api/streams"],
+    ["POST", "/api/streams"],
+    ["PATCH", "/api/streams/1"],
+    ["DELETE", "/api/streams/1"],
+    ["POST", "/api/streams/1/retry"],
+    ["GET", "/api/streams/1/thumbnail"],
+    ["GET", "/api/streams/1/mjpeg"],
+    ["GET", "/ws"],
+    ["GET", "/ws/video/1"],
+    ["DELETE", "/api/session"],
+  ];
+  const answers = await Promise.all(closed.map(([method, path]) => send(path, { method })));
+  expect(answers.map((answer) => answer.status)).toEqual(closed.map(() => 401));
+  expect(await (await send("/api/session")).json()).toEqual({ state: "signedOut" });
+  expect((await fetch(`${address}/health`)).status).toBe(200);
+});
+
+test("signs in with the password and out again", async () => {
+  const { send, signIn } = await start({ password: PASSWORD });
+  expect((await signIn("wrong")).status).toBe(401);
+
+  const signedIn = await signIn(PASSWORD);
+  expect(signedIn.status).toBe(204);
+  expect(signedIn.headers.get("set-cookie")).toMatch(/HttpOnly/i);
+  expect(signedIn.headers.get("set-cookie")).toMatch(/SameSite=Strict/i);
+  const headers = { cookie: readCookie(signedIn) };
+  expect((await send("/api/streams", { headers })).status).toBe(200);
+  expect(await (await send("/api/session", { headers })).json()).toEqual({ state: "signedIn" });
+
+  expect((await send("/api/session", { method: "DELETE", headers })).status).toBe(204);
+  expect((await send("/api/streams", { headers })).status).toBe(401);
+});
+
+test("a new password ends every session", async () => {
+  const { database, send, signIn } = await start({ password: PASSWORD });
+  const headers = { cookie: readCookie(await signIn(PASSWORD)) };
+  await setPassword(database, "another long password");
+  expect((await send("/api/streams", { headers })).status).toBe(401);
+});
+
+test("counts wrong passwords sent at the same time", async () => {
+  const { signIn } = await start({ password: PASSWORD });
+  const answers = await Promise.all(Array.from({ length: 12 }, () => signIn("wrong")));
+  const statuses = answers.map((answer) => answer.status).toSorted();
+  expect(statuses).toEqual([...Array(5).fill(401), ...Array(7).fill(429)]);
+  expect((await signIn(PASSWORD)).status).toBe(429);
+});
+
+test("without a password, refuses requests for another name and from other sites", async () => {
+  const { send, address } = await start();
+  expect((await send("/api/streams")).status).toBe(200);
+  const renamed = await send("/api/streams", { headers: { host: "evil.example" } });
+  expect(renamed.status).toBe(403);
+  const foreign = await send("/api/streams", {
+    method: "POST",
+    headers: { origin: "https://evil.example" },
+  });
+  expect(foreign.status).toBe(403);
+  expect((await send("/api/streams", { headers: { origin: address } })).status).toBe(200);
+});
+
+test("a signed-out browser loses its open connection", async () => {
+  const { address, send, signIn } = await start({ password: PASSWORD });
+  const headers = { cookie: readCookie(await signIn(PASSWORD)) };
+  const socket = new WebSocket(`${address.replace("http", "ws")}/ws`, { headers } as never);
+  await new Promise((resolve) => socket.addEventListener("open", resolve));
+  const closed = new Promise<number>((resolve) => {
+    socket.addEventListener("close", (event) => resolve(event.code));
+  });
+  await send("/api/session", { method: "DELETE", headers });
+  expect(await closed).toBe(4001);
+});
+
+test("says why a stream can't be added", async () => {
+  const { send } = await start();
+  const add = async (body: unknown) => {
+    const response = await send("/api/streams", { method: "POST", body: JSON.stringify(body) });
+    return [response.status, await response.json()];
+  };
+  expect(await add({ name: " ", address: "rtsp://cam/x" })).toEqual(failure("nameLength"));
+  expect(await add({ name: "Door", address: "http://cam/x" })).toEqual(failure("address"));
+  expect(await add({ name: "Door", address: "rtsp://cam/x" })).toEqual(failure("toolMissing"));
+  expect(await add("not an object")).toEqual(failure("nameLength"));
+  expect(await (await send("/api/streams")).json()).toEqual([]);
 });

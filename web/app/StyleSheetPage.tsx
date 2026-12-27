@@ -8,6 +8,7 @@ import {
   Dialog,
   Field,
   Notice,
+  PageHead,
   Panel,
   Select,
   Slider,
@@ -19,6 +20,10 @@ import {
 export function StyleSheetPage() {
   return (
     <>
+      <PageHead
+        title={t("styles.title")}
+        back={{ href: "/settings", label: t("settings.title") }}
+      />
       <Panel title={t("styles.zoneColors")} titleId="zone-colors" body="flush">
         <ul className="zone-colors" data-mode="dark">
           {ZONE_COLOR_NAMES.map((name) => (

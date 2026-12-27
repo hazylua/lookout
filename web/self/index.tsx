@@ -71,7 +71,7 @@ export function Button({
       {...rest}
     >
       {icon === undefined ? null : <Icon scope="button" name="icon" glyph={icon} />}
-      <span {...part("button", "label")}>{children}</span>
+      {children === undefined ? null : <span {...part("button", "label")}>{children}</span>}
     </button>
   );
 }
@@ -335,6 +335,32 @@ export function Field({
   );
 }
 
+export function PageHead({
+  title,
+  back,
+  actions,
+}: {
+  title: ReactNode;
+  back?: { href: string; label: string } | undefined;
+  actions?: ReactNode;
+}) {
+  return (
+    <div {...part("workbench-frame", "page-head")}>
+      <div {...part("workbench-frame", "heading")}>
+        {back === undefined ? null : (
+          <a className="page-back" href={back.href}>
+            {back.label}
+          </a>
+        )}
+        <h1 {...part("workbench-frame", "title")}>{title}</h1>
+      </div>
+      {actions === undefined ? null : (
+        <div {...part("workbench-frame", "page-actions")}>{actions}</div>
+      )}
+    </div>
+  );
+}
+
 export function EmptyState({
   icon,
   title,
@@ -541,11 +567,19 @@ export function Statusarea({
   );
 }
 
-export function Wordmark({ held, label }: { held?: string | undefined; label: string }) {
+export function Wordmark({
+  size = "title",
+  held,
+  label,
+}: {
+  size?: "title" | "display";
+  held?: string | undefined;
+  label: string;
+}) {
   return (
     <a
       {...part("wordmark", "container")}
-      data-size="title"
+      data-size={size}
       data-held={held}
       href="/"
       aria-label={label}

@@ -3,13 +3,49 @@
     "pageTitle": "{{page}} · lookout",
     "home": "lookout, streams",
     "navigation": "Main",
-    "sidebar": "Places",
     "serverFailed": "Couldn't load lookout's status",
-    "serverUnreachable": "The server didn't answer."
+    "connectionLost": "Not connected to lookout",
+    "databaseFailed": "lookout's database didn't answer."
+  },
+  "session": {
+    "signIn": "Sign in",
+    "command": "unlock lookout",
+    "password": "Password",
+    "showPassword": "Show password",
+    "missingPassword": "Enter the password.",
+    "signOut": "Sign out",
+    "onlyHere": "Only this computer can open lookout",
+    "setPassword": "To open it from your phone, set a password with this command, then restart lookout:"
   },
   "streams": {
     "title": "Streams",
-    "empty": "No streams"
+    "empty": "No streams",
+    "add": "Add stream",
+    "edit": "Edit stream",
+    "delete": "Delete stream",
+    "deleteTitle": "Delete “{{name}}”",
+    "deleteBody": "This will permanently delete the stream from lookout.",
+    "name": "Name",
+    "address": "RTSP address",
+    "checking": "Connecting…",
+    "loadFailed": "Couldn't load the streams",
+    "gone": "Stream not found",
+    "loading": "Loading video…",
+    "play": "Play",
+    "retry": "Try again",
+    "fps": "{{fps}} fps",
+    "converted": "lookout converts this video while someone watches, which keeps its computer busier. To avoid that, set the camera to H.264.",
+    "states": {
+      "connecting": "Connecting",
+      "live": "Live",
+      "reconnecting": "Reconnecting",
+      "error": "Not connected"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "session": "This device",
+    "design": "Design"
   },
   "mediaTools": {
     "title": "{{names}} can't run",
@@ -20,6 +56,30 @@
     "guide": "How to install ffmpeg",
     "exited": "{{name}}: exit code {{code}}",
     "unrecognized": "{{name}}: {{path}} is another program"
+  },
+  "errors": {
+    "offline": "lookout didn't answer.",
+    "http": "The request failed: HTTP {{status}}.",
+    "signedOut": "You're signed out.",
+    "wrongPassword": "Wrong password.",
+    "throttled": "Too many wrong passwords. Try again after {{time}}.",
+    "missing": "The stream was deleted.",
+    "nameLength": "Enter a name.",
+    "address": "Enter an address like rtsp://user:password@192.168.1.20:554/stream1",
+    "addressMasked": "Replace each ••• with the real user name, password or token.",
+    "refused": "lookout doesn't accept requests from this page's address.",
+    "unauthorized": "The camera denied access. Check the user name and password in the address.",
+    "unreachable": "Couldn't reach the camera over the network.",
+    "notFound": "The camera answered 404: it has no such stream.",
+    "timedOut": "Timed out waiting for video.",
+    "stalled": "The video stopped arriving.",
+    "ended": "ffmpeg stopped without an error message.",
+    "noVideo": "The stream has no video.",
+    "unsupportedCodec": "ffmpeg can't read this video format.",
+    "toolMissing": "ffmpeg or ffprobe couldn't be started.",
+    "failed": "ffmpeg: {{detail}}",
+    "connectionRefused": "The camera refused the connection.",
+    "unknownHost": "The host name wasn't found."
   },
   "styles": {
     "title": "Style sheet",
@@ -59,7 +119,7 @@
       "panelTitle": "Front door",
       "panelBody": "Last triggered at 16:47",
       "open": "Delete stream",
-      "dialogTitle": "Delete “Front door”?",
+      "dialogTitle": "Delete “Front door”",
       "dialogBody": "This will permanently delete its 3 zones.",
       "save": "Save zone",
       "saved": "Zone saved",
@@ -83,6 +143,9 @@
   },
   "shared": {
     "cancel": "Cancel",
-    "close": "Close"
+    "close": "Close",
+    "save": "Save",
+    "edit": "Edit",
+    "delete": "Delete"
   }
 }
