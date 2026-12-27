@@ -12,6 +12,7 @@ export type Zone = {
   cooldown: number;
   enabled: boolean;
   tags: readonly string[];
+  soundId: number | null;
 };
 
 export type ZoneFields = Omit<Zone, "id" | "streamId">;
@@ -26,7 +27,13 @@ export const ZONE_LIMITS = {
   sensitivity: 100,
 } as const;
 
-export const ZONE_DEFAULTS = { sensitivity: 50, cooldown: 10, enabled: true, tags: [] } as const;
+export const ZONE_DEFAULTS = {
+  sensitivity: 50,
+  cooldown: 10,
+  enabled: true,
+  tags: [],
+  soundId: null,
+} as const;
 
 const SMALLEST_AREA = 0.0002;
 

@@ -2,6 +2,7 @@ import { useState } from "react";
 
 import type { Stream } from "../../shared/streams";
 import { describeError, type RequestError, send } from "../api";
+import { RecentEvents } from "../events";
 import { navigate } from "../navigation";
 import { Button, Dialog, EmptyState, Notice, PageHead } from "../self";
 import { t } from "../text";
@@ -37,6 +38,15 @@ function LoadedStream({ stream, reload }: { stream: Stream; reload: () => Promis
         back={{ href: "/", label: t("streams.title") }}
         actions={
           <>
+            <Button
+              variant="ghost"
+              icon={stream.muted ? "volume-x" : "volume-2"}
+              onClick={() =>
+                void send("PATCH", `/api/streams/${stream.id}`, { muted: !stream.muted })
+              }
+            >
+              {stream.muted ? t("streams.unmute") : t("streams.mute")}
+            </Button>
             <Button variant="secondary" icon="pencil" onClick={() => setDialog("edit")}>
               {t("streams.edit")}
             </Button>
@@ -68,6 +78,7 @@ function LoadedStream({ stream, reload }: { stream: Stream; reload: () => Promis
           {stream.converted && stream.codec !== "h264" ? (
             <Notice tone="warning">{t("streams.converted")}</Notice>
           ) : null}
+          {zones.isEditing ? null : <RecentEvents stream={stream.id} />}
         </div>
         <ZonePanel stream={stream.id} editor={zones} />
       </div>

@@ -1,6 +1,6 @@
 # Architecture plan
 
-How lookout is put together. M0 to M3 are built; the rest is what M4 and M5 build.
+How lookout is put together. M0 to M4 are built; M5 is what's left.
 
 ## Folders
 
@@ -89,32 +89,32 @@ One per page. Text frames are JSON, binary frames are below. Integers are little
 A level byte is the charge level × 255. A stream has at most 255 zones. Decoders reject an unknown type and a length that doesn't match.
 
 - Client to server: `{"type":"subscribe","streams":[1,2]}`, which replaces the last list. `{"type":"debug","on":true}` asks for each zone's raw motion, 5 times a second.
-- Server to client: `{"type":"changed","what":"zones","stream":1}`, so other tabs load it again. `{"type":"debug","stream":1,"zones":[{"zone":4,"moving":0.03,"needed":0.02}]}` with the raw motion.
+- Server to client: `{"type":"changed","what":"zones","stream":1}`, so other tabs load it again. `what` can also be `streams`, `sounds` or `events`. `{"type":"debug","stream":1,"zones":[{"zone":4,"moving":0.03,"needed":0.02}]}` with the raw motion.
 
 `LEVELS` goes only to subscribers of that stream, 15 times a second while a level is above 0, and once at 0. `TRIGGER` and `STATUS` go to every page, because every open page plays the sound.
 
 ## REST
 
-JSON under `/api`: `streams`, `recorder`, `streams/:id/zones`, `zones/:id`, `tags`, `sounds`, `events`, `settings`. A sound is uploaded as the raw body, with its name in the query. Errors are `{"error":{"code":"streams.unauthorized"}}`; the app has the words.
+JSON under `/api`: `streams`, `recorder`, `streams/:id/zones`, `zones`, `tags`, `sounds`, `events`, `events/filters`, `events/storage`. A sound is uploaded as the raw body, with its name in the query. Deleting a sound that zones use needs `?replacement=` with another sound's id or `none`. Errors are `{"error":{"code":"streams.unauthorized"}}`; the app has the words.
 
 A stream's address leaves the server with its user name and password masked, in responses and logs. Requests that change something, and WebSockets, are refused when they come from another site's page.
 
 ## Data
 
-| Table              | Columns                                                                                                  |
-| ------------------ | -------------------------------------------------------------------------------------------------------- |
-| `streams`          | id, name, address, detection_address, transport, codec, width, height, fps, converted, muted, created_at |
-| `zones`            | id, stream_id, label, points (JSON, 0 to 1), color, sensitivity, cooldown_s, enabled, sound_id           |
-| `tags`             | id, name                                                                                                 |
-| `zone_tags`        | zone_id, tag_id                                                                                          |
-| `sounds`           | id, file, name, created_at                                                                               |
-| `events`           | id, stream_id, zone_id, stream_name, zone_label, tags (JSON), triggered_at, snapshot                     |
-| `settings`         | key, value                                                                                               |
-| `sessions`         | token_hash, created_at, expires_at                                                                       |
-| `sign_in_attempts` | id, address, succeeded, attempted_at                                                                     |
-| `migrations`       | id, applied_at                                                                                           |
+| Table              | Columns                                                                                                          |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| `streams`          | id, name, address, detection_address, transport, codec, width, height, fps, converted, muted, created_at         |
+| `zones`            | id, stream_id, label, points (JSON, 0 to 1), color, sensitivity, cooldown_s, enabled, sound_id                   |
+| `tags`             | id, name                                                                                                         |
+| `zone_tags`        | zone_id, tag_id                                                                                                  |
+| `sounds`           | id, name, file, format, created_at                                                                               |
+| `events`           | id, stream_id, zone_id, stream_name, zone_label, color, points (JSON), tags (JSON), triggered_at, snapshot_bytes |
+| `settings`         | key, value                                                                                                       |
+| `sessions`         | token_hash, created_at, expires_at                                                                               |
+| `sign_in_attempts` | id, address, succeeded, attempted_at                                                                             |
+| `migrations`       | id, applied_at                                                                                                   |
 
-Stream and zone ids are never used again after a delete and fit in 16 bits. An event keeps the names and tags it was triggered with, so the log still reads right after a zone is renamed or deleted. Passwords in stream addresses are stored as they are, in `data/` only.
+Stream and zone ids are never used again after a delete and fit in 16 bits. An event keeps the names, tags and outline it was triggered with, so the log still reads right after a zone is renamed or deleted. Passwords in stream addresses are stored as they are, in `data/` only.
 
 ## Detection
 
@@ -129,6 +129,14 @@ Sensitivity sets the pixel threshold (40 to 6 of 255), the share of the zone tha
 A frame takes 1 to 2 ms with four zones.
 
 These parts are plain functions of a frame, a state and the time passed, so tests run them on made-up frames.
+
+## Alerts
+
+At a trigger, the event is stored first, so its id goes out with the `TRIGGER` message, and the picture follows: ffmpeg turns the frame that triggered into a JPEG, one at a time, with at most 20 waiting. Files are `data/snapshots/<event id>.jpg`.
+
+Events older than the kept time, and those past the newest 20,000, are deleted at startup, every hour and when the setting changes. Files without an event are deleted at startup.
+
+Each page has one audio output and loads the sounds its zones use ahead of time. A zone's new alert stops its own last sound and leaves the others playing. Muting a device is stored in that browser, muting a stream in the database.
 
 ## Where this departs from the specification
 

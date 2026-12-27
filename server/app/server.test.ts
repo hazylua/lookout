@@ -80,7 +80,7 @@ test("answers 503 when the database doesn't", async () => {
 
 test("serves the app on its pages and 404 elsewhere", async () => {
   const { send } = await start();
-  for (const path of ["/", "/streams/1", "/settings", "/styles"]) {
+  for (const path of ["/", "/streams/1", "/alerts", "/settings", "/styles"]) {
     // oxlint-disable-next-line no-await-in-loop -- one page at a time
     const response = await send(path);
     expect(response.status).toBe(200);
@@ -99,6 +99,13 @@ test("asks for the password everywhere but the page, the sign-in and health", as
     ["POST", "/api/streams/1/retry"],
     ["GET", "/api/streams/1/thumbnail"],
     ["GET", "/api/streams/1/mjpeg"],
+    ["GET", "/api/zones"],
+    ["GET", "/api/sounds"],
+    ["POST", "/api/sounds"],
+    ["GET", "/api/sounds/1/file"],
+    ["GET", "/api/events"],
+    ["PATCH", "/api/events/storage"],
+    ["GET", "/api/events/1/snapshot"],
     ["GET", "/ws"],
     ["GET", "/ws/video/1"],
     ["DELETE", "/api/session"],

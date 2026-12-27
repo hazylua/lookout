@@ -79,6 +79,12 @@ function StreamTile({ stream }: { stream: Stream }) {
         <a className="stream-link" href={`/streams/${stream.id}`}>
           {stream.name}
         </a>
+        {stream.muted ? (
+          <span className="stream-muted">
+            <Icon scope="button" name="icon" glyph="volume-x" />
+            <span className="visually-hidden">{t("streams.muted")}</span>
+          </span>
+        ) : null}
         <StreamChip state={stream.state} />
       </div>
       {stream.failure === undefined ? null : (

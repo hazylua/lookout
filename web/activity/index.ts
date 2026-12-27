@@ -10,9 +10,8 @@ export function useGlows(stream: number, paint: (glows: ReadonlyMap<number, Glow
   const [painter] = useState(() => new Painter());
   useEffect(() => painter.start((glows) => paintNow(glows)), [painter]);
   useEffect(() => watchStream(stream), [stream]);
-  const [onLive] = useState(() => (event: LiveEvent) => painter.receive(event));
   useEffect(() => painter.follow(stream), [painter, stream]);
-  useLive(onLive);
+  useLive((event) => painter.receive(event));
 }
 
 class Painter {

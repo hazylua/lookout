@@ -28,12 +28,14 @@ export type Stream = {
   height: number;
   fps: number | null;
   converted: boolean;
+  muted: boolean;
   state: StreamState;
   failure?: StreamFailure;
   thumbnailAt?: number;
 };
 
 export type StreamInput = { name: string; address: string; channel?: number };
+export type StreamChanges = { name?: string; address?: string; muted?: boolean };
 
 export type RecorderCamera = {
   channel: number;

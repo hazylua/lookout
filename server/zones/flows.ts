@@ -10,6 +10,7 @@ import {
   insertZone,
   listTags,
   listZones,
+  replaceSound,
   updateZone,
 } from "./store";
 
@@ -18,18 +19,22 @@ export type ZoneResult = { ok: true; zone: Zone } | { ok: false; code: ApiErrorC
 type ZonesParts = {
   database: Database;
   hasStream: (id: number) => boolean;
+  hasSound: (id: number) => boolean;
   onChange: (streamId: number) => void;
 };
 
 export type Zones = ReturnType<typeof createZones>;
 
-export function createZones({ database, hasStream, onChange }: ZonesParts) {
+export function createZones({ database, hasStream, hasSound, onChange }: ZonesParts) {
   function saved(id: number): ZoneResult {
     const zone = findZone(database, id);
     if (zone === undefined) return { ok: false, code: "zoneMissing" };
     onChange(zone.streamId);
     return { ok: true, zone };
   }
+
+  const isMissingSound = (soundId: number | null | undefined) =>
+    typeof soundId === "number" && !hasSound(soundId);
 
   return {
     list: (streamId?: number) => listZones(database, streamId),
@@ -39,6 +44,7 @@ export function createZones({ database, hasStream, onChange }: ZonesParts) {
       if (!hasStream(streamId)) return { ok: false, code: "missing" };
       const read = readNewZone(input);
       if (!read.ok) return read;
+      if (isMissingSound(read.fields.soundId)) return { ok: false, code: "soundMissing" };
       if (countZones(database, streamId) >= ZONE_LIMITS.perStream) {
         return { ok: false, code: "zoneCount" };
       }
@@ -50,8 +56,19 @@ export function createZones({ database, hasStream, onChange }: ZonesParts) {
       if (zone === undefined) return { ok: false, code: "zoneMissing" };
       const read = readZoneChanges(input);
       if (!read.ok) return read;
+      if (isMissingSound(read.fields.soundId)) return { ok: false, code: "soundMissing" };
       updateZone(database, id, { ...zone, ...read.fields });
       return saved(id);
+    },
+
+    replaceSound(soundId: number, replacement: number | null) {
+      const streams = new Set(
+        listZones(database)
+          .filter((zone) => zone.soundId === soundId)
+          .map((zone) => zone.streamId),
+      );
+      replaceSound(database, soundId, replacement);
+      for (const stream of streams) onChange(stream);
     },
 
     remove(id: number): boolean {

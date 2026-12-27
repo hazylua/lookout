@@ -1,4 +1,4 @@
-import type { StreamInput } from "../../shared/streams";
+import type { StreamChanges, StreamInput } from "../../shared/streams";
 import type { Gate } from "../auth";
 import { done, readFields, readId, refuse, reply } from "../shared/http";
 import type { Refusal, StreamResult, Streams } from "./flows";
@@ -13,8 +13,9 @@ export function streamRoutes(streams: Streams, { protect, upgrade }: Gate) {
       GET: protect<"/api/streams">(() => reply(streams.list())),
       POST: protect<"/api/streams">(async (request, server) => {
         server.timeout(request, LONGEST_ADDRESS_CHECK_SECONDS);
-        const { name = "", address = "", ...channel } = readInput(await readFields(request));
-        return answer(await streams.add({ name, address, ...channel }), 201);
+        const { name = "", address = "", channel } = readInput(await readFields(request));
+        const input = { name, address, ...(channel === undefined ? {} : { channel }) };
+        return answer(await streams.add(input), 201);
       }),
     },
     "/api/streams/:id": {
@@ -70,11 +71,14 @@ export function streamRoutes(streams: Streams, { protect, upgrade }: Gate) {
   };
 }
 
-function readInput(fields: Readonly<Record<string, unknown>>): Partial<StreamInput> {
-  const { name, address, channel } = fields;
+function readInput(
+  fields: Readonly<Record<string, unknown>>,
+): StreamChanges & Partial<StreamInput> {
+  const { name, address, channel, muted } = fields;
   return {
     ...(typeof name === "string" ? { name } : {}),
     ...(typeof address === "string" ? { address } : {}),
+    ...(typeof muted === "boolean" ? { muted } : {}),
     ...(typeof channel === "number" && Number.isSafeInteger(channel) ? { channel } : {}),
   };
 }

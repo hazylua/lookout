@@ -2,7 +2,7 @@
 
 Watches your cameras for movement in the zones you draw over the picture, and plays a sound when something is there. It runs on a computer at home and opens in any browser on the same network, phones included.
 
-It's in development. So far you can add cameras, or import all of a recorder's, watch them live, draw zones over the picture and see a zone light up when something moves in it. Sounds and an event log come next. The architecture is in [docs/PLAN.md](docs/PLAN.md).
+It's in development. So far you can add cameras, or import all of a recorder's, watch them live and draw zones over the picture. When something moves in a zone, it lights up, plays its sound on every open page and saves a picture of the moment. The architecture is in [docs/PLAN.md](docs/PLAN.md).
 
 ## Run it
 
@@ -85,6 +85,20 @@ To set it, turn on "Show how much is moving" below the zones and walk through th
 Light that changes slowly, the camera adjusting its exposure and its switch to night mode don't count as movement. Something that stops in a zone becomes part of the background after a few seconds.
 
 lookout looks for movement with no page open too, up to 15 times a second.
+
+## Sounds
+
+Import MP3, WAV, OGG or M4A files in Settings or beside a zone's "Sound", then choose one for the zone. An alert plays it on every open lookout page.
+
+- **The first click.** Browsers keep a page silent until someone clicks or taps on it. lookout shows "Your browser is blocking lookout's sounds" until then.
+- **On a phone.** Keep lookout open and the screen on. A phone that locks or switches to another app stops the page, and its sounds with it.
+- **Muting.** The speaker beside the name, or at the bottom of the sidebar, mutes only the device you're on. "Mute on all devices", on a stream's page, mutes that stream everywhere.
+
+## Alerts
+
+Every alert is saved with the picture that caused it, whether a page is open or not. Alerts lists them by day, with filters for stream, zone and tag, and a stream's page shows its last 6.
+
+lookout deletes alerts after 30 days. To change that, go to Settings, Alerts. It never keeps more than the newest 20,000, which take around 1 GB.
 
 ## Install ffmpeg
 

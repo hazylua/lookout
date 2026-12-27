@@ -4,11 +4,14 @@ import type { MediaTools } from "../../shared/media-tools";
 import page from "../../web/app/index.html";
 import { createGate } from "../auth";
 import { createDetection } from "../detection";
+import { createEvents, eventRoutes } from "../events";
 import { createLive } from "../live";
+import { encodeJpeg } from "../media-tools";
 import { answersQueries } from "../shared/database";
 import { reply } from "../shared/http";
 import { log } from "../shared/log";
 import type { SocketHandler } from "../shared/sockets";
+import { createSounds, soundRoutes } from "../sounds";
 import { createStreams, streamRoutes, type StreamTools } from "../streams";
 import { createZones, zoneRoutes } from "../zones";
 import { buildHealth } from "./health";
@@ -43,13 +46,32 @@ export function startServer(parts: ServerParts) {
   const zones = createZones({
     database,
     hasStream: streams.has,
+    hasSound: (id) => sounds.has(id),
     onChange(stream) {
       detection.reloadZones(stream);
       live.broadcast({ type: "changed", what: "zones", stream });
     },
   });
 
-  let events = 0;
+  const sounds = createSounds({
+    database,
+    dataDir,
+    listUses: (soundId) =>
+      zones
+        .list()
+        .filter((zone) => zone.soundId === soundId)
+        .map((zone) => ({ zone: zone.label, stream: streams.nameOf(zone.streamId) })),
+    replaceInZones: zones.replaceSound,
+    onChange: () => live.broadcast({ type: "changed", what: "sounds" }),
+  });
+
+  const events = createEvents({
+    database,
+    dataDir,
+    encodePicture: (frame, size) => encodeJpeg(parts.toolPaths.ffmpeg, frame, size),
+    onChange: () => live.broadcast({ type: "changed", what: "events" }),
+  });
+
   const detection = createDetection({
     listZones: zones.list,
     onLevels: (stream, readings) =>
@@ -65,15 +87,15 @@ export function startServer(parts: ServerParts) {
           needed: neededShare,
         })),
       ),
-    onTrigger(zone, { time }) {
-      events += 1;
+    onTrigger(zone, frame) {
+      const event = events.record(zone, streams.nameOf(zone.streamId), frame);
       log.info("zone.triggered", { stream: zone.streamId, zone: zone.id });
       live.broadcastFrame({
         type: "trigger",
         stream: zone.streamId,
         zone: zone.id,
-        event: events,
-        time,
+        event,
+        time: frame.time,
       });
     },
   });
@@ -85,6 +107,7 @@ export function startServer(parts: ServerParts) {
     routes: {
       "/": page,
       "/streams/:id": page,
+      "/alerts": page,
       "/settings": page,
       "/styles": page,
       "/health": {
@@ -96,6 +119,8 @@ export function startServer(parts: ServerParts) {
       ...gate.routes,
       ...streamRoutes(streams, gate),
       ...zoneRoutes(zones, gate),
+      ...soundRoutes(sounds, gate),
+      ...eventRoutes(events, gate),
       "/ws": { GET: gate.upgrade<"/ws">(() => live.connect()) },
     },
     fetch: () => new Response(null, { status: 404 }),
@@ -108,6 +133,7 @@ export function startServer(parts: ServerParts) {
       perMessageDeflate: false,
     },
   });
+  events.start();
   streams.start();
 
   return {
@@ -115,6 +141,7 @@ export function startServer(parts: ServerParts) {
     async stop() {
       gate.stop();
       await Promise.all([streams.stop(), server.stop(true)]);
+      await events.stop();
     },
   };
 }

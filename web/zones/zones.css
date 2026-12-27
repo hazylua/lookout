@@ -24,6 +24,9 @@
   .stream-view {
     gap: calc(var(--size-space) * 3);
   }
+  .recent-events {
+    order: 1;
+  }
   .stream-view[data-editing="true"] .screen {
     position: sticky;
     inset-block-start: 0;

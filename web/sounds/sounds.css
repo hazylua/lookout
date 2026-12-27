@@ -1,0 +1,43 @@
+.sound-choice {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--size-space) * 2);
+}
+.sound-choice > :first-child {
+  flex: 1;
+}
+
+[data-body="flush"] [data-scope="notice"][data-part="container"] {
+  margin-block-end: calc(var(--size-space) * 3);
+  margin-inline: calc(var(--size-space) * 4);
+  inline-size: auto;
+}
+.sound-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sound-row {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--size-space) * 2);
+  min-block-size: 44px;
+  padding: calc(var(--size-space) * 1) calc(var(--size-space) * 4);
+  border-block-start: 1px solid var(--color-border);
+}
+.sound-name {
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sound-uses {
+  flex: 1 0 auto;
+  color: var(--color-text-muted);
+  font-size: var(--size-type-small);
+}
+.sound-zones {
+  margin: 0;
+  padding-inline-start: calc(var(--size-space) * 5);
+  overflow-wrap: anywhere;
+}

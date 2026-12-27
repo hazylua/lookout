@@ -553,10 +553,19 @@ export type DialogProps = {
   title: ReactNode;
   children: ReactNode;
   action: ReactNode;
+  size?: "wide" | undefined;
+  closeLabel?: string | undefined;
   onClose: () => void;
 };
 
-export function Dialog({ title, children, action, onClose }: DialogProps) {
+export function Dialog({
+  title,
+  children,
+  action,
+  size,
+  closeLabel = t("shared.cancel"),
+  onClose,
+}: DialogProps) {
   const page = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   useEffect(() => {
@@ -574,7 +583,7 @@ export function Dialog({ title, children, action, onClose }: DialogProps) {
         onClose();
       }}
     >
-      <div {...part("dialog", "container")} data-surface="desk">
+      <div {...part("dialog", "container")} data-surface="desk" data-size={size}>
         <div {...part("dialog", "head")}>
           <h2 {...part("dialog", "title")} id={titleId}>
             {title}
@@ -595,7 +604,7 @@ export function Dialog({ title, children, action, onClose }: DialogProps) {
         </div>
         <div {...part("dialog", "actions")}>
           <Button variant="secondary" held="dialog.secondary" onClick={onClose}>
-            {t("shared.cancel")}
+            {closeLabel}
           </Button>
           {action}
         </div>

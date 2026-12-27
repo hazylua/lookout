@@ -8,6 +8,7 @@ import {
   MAX_STREAM_NAME_LENGTH,
   type RecorderCamera,
   type Stream,
+  type StreamChanges,
   type StreamInput,
   type StreamState,
 } from "../../shared/streams";
@@ -109,6 +110,8 @@ export function createStreams({ database, dataDir, tools, onChange, ...listeners
 
     has: (id: number) => monitors.has(id),
 
+    nameOf: (id: number) => monitors.get(id)?.stored.name ?? "",
+
     list: (): Stream[] => [...monitors.values()].map((monitor) => monitor.describe()),
 
     async search(input: string): Promise<RecorderResult> {
@@ -139,21 +142,22 @@ export function createStreams({ database, dataDir, tools, onChange, ...listeners
       );
       if (!checked.ok) return checked;
       const { ok: _, ...details } = checked;
-      const monitor = open(insertStream(database, { name, ...details }));
+      const monitor = open(insertStream(database, { name, muted: false, ...details }));
       onChange();
       return { ok: true, stream: monitor.describe() };
     },
 
-    async edit(id: number, input: { name?: string; address?: string }): Promise<StreamResult> {
+    async edit(id: number, input: StreamChanges): Promise<StreamResult> {
       const monitor = monitors.get(id);
       if (monitor === undefined) return { ok: false, code: "missing" };
       const name = readName(input.name ?? monitor.stored.name);
       if (name === undefined) return { ok: false, code: "nameLength" };
+      const { muted = monitor.stored.muted } = input;
       const parsed = parseAddress(input.address ?? monitor.stored.address, monitor.stored.address);
       if (!parsed.ok) return { ok: false, code: parsed.reason };
 
       if (parsed.address === monitor.stored.address) {
-        monitor.rename(name);
+        monitor.relabel({ name, muted });
         updateStream(database, monitor.stored);
         onChange();
         return { ok: true, stream: monitor.describe() };
@@ -162,7 +166,7 @@ export function createStreams({ database, dataDir, tools, onChange, ...listeners
       if (!checked.ok) return checked;
       if (monitors.get(id) !== monitor) return { ok: false, code: "missing" };
       const { ok: _, ...details } = checked;
-      const replacement = await replace(monitor, { id, name, ...details });
+      const replacement = await replace(monitor, { id, name, muted, ...details });
       return { ok: true, stream: replacement.describe() };
     },
 

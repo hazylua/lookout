@@ -34,7 +34,7 @@ export function readZoneChanges(fields: Fields): ReadZone<Partial<ZoneFields>> {
     if (points === undefined) return { ok: false, code: "zoneShape" };
     changes.points = points;
   }
-  const { color, sensitivity, cooldown, enabled, tags } = fields;
+  const { color, sensitivity, cooldown, enabled, tags, soundId } = fields;
   const refused = { ok: false, code: "zoneSettings" } as const;
   if (color !== undefined) {
     if (typeof color !== "string" || !isZoneColor(color)) return refused;
@@ -51,6 +51,10 @@ export function readZoneChanges(fields: Fields): ReadZone<Partial<ZoneFields>> {
   if (enabled !== undefined) {
     if (typeof enabled !== "boolean") return refused;
     changes.enabled = enabled;
+  }
+  if (soundId !== undefined) {
+    if (soundId !== null && !isWholeUpTo(soundId, Number.MAX_SAFE_INTEGER)) return refused;
+    changes.soundId = soundId;
   }
   if (tags !== undefined) {
     const read = readTags(tags);
