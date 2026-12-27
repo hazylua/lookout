@@ -9,6 +9,7 @@ export type ApiErrorCode =
   | "nameLength"
   | "address"
   | "addressMasked"
+  | "noChannel"
   | "refused"
   | "zoneMissing"
   | "zoneShape"

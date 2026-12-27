@@ -43,3 +43,17 @@ export function readStreamId(path: string): number | undefined {
   const id = /^\/streams\/([1-9]\d*)$/.exec(path)?.[1];
   return id === undefined ? undefined : Number(id);
 }
+
+const FORM_ERRORS: ReadonlySet<string> = new Set([
+  "offline",
+  "http",
+  "signedOut",
+  "refused",
+  "missing",
+  "toolMissing",
+]);
+
+export function placeError({ code }: { code: string }): "name" | "address" | "form" {
+  if (code === "nameLength") return "name";
+  return FORM_ERRORS.has(code) ? "form" : "address";
+}

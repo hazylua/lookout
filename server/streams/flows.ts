@@ -4,14 +4,21 @@ import { rm } from "node:fs/promises";
 import { join } from "node:path";
 
 import type { ApiErrorCode } from "../../shared/api";
-import { MAX_STREAM_NAME_LENGTH, type Stream } from "../../shared/streams";
+import {
+  MAX_STREAM_NAME_LENGTH,
+  type RecorderCamera,
+  type Stream,
+  type StreamInput,
+} from "../../shared/streams";
 import { log } from "../shared/log";
 import type { SocketHandler } from "../shared/sockets";
 import { type Frame, Monitor } from "./monitor";
-import { probe, probeOver } from "./probe";
+import { probe, probeOver, type ProbeResult } from "./probe";
+import { searchRecorder } from "./recorder";
 import { guessSmallerStream, maskSecrets, parseAddress } from "./rules/address";
 import type { Tool } from "./rules/commands";
-import { isSameVideo } from "./rules/video";
+import { findChannel, isSameCamera, pickChannel } from "./rules/recorder";
+import { isFastEnoughToDetect, isSameVideo } from "./rules/video";
 import {
   deleteStream,
   insertStream,
@@ -30,9 +37,9 @@ export type StreamsParts = {
   onFrame?: (frame: Frame) => void;
 };
 
-export type StreamResult =
-  | { ok: true; stream: Stream }
-  | { ok: false; code: ApiErrorCode; detail?: string };
+export type Refusal = { ok: false; code: ApiErrorCode; detail?: string };
+export type StreamResult = { ok: true; stream: Stream } | Refusal;
+export type RecorderResult = { ok: true; cameras: RecorderCamera[] } | Refusal;
 
 export type Streams = ReturnType<typeof createStreams>;
 
@@ -73,18 +80,20 @@ export function createStreams({ database, dataDir, tools, onChange, onFrame }: S
 
   async function check(address: string) {
     const result = await probe(tools.ffprobe, address);
-    if (!result.ok) {
-      const { code, detail } = result.failure;
-      log.info("stream.checkFailed", { code });
-      return detail === undefined
-        ? { ok: false as const, code }
-        : { ok: false as const, code, detail: maskSecrets(detail, address) };
-    }
+    if (!result.ok) return refuseCheck(result, address);
     const { source, video } = result;
     const smaller = guessSmallerStream(address);
-    const answers =
-      smaller !== undefined && (await probeOver(tools.ffprobe, { ...source, address: smaller })).ok;
-    return { ok: true as const, ...source, ...video, detectionAddress: answers ? smaller : null };
+    const small =
+      smaller === undefined
+        ? undefined
+        : await probeOver(tools.ffprobe, { ...source, address: smaller });
+    const usesSmaller = small?.ok === true && isFastEnoughToDetect(small.video.fps, video.fps);
+    return {
+      ok: true as const,
+      ...source,
+      ...video,
+      detectionAddress: usesSmaller ? small.source.address : null,
+    };
   }
 
   return {
@@ -100,12 +109,32 @@ export function createStreams({ database, dataDir, tools, onChange, onFrame }: S
 
     list: (): Stream[] => [...monitors.values()].map((monitor) => monitor.describe()),
 
-    async add(input: { name: string; address: string }): Promise<StreamResult> {
+    async search(input: string): Promise<RecorderResult> {
+      const parsed = parseAddress(input);
+      if (!parsed.ok) return { ok: false, code: parsed.reason };
+      const { address } = parsed;
+      if (findChannel(address) === undefined) return { ok: false, code: "noChannel" };
+      const first = await probe(tools.ffprobe, address);
+      if (!first.ok) return refuseCheck(first, address);
+      const cameras = await searchRecorder(first, (source) => probeOver(tools.ffprobe, source));
+      const added = [...monitors.values()].map((monitor) => monitor.stored.address);
+      const isAdded = (channel: number) =>
+        added.some((other) => isSameCamera(other, pickChannel(address, channel)));
+      return {
+        ok: true,
+        cameras: cameras.map((camera) => ({ ...camera, isAdded: isAdded(camera.channel) })),
+      };
+    },
+
+    async add(input: StreamInput): Promise<StreamResult> {
       const name = readName(input.name);
       if (name === undefined) return { ok: false, code: "nameLength" };
       const parsed = parseAddress(input.address);
       if (!parsed.ok) return { ok: false, code: parsed.reason };
-      const checked = await check(parsed.address);
+      const { channel } = input;
+      const checked = await check(
+        channel === undefined ? parsed.address : pickChannel(parsed.address, channel),
+      );
       if (!checked.ok) return checked;
       const { ok: _, ...details } = checked;
       const monitor = open(insertStream(database, { name, ...details }));
@@ -172,6 +201,14 @@ export function createStreams({ database, dataDir, tools, onChange, onFrame }: S
       return monitors.get(id)?.openMjpeg(signal);
     },
   };
+}
+
+function refuseCheck({ failure }: ProbeResult & { ok: false }, address: string): Refusal {
+  const { code, detail } = failure;
+  log.info("stream.checkFailed", { code });
+  return detail === undefined
+    ? { ok: false, code }
+    : { ok: false, code, detail: maskSecrets(detail, address) };
 }
 
 function readName(text: string): string | undefined {

@@ -1,10 +1,11 @@
 import type { StreamInput } from "../../shared/streams";
 import type { Gate } from "../auth";
 import { done, readFields, readId, refuse, reply } from "../shared/http";
-import type { StreamResult, Streams } from "./flows";
+import type { Refusal, StreamResult, Streams } from "./flows";
 import { MJPEG_BOUNDARY } from "./rules/commands";
 
 const LONGEST_ADDRESS_CHECK_SECONDS = 60;
+const LONGEST_RECORDER_SEARCH_SECONDS = 240;
 
 export function streamRoutes(streams: Streams, { protect, upgrade }: Gate) {
   return {
@@ -12,8 +13,8 @@ export function streamRoutes(streams: Streams, { protect, upgrade }: Gate) {
       GET: protect<"/api/streams">(() => reply(streams.list())),
       POST: protect<"/api/streams">(async (request, server) => {
         server.timeout(request, LONGEST_ADDRESS_CHECK_SECONDS);
-        const { name = "", address = "" } = readInput(await readFields(request));
-        return answer(await streams.add({ name, address }), 201);
+        const { name = "", address = "", ...channel } = readInput(await readFields(request));
+        return answer(await streams.add({ name, address, ...channel }), 201);
       }),
     },
     "/api/streams/:id": {
@@ -55,6 +56,14 @@ export function streamRoutes(streams: Streams, { protect, upgrade }: Gate) {
         });
       }),
     },
+    "/api/recorder": {
+      POST: protect<"/api/recorder">(async (request, server) => {
+        server.timeout(request, LONGEST_RECORDER_SEARCH_SECONDS);
+        const { address = "" } = readInput(await readFields(request));
+        const result = await streams.search(address);
+        return result.ok ? reply(result.cameras) : refuseResult(result);
+      }),
+    },
     "/ws/video/:id": {
       GET: upgrade<"/ws/video/:id">((request) => streams.watch(readId(request.params.id) ?? 0)),
     },
@@ -62,15 +71,18 @@ export function streamRoutes(streams: Streams, { protect, upgrade }: Gate) {
 }
 
 function readInput(fields: Readonly<Record<string, unknown>>): Partial<StreamInput> {
-  const { name, address } = fields;
+  const { name, address, channel } = fields;
   return {
     ...(typeof name === "string" ? { name } : {}),
     ...(typeof address === "string" ? { address } : {}),
+    ...(typeof channel === "number" && Number.isSafeInteger(channel) ? { channel } : {}),
   };
 }
 
 function answer(result: StreamResult, status: number): Response {
-  if (result.ok) return reply(result.stream, { status });
-  const { code, detail } = result;
+  return result.ok ? reply(result.stream, { status }) : refuseResult(result);
+}
+
+function refuseResult({ code, detail }: Refusal): Response {
   return refuse(code === "missing" ? 404 : 422, code, detail === undefined ? {} : { detail });
 }
