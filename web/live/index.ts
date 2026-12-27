@@ -56,6 +56,7 @@ export function useLive(listener: (event: LiveEvent) => void) {
   useEffect(() => {
     listeners.add(listener);
     if (listeners.size === 1) connect();
+    else if (socket?.readyState === WebSocket.OPEN) listener({ type: "connected" });
     return () => {
       listeners.delete(listener);
       if (listeners.size === 0) disconnect();

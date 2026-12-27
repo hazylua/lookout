@@ -8,6 +8,7 @@ import { answersQueries } from "../shared/database";
 import { reply } from "../shared/http";
 import type { SocketHandler } from "../shared/sockets";
 import { createStreams, streamRoutes, type StreamTools } from "../streams";
+import { createZones, zoneRoutes } from "../zones";
 import { buildHealth } from "./health";
 
 export type ServerParts = {
@@ -32,6 +33,12 @@ export function startServer(parts: ServerParts) {
     onChange: () => live.broadcast({ type: "changed", what: "streams" }),
   });
 
+  const zones = createZones({
+    database,
+    hasStream: streams.has,
+    onChange: (stream) => live.broadcast({ type: "changed", what: "zones", stream }),
+  });
+
   const server = Bun.serve<SocketHandler>({
     hostname: hasPassword ? host : "127.0.0.1",
     port,
@@ -49,6 +56,7 @@ export function startServer(parts: ServerParts) {
       },
       ...gate.routes,
       ...streamRoutes(streams, gate),
+      ...zoneRoutes(zones, gate),
       "/ws": { GET: gate.upgrade<"/ws">(() => live.connect()) },
     },
     fetch: () => new Response(null, { status: 404 }),

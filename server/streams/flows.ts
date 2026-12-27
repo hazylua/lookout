@@ -96,6 +96,8 @@ export function createStreams({ database, dataDir, tools, onChange, onFrame }: S
       await Promise.all([...monitors.values()].map((monitor) => monitor.stop()));
     },
 
+    has: (id: number) => monitors.has(id),
+
     list: (): Stream[] => [...monitors.values()].map((monitor) => monitor.describe()),
 
     async add(input: { name: string; address: string }): Promise<StreamResult> {

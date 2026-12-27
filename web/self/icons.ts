@@ -101,8 +101,17 @@ export const GLYPHS = {
       { d: "M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" },
     ],
   ],
+  pentagon: [
+    [
+      "path",
+      {
+        d: "M10.83 2.38a2 2 0 0 1 2.34 0l8 5.74a2 2 0 0 1 .73 2.25l-3.04 9.26a2 2 0 0 1-1.9 1.37H7.04a2 2 0 0 1-1.9-1.37L2.1 10.37a2 2 0 0 1 .73-2.25z",
+      },
+    ],
+  ],
+  square: [["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2" }]],
 } as const satisfies Record<string, readonly (readonly [GlyphElement, Record<string, string>])[]>;
 
-type GlyphElement = "circle" | "line" | "path";
+type GlyphElement = "circle" | "line" | "path" | "rect";
 
 export type Glyph = keyof typeof GLYPHS;
