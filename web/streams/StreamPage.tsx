@@ -58,6 +58,7 @@ function LoadedStream({ stream, reload }: { stream: Stream; reload: () => Promis
   return (
     <Page
       title={stream.name}
+      width="full"
       back={{ href: "/", label: t("streams.title") }}
       actions={
         <>

@@ -99,7 +99,7 @@ h2[data-scope="dialog"] {
 }
 .page-row {
   align-self: flex-start;
-  margin: calc(var(--size-space) * 4);
+  margin: calc(var(--size-space) * 4) var(--sheet-inset);
 }
 [data-scope="page"][data-part="lead"]:empty {
   display: none;

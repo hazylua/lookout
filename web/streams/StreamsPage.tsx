@@ -29,6 +29,7 @@ export function StreamsPage({ list: { loaded } }: { list: StreamList }) {
   return (
     <Page
       title={t("streams.title")}
+      width="full"
       actions={streams.length > 0 ? actions : undefined}
       lead={
         loaded.state === "failed" ? (

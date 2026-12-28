@@ -110,6 +110,12 @@ export const GLYPHS = {
     ],
   ],
   square: [["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2" }]],
+  "square-filled": [
+    [
+      "rect",
+      { width: "12", height: "12", x: "6", y: "6", rx: "2", fill: "currentColor", stroke: "none" },
+    ],
+  ],
   check: [["path", { d: "M20 6 9 17l-5-5" }]],
   bell: [
     ["path", { d: "M10.268 21a2 2 0 0 0 3.464 0" }],
