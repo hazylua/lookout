@@ -1,4 +1,4 @@
-/* SELF 36.0.0: its components and patterns
+/* SELF 37.0.0: its components and patterns
    Written by tools/generate.mjs from SELF's definition. Do not edit: change the definition and write it again. */
 @keyframes self-pulse {
   from { box-shadow: 0 0 0 0 var(--fx-color); }
@@ -5873,6 +5873,336 @@
   }
   :where([data-scope="pagination"][data-part="next"]:is(:focus-visible, :has(:focus-visible), [data-next-focus])) {
     --pagination-next-outline-width: 2px;
+  }
+
+  /* palette-picker */
+  :where([data-scope="palette-picker"][data-part="container"]) {
+    --palette-picker-button-background-color: transparent;
+    --palette-picker-button-outline-width: 0;
+    --palette-picker-option-name-font-weight: 400;
+    --palette-picker-option-background-color: transparent;
+    --palette-picker-option-color: var(--color-text-muted);
+    --palette-picker-option-outline-width: 0;
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    flex: none;
+    overflow: clip;
+    max-inline-size: 296px;
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: var(--size-radius-ctl);
+    background-color: var(--color-surface);
+    --self-ground: color-surface;
+    --self-ground-fill: var(--color-surface);
+    color: var(--color-text);
+    border-block-start-width: 1px;
+    border-block-start-style: solid;
+    border-block-start-color: var(--color-border);
+    border-block-end-width: 1px;
+    border-block-end-style: solid;
+    border-block-end-color: var(--color-border);
+    border-inline-start-width: 1px;
+    border-inline-start-style: solid;
+    border-inline-start-color: var(--color-border);
+    border-inline-end-width: 1px;
+    border-inline-end-style: solid;
+    border-inline-end-color: var(--color-border);
+    text-transform: none;
+  }
+  :where([data-scope="palette-picker"][data-part="button"]) {
+    display: grid;
+    position: relative;
+    grid-template-columns: minmax(min-content, 1fr) max-content;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    flex: none;
+    gap: 8px;
+    padding-inline-start: 12px;
+    padding-inline-end: 12px;
+    inline-size: 100%;
+    block-size: var(--size-control-h);
+    border-radius: var(--size-radius-ctl);
+    background-color: var(--palette-picker-button-background-color);
+    --self-ground: inherit;
+    --self-ground-fill: inherit;
+    color: var(--color-text);
+    border-block-start-width: 0;
+    border-block-start-style: none;
+    border-block-start-color: transparent;
+    border-block-end-width: 0;
+    border-block-end-style: none;
+    border-block-end-color: transparent;
+    border-inline-start-width: 0;
+    border-inline-start-style: none;
+    border-inline-start-color: transparent;
+    border-inline-end-width: 0;
+    border-inline-end-style: none;
+    border-inline-end-color: transparent;
+    outline-width: var(--palette-picker-button-outline-width);
+    outline-style: solid;
+    outline-color: var(--color-accent);
+    outline-offset: 0;
+    cursor: pointer;
+    transition-property: background-color, border-color, color, outline-color, box-shadow, opacity;
+    transition-duration: var(--duration-fast);
+  }
+  @media (pointer: coarse) {
+    :where([data-scope="palette-picker"][data-part="button"])::after {
+      content: "";
+      position: absolute;
+      inset-block: min(0px, calc((100% - var(--size-target-min)) / 2));
+      inset-inline: min(0px, calc((100% - var(--size-target-min)) / 2));
+    }
+  }
+  :where([data-scope="palette-picker"][data-part="glyph"]) {
+    display: block;
+    flex: none;
+    inline-size: 12px;
+    block-size: 12px;
+    color: var(--color-text-muted);
+  }
+  :where([data-scope="palette-picker"][data-part="options"]) {
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    flex: none;
+    padding-block-start: 4px;
+    padding-block-end: 4px;
+    padding-inline-start: 4px;
+    padding-inline-end: 4px;
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: 0;
+    background-color: transparent;
+    --self-ground: inherit;
+    --self-ground-fill: inherit;
+    color: var(--color-text);
+    border-block-start-width: 1px;
+    border-block-start-style: solid;
+    border-block-start-color: var(--color-border);
+    border-block-end-width: 0;
+    border-block-end-style: solid;
+    border-block-end-color: var(--color-border);
+    border-inline-start-width: 0;
+    border-inline-start-style: solid;
+    border-inline-start-color: var(--color-border);
+    border-inline-end-width: 0;
+    border-inline-end-style: solid;
+    border-inline-end-color: var(--color-border);
+  }
+  :where([data-scope="palette-picker"][data-part="option"]) {
+    display: grid;
+    position: relative;
+    grid-template-columns: repeat(2, minmax(max-content, 1fr));
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    flex: none;
+    gap: 8px;
+    padding-inline-start: 8px;
+    padding-inline-end: 8px;
+    inline-size: 100%;
+    block-size: 28px;
+    border-radius: var(--size-radius-ctl);
+    background-color: var(--palette-picker-option-background-color);
+    --self-ground: inherit;
+    --self-ground-fill: inherit;
+    color: var(--palette-picker-option-color);
+    border-block-start-width: 0;
+    border-block-start-style: none;
+    border-block-start-color: transparent;
+    border-block-end-width: 0;
+    border-block-end-style: none;
+    border-block-end-color: transparent;
+    border-inline-start-width: 0;
+    border-inline-start-style: none;
+    border-inline-start-color: transparent;
+    border-inline-end-width: 0;
+    border-inline-end-style: none;
+    border-inline-end-color: transparent;
+    outline-width: var(--palette-picker-option-outline-width);
+    outline-style: solid;
+    outline-color: var(--color-accent);
+    outline-offset: 0;
+    cursor: pointer;
+    transition-property: background-color, border-color, color, outline-color, box-shadow, opacity;
+    transition-duration: var(--duration-fast);
+  }
+  @media (pointer: coarse) {
+    :where([data-scope="palette-picker"][data-part="option"])::after {
+      content: "";
+      position: absolute;
+      inset-block: min(0px, calc((100% - var(--size-target-min)) / 2));
+      inset-inline: min(0px, calc((100% - var(--size-target-min)) / 2));
+    }
+  }
+  :where([data-scope="palette-picker"][data-part="option-swatch"]) {
+    display: contents;
+    font-family: var(--font-sans);
+    font-size: var(--size-type-small);
+    font-weight: 400;
+    color: inherit;
+    line-height: 1;
+    white-space: nowrap;
+    overflow: visible;
+    text-overflow: clip;
+    letter-spacing: calc(var(--tracking-type-small) * 1em);
+    font-variant-ligatures: normal;
+  }
+  :where([data-scope="palette-picker"][data-part="option-name"]) {
+    font-family: var(--font-sans);
+    font-size: var(--size-type-small);
+    font-weight: var(--palette-picker-option-name-font-weight);
+    color: inherit;
+    line-height: 1;
+    white-space: nowrap;
+    overflow: clip visible;
+    text-overflow: ellipsis;
+    min-inline-size: 0;
+    letter-spacing: calc(var(--tracking-type-small) * 1em);
+    font-variant-ligatures: normal;
+  }
+  :where([data-scope="palette-picker"][data-part="option"][data-chosen="yes"]) {
+    --palette-picker-option-background-color: var(--color-surface-2);
+    --palette-picker-option-color: var(--color-text);
+    --self-ground: color-surface-2;
+    --self-ground-fill: var(--color-surface-2);
+    --palette-picker-option-name-font-weight: 500;
+  }
+  :where([data-scope="palette-picker"][data-part="button"]:is(:hover, [data-hover])) {
+    --palette-picker-button-background-color: var(--color-surface-2);
+    --self-ground: color-surface-2;
+    --self-ground-fill: var(--color-surface-2);
+  }
+  :where([data-scope="palette-picker"][data-part="option"]:is(:hover, [data-option-hover])) {
+    --palette-picker-option-background-color: var(--color-surface-2);
+    --palette-picker-option-color: var(--color-text);
+    --self-ground: color-surface-2;
+    --self-ground-fill: var(--color-surface-2);
+  }
+  :where([data-scope="palette-picker"][data-part="button"]:is(:focus-visible, :has(:focus-visible), [data-focus])) {
+    --palette-picker-button-outline-width: 2px;
+  }
+  :where([data-scope="palette-picker"][data-part="option"]:is(:focus-visible, :has(:focus-visible), [data-option-focus])) {
+    --palette-picker-option-outline-width: 2px;
+  }
+
+  /* palette-swatch */
+  :where([data-scope="palette-swatch"][data-part="container"]) {
+    --palette-swatch-container-block-size: 8px;
+    display: grid;
+    position: relative;
+    grid-template-columns: minmax(min-content, 3fr) minmax(min-content, 3fr) minmax(min-content, 1fr);
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: flex-start;
+    flex: none;
+    gap: 2px;
+    inline-size: 100%;
+    block-size: var(--palette-swatch-container-block-size);
+    border-radius: 0;
+    background-color: transparent;
+    color: var(--color-text);
+    border-block-start-width: 0;
+    border-block-start-style: none;
+    border-block-start-color: transparent;
+    border-block-end-width: 0;
+    border-block-end-style: none;
+    border-block-end-color: transparent;
+    border-inline-start-width: 0;
+    border-inline-start-style: none;
+    border-inline-start-color: transparent;
+    border-inline-end-width: 0;
+    border-inline-end-style: none;
+    border-inline-end-color: transparent;
+    text-transform: none;
+  }
+  :where([data-scope="palette-swatch"][data-part="ink"]) {
+    display: flex;
+    position: relative;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    inline-size: 100%;
+    align-self: stretch;
+    border-radius: 2px;
+    background-color: var(--color-swatch-ink);
+    color: inherit;
+    border-block-start-width: 0;
+    border-block-start-style: none;
+    border-block-start-color: transparent;
+    border-block-end-width: 0;
+    border-block-end-style: none;
+    border-block-end-color: transparent;
+    border-inline-start-width: 0;
+    border-inline-start-style: none;
+    border-inline-start-color: transparent;
+    border-inline-end-width: 0;
+    border-inline-end-style: none;
+    border-inline-end-color: transparent;
+    box-shadow: 0 0 #0000, inset 0 0 0 1px color-mix(in srgb, var(--color-text) 22%, transparent);
+  }
+  :where([data-scope="palette-swatch"][data-part="wall"]) {
+    display: flex;
+    position: relative;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    inline-size: 100%;
+    align-self: stretch;
+    border-radius: 2px;
+    background-color: var(--color-swatch-wall);
+    color: inherit;
+    border-block-start-width: 0;
+    border-block-start-style: none;
+    border-block-start-color: transparent;
+    border-block-end-width: 0;
+    border-block-end-style: none;
+    border-block-end-color: transparent;
+    border-inline-start-width: 0;
+    border-inline-start-style: none;
+    border-inline-start-color: transparent;
+    border-inline-end-width: 0;
+    border-inline-end-style: none;
+    border-inline-end-color: transparent;
+    box-shadow: 0 0 #0000, inset 0 0 0 1px color-mix(in srgb, var(--color-text) 22%, transparent);
+  }
+  :where([data-scope="palette-swatch"][data-part="spark"]) {
+    display: flex;
+    position: relative;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    inline-size: 100%;
+    align-self: stretch;
+    border-radius: 2px;
+    background-color: var(--color-swatch-spark);
+    color: inherit;
+    border-block-start-width: 0;
+    border-block-start-style: none;
+    border-block-start-color: transparent;
+    border-block-end-width: 0;
+    border-block-end-style: none;
+    border-block-end-color: transparent;
+    border-inline-start-width: 0;
+    border-inline-start-style: none;
+    border-inline-start-color: transparent;
+    border-inline-end-width: 0;
+    border-inline-end-style: none;
+    border-inline-end-color: transparent;
+    box-shadow: 0 0 #0000, inset 0 0 0 1px color-mix(in srgb, var(--color-text) 22%, transparent);
+  }
+  :where([data-scope="palette-swatch"][data-part="container"][data-size="sm"]) {
+    --palette-swatch-container-block-size: 6px;
   }
 
   /* panel */
