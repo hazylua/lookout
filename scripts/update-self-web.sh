@@ -24,7 +24,6 @@ cp "$source_dir"/self-web.css "$source_dir"/tokens.css "$source_dir"/fonts.css \
   "$source_dir"/utilities.css "$source_dir"/wordmark.js "$source_dir"/wordmark.d.ts \
   "$source_dir"/wordmark-LICENSE.txt "$target_dir/"
 cp "$source_dir"/fonts/* "$target_dir/fonts/"
-cp "$1/systems/self/brand/hazylua-icon.svg" "$target_dir/"
 cp "$1/LICENSE" "$1/LICENSE-CONTENT" "$target_dir/"
 cp "$source_dir/DESIGN_SYSTEM_VERSION" "$root_dir/DESIGN_SYSTEM_VERSION"
 

@@ -15,7 +15,7 @@ import { GLYPHS, type Glyph } from "./icons";
 
 export type { Glyph } from "./icons";
 
-const ADDRESS = "hazylua://lookout";
+const ADDRESS = "://lookout";
 const WORDMARK = composeWordmark(ADDRESS);
 
 export function part(scope: string, name: string) {
