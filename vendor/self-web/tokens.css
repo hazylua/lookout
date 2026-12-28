@@ -1,4 +1,4 @@
-/* SELF 36.0.0: its tokens as custom properties
+/* SELF 37.0.0: its tokens as custom properties
    Written by tools/generate.mjs from SELF's definition. Do not edit: change the definition and write it again. */
 /* Set a context on any element, and everything inside follows it:
    data-mode="light" | "dark" | "system" (default light)
@@ -309,6 +309,21 @@
   inherits: true;
   initial-value: transparent;
 }
+@property --color-palette-swatch-ink-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-swatch-wall-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-swatch-spark-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
 @property --color-palette-series-1-light {
   syntax: "<color>";
   inherits: true;
@@ -434,6 +449,21 @@
   inherits: true;
   initial-value: transparent;
 }
+@property --color-palette-swatch-ink-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-swatch-wall-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-swatch-spark-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
 @property --color-palette-series-1-dark {
   syntax: "<color>";
   inherits: true;
@@ -555,6 +585,21 @@
   initial-value: transparent;
 }
 @property --color-brand-tint {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-swatch-ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-swatch-wall {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-swatch-spark {
   syntax: "<color>";
   inherits: true;
   initial-value: transparent;
@@ -699,6 +744,9 @@
     --color-palette-brand-scheme-end-light: #a199d5;
     --color-palette-brand-light: #685dae;
     --color-palette-brand-tint-light: #b3c3d4;
+    --color-palette-swatch-ink-light: #341f2f;
+    --color-palette-swatch-wall-light: #ced8e5;
+    --color-palette-swatch-spark-light: #685dae;
     --color-palette-series-1-light: #6b649a;
     --color-palette-series-2-light: #9e6a60;
     --color-palette-series-3-light: #597a9e;
@@ -724,6 +772,9 @@
     --color-palette-brand-scheme-end-dark: #726c9f;
     --color-palette-brand-dark: #aca2ed;
     --color-palette-brand-tint-dark: #2e3d4b;
+    --color-palette-swatch-ink-dark: #341f2f;
+    --color-palette-swatch-wall-dark: #ced8e5;
+    --color-palette-swatch-spark-dark: #685dae;
     --color-palette-series-1-dark: #b2aae5;
     --color-palette-series-2-dark: #cc9387;
     --color-palette-series-3-dark: #7293b9;
@@ -749,6 +800,9 @@
     --color-brand-scheme-end: var(--color-palette-brand-scheme-end-light);
     --color-brand: var(--color-palette-brand-light);
     --color-brand-tint: var(--color-palette-brand-tint-light);
+    --color-swatch-ink: var(--color-palette-swatch-ink-light);
+    --color-swatch-wall: var(--color-palette-swatch-wall-light);
+    --color-swatch-spark: var(--color-palette-swatch-spark-light);
     --color-series-1: var(--color-palette-series-1-light);
     --color-series-2: var(--color-palette-series-2-light);
     --color-series-3: var(--color-palette-series-3-light);
@@ -786,6 +840,9 @@
     --color-brand-scheme-end: var(--color-palette-brand-scheme-end-light);
     --color-brand: var(--color-palette-brand-light);
     --color-brand-tint: var(--color-palette-brand-tint-light);
+    --color-swatch-ink: var(--color-palette-swatch-ink-light);
+    --color-swatch-wall: var(--color-palette-swatch-wall-light);
+    --color-swatch-spark: var(--color-palette-swatch-spark-light);
     --color-series-1: var(--color-palette-series-1-light);
     --color-series-2: var(--color-palette-series-2-light);
     --color-series-3: var(--color-palette-series-3-light);
@@ -819,6 +876,9 @@
     --color-brand-scheme-end: var(--color-palette-brand-scheme-end-dark);
     --color-brand: var(--color-palette-brand-dark);
     --color-brand-tint: var(--color-palette-brand-tint-dark);
+    --color-swatch-ink: var(--color-palette-swatch-ink-dark);
+    --color-swatch-wall: var(--color-palette-swatch-wall-dark);
+    --color-swatch-spark: var(--color-palette-swatch-spark-dark);
     --color-series-1: var(--color-palette-series-1-dark);
     --color-series-2: var(--color-palette-series-2-dark);
     --color-series-3: var(--color-palette-series-3-dark);
@@ -872,6 +932,9 @@
     --color-brand-scheme-end: var(--color-palette-brand-scheme-end-light);
     --color-brand: var(--color-palette-brand-light);
     --color-brand-tint: var(--color-palette-brand-tint-light);
+    --color-swatch-ink: var(--color-palette-swatch-ink-light);
+    --color-swatch-wall: var(--color-palette-swatch-wall-light);
+    --color-swatch-spark: var(--color-palette-swatch-spark-light);
     --color-series-1: var(--color-palette-series-1-light);
     --color-series-2: var(--color-palette-series-2-light);
     --color-series-3: var(--color-palette-series-3-light);
@@ -906,6 +969,9 @@
       --color-brand-scheme-end: var(--color-palette-brand-scheme-end-dark);
       --color-brand: var(--color-palette-brand-dark);
       --color-brand-tint: var(--color-palette-brand-tint-dark);
+      --color-swatch-ink: var(--color-palette-swatch-ink-dark);
+      --color-swatch-wall: var(--color-palette-swatch-wall-dark);
+      --color-swatch-spark: var(--color-palette-swatch-spark-dark);
       --color-series-1: var(--color-palette-series-1-dark);
       --color-series-2: var(--color-palette-series-2-dark);
       --color-series-3: var(--color-palette-series-3-dark);
