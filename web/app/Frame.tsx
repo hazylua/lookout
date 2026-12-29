@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 
 import { t } from "../text";
-import { NavItem, part, TabBarItem, Wordmark, type Glyph } from "../self";
+import { NavItem, part, TabBarItem, ToolIcon, Wordmark, type Glyph } from "../self";
+import { TOOL_ICON } from "./tool-icon";
 
 export type Place = { href: string; label: string; icon: Glyph };
 
@@ -19,7 +20,8 @@ export function Frame({ places, current, tools, children }: FrameProps) {
         <div {...part("sidebar", "panel")}>
           <div {...part("sidebar", "head")}>
             <div {...part("sidebar", "head-content")}>
-              <Wordmark label={t("app.home")} />
+              <Wordmark size="sidebar" label={t("app.home")} />
+              <ToolIcon {...TOOL_ICON} />
             </div>
           </div>
           <nav {...part("sidebar", "navigation")} aria-label={t("app.navigation")}>
