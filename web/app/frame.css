@@ -8,9 +8,6 @@ body {
   }
 }
 
-[data-held="workbench-frame.sidebar"] {
-  --sidebar-panel-inline-size: 239px;
-}
 [data-held="workbench-frame.sidebar"] [data-part="navigation"] {
   padding-block-start: var(--size-space-block);
 }

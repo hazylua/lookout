@@ -664,12 +664,23 @@ export function Statusarea({
   );
 }
 
+export function ToolIcon({ ground, figure }: { ground: string; figure: string }) {
+  return (
+    <div {...part("tool-icon", "container")} aria-hidden="true">
+      <svg {...part("tool-icon", "mark")} viewBox="1 1 46 46" aria-hidden="true">
+        <path {...part("tool-icon", "ground")} fill="currentColor" d={ground} />
+        <path {...part("tool-icon", "figure")} fill="currentColor" d={figure} />
+      </svg>
+    </div>
+  );
+}
+
 export function Wordmark({
   size = "title",
   held,
   label,
 }: {
-  size?: "title" | "display";
+  size?: "title" | "sidebar" | "display";
   held?: string | undefined;
   label: string;
 }) {
